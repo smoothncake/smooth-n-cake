@@ -51,9 +51,8 @@
   --color-ring: var(--ring);
 
   --font-sans: var(--font-outfit);
-  --font-display: var(--font-norican);
-  --font-hero: var(--font-gloock);
-  --font-heading: var(--font-norican);
+  --font-display: var(--font-fraunces);
+  --font-heading: var(--font-fraunces);
   --font-script: var(--font-yellowtail);
 
   --radius-sm: calc(var(--radius) * 0.6);

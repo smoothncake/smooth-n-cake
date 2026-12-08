@@ -38,9 +38,9 @@ export function Features() {
   return (
     <section
       aria-labelledby="features-title"
-      className="relative px-5 pt-20 md:px-10 md:pt-24"
+      className="bg-ink relative px-5 py-20 md:px-10 md:py-24"
     >
-      <SectionHeading id="features-title" title="Why choose us?" />
+      <SectionHeading id="features-title" title="Why choose us?" tone="dark" />
       <div className="mx-auto mt-12 grid max-w-[1180px] grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
         {features.map((f, i) => (
           <motion.div
@@ -55,13 +55,13 @@ export function Features() {
             }}
             className="group text-center"
           >
-            <span className="text-caramel ease-silk mx-auto grid size-16 place-items-center rounded-full transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-8deg]">
+            <span className="text-butterscotch ease-silk mx-auto grid size-16 place-items-center rounded-full transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-8deg]">
               <f.icon className="size-11" strokeWidth={1.4} />
             </span>
-            <h3 className="font-display text-cocoa mt-4 text-[1.65rem] leading-tight">
+            <h3 className="font-display text-cream mt-4 text-[1.65rem] leading-tight font-semibold">
               {f.title}
             </h3>
-            <p className="text-cocoa-soft mx-auto mt-2 max-w-[15rem] text-[14px] leading-relaxed">
+            <p className="text-latte mx-auto mt-2 max-w-[15rem] text-[14px] leading-relaxed">
               {f.body}
             </p>
           </motion.div>

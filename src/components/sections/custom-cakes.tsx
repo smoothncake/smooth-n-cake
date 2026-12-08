@@ -109,13 +109,6 @@ export function CustomCakes() {
       aria-labelledby="custom-title"
       className="relative overflow-hidden py-24 md:py-32"
     >
-      <span
-        aria-hidden
-        className="font-display text-vanilla pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 text-[22vw] leading-none whitespace-nowrap select-none"
-      >
-        Custom
-      </span>
-
       <div className="relative mx-auto max-w-[1320px] px-5 md:px-10">
         <SectionHeading
           id="custom-title"

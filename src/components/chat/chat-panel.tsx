@@ -5,6 +5,7 @@ import {
   ArrowDown,
   ArrowUp,
   Check,
+  CheckCircle2,
   Copy,
   MapPin,
   RotateCcw,
@@ -21,6 +22,7 @@ import {
 } from "@/lib/chat/rules";
 import { BrandBadge } from "@/components/shared/brand-badge";
 import { WhatsAppIcon } from "@/components/shared/social-icons";
+import type { EnquiryDetails } from "@/lib/whatsapp";
 
 /** Order details: { key: value }. Keys come from chat.order.fields. */
 type Order = Record<string, string>;
@@ -244,15 +246,18 @@ function Thinking() {
 
 function OrderCard({ order }: { order: Order }) {
   return (
-    <div className="bg-chat-card ring-chat-accent-light rounded-[1.25rem] p-4 ring-1">
-      <p className="font-display text-chat-text text-[1.15rem]">
-        {chat.order.cardTitle}
-      </p>
-      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[0.86rem]">
+    <div className="bg-chat-card ring-chat-accent-light rounded-[1.25rem] p-4 shadow-[0_10px_28px_-14px_rgba(42,26,16,0.28)] ring-1">
+      <div className="flex items-center gap-2">
+        <CheckCircle2 className="size-4.5 shrink-0 text-[#1f9d55]" />
+        <p className="font-display text-chat-text text-[1.15rem] font-semibold">
+          {chat.order.cardTitle}
+        </p>
+      </div>
+      <dl className="mt-2.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[0.86rem]">
         {FIELDS.filter((f) => order[f.key]).map((f) => (
           <div key={f.key} className="contents">
-            <dt className="text-chat-text/55">{f.label}</dt>
-            <dd className="font-semibold">{order[f.key]}</dd>
+            <dt className="text-chat-text/60">{f.label}</dt>
+            <dd className="text-chat-text font-semibold">{order[f.key]}</dd>
           </div>
         ))}
       </dl>
@@ -281,20 +286,74 @@ function OrderCard({ order }: { order: Order }) {
 
 const firstMessage = (): Msg => ({ id: 0, role: "assistant", ...welcome });
 
-export default function ChatPanel({ onClose }: { onClose: () => void }) {
+function findNextStep(answers: Order, from: number): number {
+  let idx = from;
+  while (idx < guidedSteps.length && answers[guidedSteps[idx].key]) {
+    idx += 1;
+  }
+  return idx;
+}
+
+function buildSeed(details?: EnquiryDetails): {
+  guided: Guided;
+  message: Omit<Msg, "id">;
+} | null {
+  if (!details) return null;
+  const answers: Order = {};
+  if (details.cakeName && details.cakeName !== "Customised cake") {
+    answers.flavour = details.cakeName;
+  }
+  if (details.occasion) {
+    answers.occasion = details.occasion;
+  }
+  const nextIdx = findNextStep(answers, 0);
+  const step = guidedSteps[nextIdx];
+  if (!step) return null;
+
+  const intro =
+    answers.flavour && answers.occasion
+      ? `Great choice — **${answers.flavour}** for a **${answers.occasion}**!`
+      : answers.flavour
+        ? `Great choice — **${answers.flavour}**!`
+        : answers.occasion
+          ? `Lovely, let's plan your **${answers.occasion}** cake!`
+          : "Lovely, let's get your cake order ready!";
+
+  return {
+    guided: { step: nextIdx, answers },
+    message: {
+      role: "assistant",
+      text: `${intro}\n\n${step.question}`,
+      chips: step.chips,
+    },
+  };
+}
+
+export default function ChatPanel({
+  onClose,
+  initialOrder,
+}: {
+  onClose: () => void;
+  initialOrder?: { key: number; details?: EnquiryDetails } | null;
+}) {
+  const [seed] = useState(() => buildSeed(initialOrder?.details));
   const [msgs, setMsgs] = useState<Msg[]>(() => {
+    let base: Msg[] = [firstMessage()];
     try {
       const saved = JSON.parse(sessionStorage.getItem(STORE) ?? "null");
-      if (Array.isArray(saved) && saved.length) return saved as Msg[];
+      if (Array.isArray(saved) && saved.length) base = saved as Msg[];
     } catch {
       // ignore a corrupt saved chat
     }
-    return [firstMessage()];
+    if (!seed) return base;
+    return [...base, { ...seed.message, id: (base.at(-1)?.id ?? 0) + 1 }];
   });
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [away, setAway] = useState(false); // scrolled up from the newest message
-  const [guided, setGuided] = useState<Guided | null>(null);
+  const [guided, setGuided] = useState<Guided | null>(() =>
+    seed ? seed.guided : null,
+  );
   const scroller = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
 
@@ -321,16 +380,17 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
 
   /** Ask the next offline question, or finish with the order card. */
   function nextGuided(state: Guided) {
-    const step = guidedSteps[state.step];
+    const nextIdx = findNextStep(state.answers, state.step);
+    const step = guidedSteps[nextIdx];
     if (step) {
-      setGuided(state);
+      setGuided({ step: nextIdx, answers: state.answers });
       add({ role: "assistant", text: step.question, chips: step.chips });
       return;
     }
     setGuided(null);
     add({
       role: "assistant",
-      text: "Thank you! Here's your cake request. Tap the button to send it to the bakery on WhatsApp.",
+      text: "Thank you! Here's your cake request. Tap the button below to send it to us on WhatsApp.",
       order: state.answers,
     });
   }
@@ -463,6 +523,27 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
+      {/* Guided order progress bar */}
+      {guided && (
+        <div className="bg-chat-card border-chat-accent-light/60 border-b px-4 py-2">
+          <div className="flex items-center justify-between text-[0.75rem] font-semibold">
+            <span className="text-chat-accent">Preparing your order draft</span>
+            <span className="text-chat-text/60">
+              Step {Math.min(guided.step + 1, guidedSteps.length)} of{" "}
+              {guidedSteps.length}
+            </span>
+          </div>
+          <div className="bg-chat-accent-light/50 mt-1.5 h-1.5 overflow-hidden rounded-full">
+            <div
+              className="bg-chat-accent h-full rounded-full transition-[width] duration-300"
+              style={{
+                width: `${Math.round(((guided.step + 1) / guidedSteps.length) * 100)}%`,
+              }}
+            />
+          </div>
+        </div>
+      )}
+
       {/* Messages */}
       <div
         ref={scroller}
@@ -483,8 +564,8 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
           ) : (
             <div key={m.id} className="chat-in flex gap-2.5">
               <Avatar />
-              <div className="max-w-[88%] min-w-0 space-y-2.5">
-                <div className="text-chat-text/90 pt-1 text-[0.97rem] leading-[1.65]">
+              <div className="max-w-[85%] min-w-0 space-y-2.5">
+                <div className="text-chat-text/95 ring-chat-text/[0.06] rounded-[1.25rem] rounded-tl-md bg-white px-4 py-3 text-[0.95rem] leading-[1.6] shadow-[0_6px_18px_-10px_rgba(42,26,16,0.18)] ring-1">
                   <Text text={m.text} />
                 </div>
                 {m.id > 0 && <CopyButton text={m.text} />}

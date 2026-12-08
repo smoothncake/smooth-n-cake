@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Gloock, Norican, Outfit, Yellowtail } from "next/font/google";
+import { Fraunces, Outfit, Yellowtail } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const norican = Norican({
-  variable: "--font-norican",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: "400",
-});
-
-const gloock = Gloock({
-  variable: "--font-gloock",
-  subsets: ["latin"],
-  weight: "400",
 });
 
 const outfit = Outfit({
@@ -52,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${norican.variable} ${gloock.variable} ${outfit.variable} ${yellowtail.variable}`}
+      className={`${fraunces.variable} ${outfit.variable} ${yellowtail.variable}`}
     >
       <body className="min-h-full">{children}</body>
     </html>

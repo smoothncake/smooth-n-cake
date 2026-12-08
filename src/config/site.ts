@@ -15,7 +15,8 @@ export const siteConfig = {
     email: "" as string,
   },
   social: {
-    instagram: "" as string,
+    instagram:
+      "https://www.instagram.com/smoothnkarthik?utm_source=qr&bqrl=MW0ybHJhb3F3c2Rsdw==" as string,
     facebook: "" as string,
     youtube: "" as string,
   },

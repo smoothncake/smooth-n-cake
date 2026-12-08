@@ -83,30 +83,28 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      <div className="relative mx-auto flex max-w-[1320px] flex-col px-5 pt-32 md:px-10 lg:h-full lg:justify-center lg:pt-10">
+      <div className="relative mx-auto flex max-w-[1320px] flex-col px-5 pt-24 md:px-10 lg:h-full lg:justify-center lg:pt-0 lg:pb-28">
         <motion.div
           style={isDesktop ? { y: textY, opacity: textOpacity } : undefined}
           className="relative z-10 max-w-[36rem] lg:max-w-[min(34rem,40vw)]"
         >
-          <h1 className="font-hero text-cocoa text-[clamp(2.7rem,4.9vw,5rem)] leading-[1.04] tracking-[-0.01em]">
-            {["Ice cakes made", "just the way", "you love them."].map(
-              (line, i) => (
-                <span key={line} className="block overflow-hidden pb-[0.12em]">
-                  <motion.span
-                    className={i === 2 ? "text-caramel-deep block" : "block"}
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={{ y: "0%" }}
-                    transition={{
-                      duration: 1.1,
-                      delay: 0.3 + i * 0.12,
-                      ease: EASE,
-                    }}
-                  >
-                    {line}
-                  </motion.span>
-                </span>
-              ),
-            )}
+          <h1 className="font-display text-cocoa text-[clamp(2.7rem,4.9vw,5rem)] leading-[1.08] font-semibold">
+            {["Sweet Moments,", "Beautifully Baked."].map((line, i) => (
+              <span key={line} className="block overflow-hidden pb-[0.12em]">
+                <motion.span
+                  className={i === 1 ? "text-caramel-deep block" : "block"}
+                  initial={reduce ? false : { y: "110%" }}
+                  animate={{ y: "0%" }}
+                  transition={{
+                    duration: 1.1,
+                    delay: 0.3 + i * 0.12,
+                    ease: EASE,
+                  }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
           </h1>
 
           <motion.div
@@ -154,10 +152,6 @@ export function Hero() {
         preserveAspectRatio="none"
         className="pointer-events-none absolute inset-x-0 -bottom-px z-[5] h-[56px] w-full md:h-[90px] lg:h-[120px]"
       >
-        <path
-          d="M0 26c220-32 440-20 640 16s400 60 560 58 200-12 240-18v58H0Z"
-          className="fill-caramel/20"
-        />
         <path
           d="M0 46c220-36 440-24 640 14s400 64 560 62 200-14 240-20v38H0Z"
           className="fill-sugar"

@@ -4,155 +4,181 @@ import { mainNav } from "@/data/navigation";
 import { BrandBadge } from "@/components/shared/brand-badge";
 import { Wordmark } from "@/components/shared/wordmark";
 import {
-  FacebookIcon,
   InstagramIcon,
   WhatsAppIcon,
-  YoutubeIcon,
 } from "@/components/shared/social-icons";
 import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/whatsapp";
-import type { ComponentType, ReactNode } from "react";
 
-const links = [...mainNav, { label: "How to order", href: "#order" }];
+const exploreLinks = [
+  ...mainNav,
+  { label: "Our promise", href: "#promise" },
+  { label: "How to order", href: "#order" },
+];
 
-function Contact({
-  icon: Icon,
-  children,
-}: {
-  icon: ComponentType<{ className?: string }>;
-  children: ReactNode;
-}) {
-  return (
-    <li className="flex items-center gap-2">
-      <Icon className="text-butterscotch size-4 shrink-0" />
-      {children}
-    </li>
-  );
-}
+const cakeLinks = [
+  { label: "Classic Ice Cakes", href: "#flavours" },
+  { label: "Chocolate Flavours", href: "#flavours" },
+  { label: "Special Cakes", href: "#flavours" },
+  { label: "Customised Cakes", href: "#custom" },
+];
 
-function Pending({ label }: { label: string }) {
-  return <span className="text-cream/45 italic">{label} to be added</span>;
-}
-
-/** Slim full-width footer: brand, links and socials, then contact and copyright. */
+/** Dark multi-column footer with brand, links, contact details and Instagram. */
 export function SiteFooter() {
   const { address, phone, email } = siteConfig.contact;
+  const instagram = siteConfig.social.instagram;
   const whatsapp = buildWhatsAppUrl();
   const whatsappNumber = formatWhatsAppNumber();
-  const socials = [
-    {
-      label: "Instagram",
-      href: siteConfig.social.instagram,
-      icon: InstagramIcon,
-    },
-    { label: "Facebook", href: siteConfig.social.facebook, icon: FacebookIcon },
-    { label: "YouTube", href: siteConfig.social.youtube, icon: YoutubeIcon },
-    { label: "WhatsApp", href: whatsapp ?? "", icon: WhatsAppIcon },
-  ];
 
   return (
-    <footer className="bg-roast text-cream">
-      <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-        {/* Top row */}
-        <div className="flex flex-col items-center gap-5 py-8 text-center lg:flex-row lg:justify-between lg:text-left">
-          <a
-            href="#top"
-            className="flex items-center gap-3"
-            aria-label={`${siteConfig.name}, back to top`}
-          >
-            <BrandBadge size={44} />
-            <Wordmark className="text-cream text-[28px]" />
-          </a>
+    <footer className="bg-ink text-cream border-cream/10 border-t">
+      <div className="mx-auto max-w-[1320px] px-5 pt-14 pb-24 sm:pb-12 md:px-10 lg:pr-32">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.25fr]">
+          {/* Brand column */}
+          <div>
+            <a
+              href="#top"
+              className="inline-flex items-center gap-3"
+              aria-label={`${siteConfig.name}, back to top`}
+            >
+              <BrandBadge size={48} />
+              <Wordmark className="text-cream text-[30px]" />
+            </a>
+            <p className="text-latte mt-3 max-w-[18rem] text-[14px] leading-relaxed">
+              {siteConfig.tagline}
+            </p>
+            <div className="mt-5 flex items-center gap-2.5">
+              {instagram && (
+                <a
+                  href={instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Smooth n' Cake on Instagram"
+                  className="bg-roast text-cream hover:bg-butterscotch hover:text-ink ring-cream/10 grid size-11 place-items-center rounded-full ring-1 transition-colors"
+                >
+                  <InstagramIcon className="size-5" />
+                </a>
+              )}
+              {whatsapp && (
+                <a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Smooth n' Cake on WhatsApp"
+                  className="bg-roast text-cream ring-cream/10 grid size-11 place-items-center rounded-full ring-1 transition-colors hover:bg-[#1f9d55] hover:text-white"
+                >
+                  <WhatsAppIcon className="size-5" />
+                </a>
+              )}
+            </div>
+            <p className="text-latte/75 mt-5 text-[13px]">
+              © {siteConfig.name}. All rights reserved.
+            </p>
+          </div>
 
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1">
-              {links.map((l) => (
-                <li key={l.href}>
+          {/* Column 1: Know Us */}
+          <nav aria-label="Explore">
+            <h2 className="text-butterscotch text-[13px] font-bold tracking-wider uppercase">
+              Know Us
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {exploreLinks.map((link) => (
+                <li key={link.label}>
                   <a
-                    href={l.href}
-                    className="text-cream/75 hover:text-butterscotch inline-flex min-h-11 items-center text-[15px] font-medium transition-colors"
+                    href={link.href}
+                    className="text-latte hover:text-cream inline-block py-0.5 text-[14.5px] font-medium transition-colors"
                   >
-                    {l.label}
+                    {link.label}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <ul className="-mx-2 flex" aria-label="Social media">
-            {socials.map(({ label, href, icon: Icon }) => (
-              <li key={label}>
-                {href ? (
+          {/* Column 2: Our Cakes */}
+          <nav aria-label="Our cakes">
+            <h2 className="text-butterscotch text-[13px] font-bold tracking-wider uppercase">
+              Our Cakes
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {cakeLinks.map((link) => (
+                <li key={link.label}>
                   <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="text-cream hover:text-butterscotch grid size-11 place-items-center transition-colors"
+                    href={link.href}
+                    className="text-latte hover:text-cream inline-block py-0.5 text-[14.5px] font-medium transition-colors"
                   >
-                    <Icon className="size-5" />
+                    {link.label}
                   </a>
-                ) : (
-                  <span
-                    aria-label={`${label} (coming soon)`}
-                    title={`${label} link to be added`}
-                    className="text-cream/35 grid size-11 place-items-center"
-                  >
-                    <Icon className="size-5" />
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Bottom row */}
-        <div className="border-cream/10 text-cream/70 flex flex-col items-center gap-4 border-t pt-5 pb-24 text-[13.5px] sm:pb-6 lg:flex-row lg:justify-between lg:pr-48">
-          <address className="not-italic">
-            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              <Contact icon={MapPin}>
-                {address ? <span>{address}</span> : <Pending label="Address" />}
-              </Contact>
-              <Contact icon={Phone}>
-                {phone ? (
-                  <a
-                    href={`tel:${phone.replace(/\s/g, "")}`}
-                    className="hover:text-butterscotch"
-                  >
-                    {phone}
-                  </a>
-                ) : (
-                  <Pending label="Phone" />
-                )}
-              </Contact>
-              <Contact icon={Mail}>
-                {email ? (
-                  <a
-                    href={`mailto:${email}`}
-                    className="hover:text-butterscotch"
-                  >
-                    {email}
-                  </a>
-                ) : (
-                  <Pending label="Email" />
-                )}
-              </Contact>
-              {whatsapp && whatsappNumber && (
-                <Contact icon={WhatsAppIcon}>
-                  <a
-                    href={whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-cream hover:text-butterscotch"
-                  >
-                    {whatsappNumber}
-                  </a>
-                </Contact>
-              )}
+                </li>
+              ))}
             </ul>
-          </address>
-          <p className="text-cream/55">
-            © {siteConfig.name}. All rights reserved.
-          </p>
+          </nav>
+
+          {/* Column 3: Contact & Address */}
+          <div>
+            <h2 className="text-butterscotch text-[13px] font-bold tracking-wider uppercase">
+              Contact Us
+            </h2>
+            <address className="mt-4 not-italic">
+              <ul className="space-y-3 text-[14.5px]">
+                <li className="flex items-start gap-2.5">
+                  <MapPin className="text-butterscotch mt-0.5 size-4 shrink-0" />
+                  <span className="text-latte">
+                    {address || (
+                      <span className="text-latte/60 italic">
+                        Address to be added
+                      </span>
+                    )}
+                  </span>
+                </li>
+                {(whatsappNumber || phone) && (
+                  <li className="flex items-center gap-2.5">
+                    <Phone className="text-butterscotch size-4 shrink-0" />
+                    {whatsapp && whatsappNumber ? (
+                      <a
+                        href={whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-cream hover:text-butterscotch font-semibold transition-colors"
+                      >
+                        {whatsappNumber}
+                      </a>
+                    ) : (
+                      <a
+                        href={`tel:${phone.replace(/\s/g, "")}`}
+                        className="text-cream hover:text-butterscotch font-semibold transition-colors"
+                      >
+                        {phone}
+                      </a>
+                    )}
+                  </li>
+                )}
+                {instagram && (
+                  <li className="flex items-center gap-2.5">
+                    <InstagramIcon className="text-butterscotch size-4 shrink-0" />
+                    <a
+                      href={instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cream hover:text-butterscotch font-semibold transition-colors"
+                    >
+                      @smoothnkarthik
+                    </a>
+                  </li>
+                )}
+                {email && (
+                  <li className="flex items-center gap-2.5">
+                    <Mail className="text-butterscotch size-4 shrink-0" />
+                    <a
+                      href={`mailto:${email}`}
+                      className="text-latte hover:text-butterscotch transition-colors"
+                    >
+                      {email}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </address>
+          </div>
         </div>
       </div>
     </footer>

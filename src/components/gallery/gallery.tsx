@@ -31,7 +31,6 @@ export function Gallery() {
         <SectionHeading
           id="gallery-title"
           title="Our cake gallery"
-          intro="Drag the line or use the arrows to look through cakes from our kitchen."
           className="px-5"
         />
         <PolaroidLineCarousel

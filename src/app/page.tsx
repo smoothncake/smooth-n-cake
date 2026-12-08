@@ -5,9 +5,9 @@ import { Hero } from "@/components/sections/hero";
 import { Features } from "@/components/sections/features";
 import { Flavours } from "@/components/sections/flavours";
 import { CustomCakes } from "@/components/sections/custom-cakes";
-import { Process } from "@/components/sections/process";
 import { Gallery } from "@/components/gallery/gallery";
 import { Story } from "@/components/sections/story";
+import { PromiseSection } from "@/components/sections/promise";
 import { OrderGuide } from "@/components/sections/order-guide";
 
 export default function Home() {
@@ -16,12 +16,12 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <Features />
         <Flavours />
+        <Features />
         <CustomCakes />
         <Gallery />
-        <Process />
         <Story />
+        <PromiseSection />
         <OrderGuide />
       </main>
       <SiteFooter />

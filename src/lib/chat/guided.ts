@@ -1,6 +1,7 @@
 /**
- * Offline order flow: when no AI provider answers, the chat still takes an order by asking one
- * question at a time and then shows the WhatsApp order card. Keys match chat.order.fields.
+ * Guided order flow: collects flavour, occasion, quantity, date, customisation,
+ * cake message and customer name, then builds the WhatsApp order card.
+ * Keys match chat.order.fields.
  */
 import { cakes } from "@/data/cakes";
 
@@ -14,40 +15,54 @@ export type GuidedStep = {
 
 export const guidedSteps: GuidedStep[] = [
   {
+    key: "flavour",
+    question: "Which cake flavour would you like?",
+    chips: [
+      ...cakes
+        .filter((c) => c.featured)
+        .slice(0, 4)
+        .map((c) => c.name),
+      "Custom / Not sure yet",
+    ],
+    skip: ["Custom / Not sure yet"],
+  },
+  {
     key: "occasion",
-    question: "Lovely, let's plan it together. What's the occasion?",
+    question: "What's the occasion?",
     chips: ["Birthday", "Anniversary", "Wedding", "Kids' party", "Theme party"],
   },
   {
-    key: "for",
-    question: "Who is the cake for?",
-    chips: ["My friend", "My partner", "My child", "My parents", "Myself"],
+    key: "size",
+    question: "How much quantity / weight do you need?",
+    chips: [
+      "500g (Half kg)",
+      "1 kg",
+      "1.5 kg",
+      "2 kg",
+      "Custom / Multi-tier",
+    ],
   },
   {
     key: "date",
-    question: "What date do you need it?",
-  },
-  {
-    key: "flavour",
-    question: "Which flavour would you like?",
-    chips: [...cakes.slice(0, 4).map((c) => c.name), "Not sure yet"],
-    skip: ["Not sure yet"],
-  },
-  {
-    key: "size",
-    question: "Roughly how many guests, or what size?",
-    chips: ["Up to 10", "10–20", "20–40", "40+"],
+    question: "When do you need the cake? (Date & time)",
+    chips: ["Tomorrow", "This weekend", "Next week"],
   },
   {
     key: "design",
     question:
-      "Any design, colours or theme in mind? You can also send reference photos on WhatsApp.",
-    chips: ["Keep it simple"],
+      "Any customisation needed? (Colours, theme, eggless, heart shape or photo cake)",
+    chips: [
+      "Standard design",
+      "Eggless",
+      "Heart shape",
+      "Photo cake",
+      "Custom theme",
+    ],
   },
   {
     key: "message",
-    question: "What should we write on the cake?",
-    chips: ["No message"],
+    question: "What message should we write on the cake?",
+    chips: ["Happy Birthday", "Happy Anniversary", "No message"],
     skip: ["No message"],
   },
   {

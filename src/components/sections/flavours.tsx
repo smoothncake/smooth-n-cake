@@ -10,36 +10,81 @@ import {
   CoverflowCarousel,
   type CoverflowSlide,
 } from "@/components/ui/coverflow-carousel";
+import { cn } from "@/lib/utils";
 
-const SIGNATURE = new Set(["butterscotch", "blueberry"]);
+const CATEGORIES = [
+  "Flavours",
+  "Chocolate Flavours",
+  "Special Cakes",
+  "Special Chocolate",
+] as const;
 
-const slides: CoverflowSlide[] = cakes.map((c) => ({
-  src: c.image.src,
-  alt: c.image.alt,
-  title: c.name,
-}));
+type Category = (typeof CATEGORIES)[number];
 
 /** The ice cake flavours as a 3D coverflow; the centred cake can be ordered. */
 export function Flavours() {
+  const [activeCategory, setActiveCategory] = useState<Category>("Flavours");
   const [active, setActive] = useState(0);
-  const cake = cakes[active];
+
+  const visibleCakes = cakes.filter((c) =>
+    c.categories.includes(activeCategory),
+  );
+  const cake = visibleCakes[active] ?? visibleCakes[0];
+
+  const slides: CoverflowSlide[] = visibleCakes.map((c) => ({
+    src: c.image.src,
+    alt: c.image.alt,
+    title: c.name,
+  }));
+
+  function selectCategory(category: Category) {
+    setActiveCategory(category);
+    setActive(0);
+  }
 
   return (
     <section
       id="flavours"
       aria-labelledby="flavours-title"
-      className="scroll-mt-6 overflow-x-clip pt-20 pb-6 md:pt-28"
+      className="scroll-mt-6 overflow-x-clip pt-20 pb-12 md:pt-28 md:pb-16"
     >
       <SectionHeading
         id="flavours-title"
         title="Signature ice cakes"
-        intro="Soft, creamy ice cakes in the flavours everyone asks for, made fresh to order. Drag, swipe or use the arrows."
         className="px-5"
       />
 
+      <div
+        role="tablist"
+        aria-label="Cake categories"
+        className="mt-8 flex flex-wrap justify-center gap-2.5 px-5"
+      >
+        {CATEGORIES.map((category) => {
+          const isSelected = activeCategory === category;
+          return (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => selectCategory(category)}
+              className={cn(
+                "min-h-11 rounded-full px-5 text-[14px] font-semibold transition-colors",
+                isSelected
+                  ? "bg-cocoa text-cream shadow-[0_10px_24px_-12px_rgba(42,26,16,0.6)]"
+                  : "bg-vanilla text-cocoa hover:bg-toffee",
+              )}
+            >
+              {category}
+            </button>
+          );
+        })}
+      </div>
+
       <CoverflowCarousel
+        key={activeCategory}
         slides={slides}
-        label="Ice cake flavours"
+        label={`${activeCategory} ice cakes`}
         cardWidth="clamp(190px, 26vw, 320px)"
         imageSizes="(min-width: 1024px) 320px, 60vw"
         showNavigation
@@ -55,7 +100,7 @@ export function Flavours() {
         className="animate-in fade-in mx-auto mt-6 flex max-w-xl flex-col items-center px-5 text-center duration-300"
       >
         <div className="flex flex-wrap items-center justify-center gap-2">
-          {SIGNATURE.has(cake.slug) && (
+          {cake.featured && (
             <span className="bg-caramel rounded-full px-3 py-1 text-[11px] font-bold tracking-wide text-white">
               Signature
             </span>
@@ -66,7 +111,7 @@ export function Flavours() {
             </span>
           )}
         </div>
-        <h3 className="font-display text-cocoa mt-2 text-[clamp(2.2rem,4vw,3rem)] leading-tight">
+        <h3 className="font-display text-cocoa mt-2 text-[clamp(2.2rem,4vw,3rem)] leading-tight font-semibold">
           {cake.name}
         </h3>
         <p className="text-cocoa-soft mt-1 text-[16px] leading-relaxed">

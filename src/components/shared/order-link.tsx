@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { buildWhatsAppUrl, type EnquiryDetails } from "@/lib/whatsapp";
+import type { EnquiryDetails } from "@/lib/whatsapp";
 import { openChat } from "@/lib/chat-events";
 
 interface Props {
@@ -12,8 +12,9 @@ interface Props {
 }
 
 /**
- * Opens WhatsApp prefilled with the cake details when a number is configured;
- * otherwise opens the on-page chat assistant, which takes the order.
+ * Opens the on-page cake assistant pre-seeded with the selected cake or
+ * occasion so it can collect quantity, date and customisation before drafting
+ * the WhatsApp message.
  */
 export function OrderLink({
   details = {},
@@ -21,20 +22,14 @@ export function OrderLink({
   children,
   ...rest
 }: Props) {
-  const url = buildWhatsAppUrl(details);
   return (
-    <a
-      href={url ?? "#order"}
-      {...(url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      onClick={(e) => {
-        if (url) return;
-        e.preventDefault();
-        openChat();
-      }}
+    <button
+      type="button"
+      onClick={() => openChat(details)}
       className={className}
       aria-label={rest["aria-label"]}
     >
       {children}
-    </a>
+    </button>
   );
 }

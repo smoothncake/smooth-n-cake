@@ -30,7 +30,7 @@ export function SectionHeading({
       <h2
         id={id}
         className={cn(
-          "font-display text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.05]",
+          "font-display text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.05] font-semibold",
           tone === "dark" ? "text-cream" : "text-cocoa",
         )}
       >
