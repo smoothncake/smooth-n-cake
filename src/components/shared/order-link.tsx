@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { buildWhatsAppUrl, type EnquiryDetails } from "@/lib/whatsapp";
-import { prefillEnquiry } from "@/lib/enquiry-events";
+import { openChat } from "@/lib/chat-events";
 
 interface Props {
   details?: EnquiryDetails;
@@ -13,7 +13,7 @@ interface Props {
 
 /**
  * Opens WhatsApp prefilled with the cake details when a number is configured;
- * otherwise scrolls to the on-page order form and prefills it.
+ * otherwise opens the on-page chat assistant, which takes the order.
  */
 export function OrderLink({
   details = {},
@@ -26,7 +26,11 @@ export function OrderLink({
     <a
       href={url ?? "#order"}
       {...(url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      onClick={() => !url && prefillEnquiry(details)}
+      onClick={(e) => {
+        if (url) return;
+        e.preventDefault();
+        openChat();
+      }}
       className={className}
       aria-label={rest["aria-label"]}
     >

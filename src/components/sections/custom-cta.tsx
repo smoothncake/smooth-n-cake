@@ -37,7 +37,7 @@ export function CustomCta() {
               Order custom cake
             </OrderLink>
             <a href="#order" className={ghostCta}>
-              Use the order form
+              See how to order
             </a>
           </div>
         </div>

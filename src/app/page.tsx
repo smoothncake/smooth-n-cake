@@ -10,7 +10,7 @@ import { CustomCta } from "@/components/sections/custom-cta";
 import { Process } from "@/components/sections/process";
 import { Gallery } from "@/components/gallery/gallery";
 import { Story } from "@/components/sections/story";
-import { Enquiry } from "@/components/sections/enquiry";
+import { OrderGuide } from "@/components/sections/order-guide";
 
 export default function Home() {
   return (
@@ -27,7 +27,7 @@ export default function Home() {
         <Process />
         <Gallery />
         <Story />
-        <Enquiry />
+        <OrderGuide />
       </main>
       <SiteFooter />
       <ChatLauncher />

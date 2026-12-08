@@ -4,9 +4,9 @@
 
 ## Concept
 
-The hero is dark: the owner's butterscotch cake on black, full-bleed, ending in rounded bottom corners. Below it the page turns light (sugar). Dark **rounded ink panels**, inset from the page edges, break up the light sections: the custom-cake banner, the gallery and the footer. That gives a light / dark rhythm with no seams.
+The hero is dark: the owner's butterscotch cake on black, full-bleed, ending in a layered wave (a butterscotch band behind a sugar wave) that flows into the light page. The wave dips low on the right so the whole cake stays visible. Below it the page turns light (sugar). Dark **rounded ink panels**, inset from the page edges, break up the light sections: the custom-cake banner, the gallery and the footer. That gives a light / dark rhythm with no seams.
 
-Never use gradient smudges, hairlines, drips, waves or dome frames. The owner rejected all of them, and the drip look belongs to another client. Never add small kicker or eyebrow labels above headings, or "Step N" labels. The owner asked for them to be removed.
+The hero wave is the only wave: the owner asked for it. Never use gradient smudges, hairlines, drips, other waves or dome frames. The owner rejected all of them, and the drip look belongs to another client. Never add small kicker or eyebrow labels above headings, or "Step N" labels. The owner asked for them to be removed.
 
 Page order:
 
@@ -20,7 +20,7 @@ Page order:
 8. How it works
 9. Gallery (dark)
 10. Story
-11. Order form
+11. Order your cake: a guide to ordering through the chat assistant, with a five-step timeline
 12. Footer (dark)
 
 ## Colour
@@ -62,6 +62,8 @@ WhatsApp send buttons keep WhatsApp green (#1F9D55). The chat window has its own
   - No prices or ratings until the owner supplies real ones.
 - **Custom kinds cards** (`sections/custom-kinds.tsx`, data in `data/custom-kinds.ts`): pastel cards, each with an icon disc, a title, a line of copy and an arrow button that starts a WhatsApp enquiry for that occasion.
 - **Gallery** (`gallery/gallery.tsx`): four photos in a staggered two-column mosaic, each tile with one larger outer corner, with the text beside it. Tapping a tile starts an enquiry about that cake.
+- **Order guide** (`sections/order-guide.tsx`, steps in `data/order-steps.ts`): an "Open the chat" button, a preview of the chat's real first question, and a numbered timeline. There is no on-page form. Every `OrderLink` opens WhatsApp when a number is set, and otherwise opens the chat via `openChat()` in `lib/chat-events.ts`.
+- **Footer** (`layout/site-footer.tsx`), styled after the owner's reference: a dark roast rounded panel with columns for the brand and socials, quick links, flavours and contact. A WhatsApp pill takes the place of a newsletter box (there is no newsletter). A leaf sprig sits in the corner.
 - **Dark panel:** `bg-ink rounded-[36px] md:rounded-[52px]` inside `px-3 md:px-5` on the sugar page.
 
 ## Motion (`motion/react`)

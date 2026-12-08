@@ -1,7 +1,7 @@
-import Image from "next/image";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { img } from "@/data/images";
+import { cakes } from "@/data/cakes";
+import { mainNav } from "@/data/navigation";
 import { BrandBadge } from "@/components/shared/brand-badge";
 import { Wordmark } from "@/components/shared/wordmark";
 import {
@@ -14,6 +14,35 @@ import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/whatsapp";
 
 function Pending({ label }: { label: string }) {
   return <span className="text-cream/45 italic">{label} to be added</span>;
+}
+
+const quickLinks = [...mainNav, { label: "How to order", href: "#order" }];
+
+const headingClass = "text-cream text-[16px] font-bold";
+const linkClass =
+  "text-cream/70 hover:text-butterscotch inline-flex min-h-8 items-center text-[15px] transition-colors";
+
+/** Sprig of leaves drawn in outline, bottom-right decoration. */
+function Sprig({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      aria-hidden
+      className={className}
+    >
+      <path d="M22 118C40 88 62 58 104 14" />
+      <path d="M48 80c-14-4-22-16-22-30 14 2 24 14 22 30Z" />
+      <path d="M48 80c4-14 16-22 30-22-2 14-14 24-30 22Z" />
+      <path d="M68 54c-12-6-18-18-16-32 13 4 20 18 16 32Z" />
+      <path d="M68 54c6-12 18-18 32-16-4 13-18 20-32 16Z" />
+      <path d="M86 32c-6-10-6-20 0-28 7 7 8 18 0 28Z" />
+      <path d="M86 32c8-6 18-8 28-4-6 7-17 10-28 4Z" />
+    </svg>
+  );
 }
 
 export function SiteFooter() {
@@ -33,19 +62,24 @@ export function SiteFooter() {
 
   return (
     <footer className="text-cream px-3 pt-6 pb-3 md:px-5 md:pb-5">
-      <div className="bg-ink ring-cream/[0.05] mx-auto max-w-[1440px] rounded-[36px] px-5 pt-16 ring-1 md:rounded-[52px] md:px-10 md:pt-20 lg:px-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_auto_1.1fr_auto_1fr] lg:gap-0">
+      <div className="bg-roast relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] px-6 pt-14 md:rounded-[40px] md:px-12 lg:px-16">
+        <Sprig className="text-butterscotch/70 pointer-events-none absolute -right-3 -bottom-4 size-28 md:size-36" />
+
+        <div className="relative grid grid-cols-2 gap-x-6 gap-y-12 md:gap-x-10 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1.4fr]">
           {/* Brand */}
-          <div className="flex flex-col items-center text-center lg:pr-12">
-            <BrandBadge size={92} className="ring-gold/40 ring-2" />
-            <Wordmark className="text-gold mt-4 text-[44px]" />
-            <p className="text-gold/70 mt-1 text-[12px] font-bold tracking-[0.3em]">
-              — HOME MADE CAKES —
-            </p>
-            <p className="text-cream/70 mt-5 max-w-[19rem] text-[14px] leading-relaxed">
+          <div className="col-span-2 lg:col-span-1">
+            <a
+              href="#top"
+              className="inline-flex items-center gap-3"
+              aria-label={`${siteConfig.name}, back to top`}
+            >
+              <BrandBadge size={56} />
+              <Wordmark className="text-cream text-[34px]" />
+            </a>
+            <p className="text-cream/70 mt-4 max-w-[19rem] text-[15px] leading-relaxed">
               {siteConfig.tagline}
             </p>
-            <ul className="mt-6 flex gap-3" aria-label="Social media">
+            <ul className="mt-6 flex gap-1" aria-label="Social media">
               {socials.map(({ label, href, icon: Icon }) => (
                 <li key={label}>
                   {href ? (
@@ -54,17 +88,17 @@ export function SiteFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="border-gold/50 text-gold hover:bg-gold hover:text-ink grid size-11 place-items-center rounded-full border transition-colors"
+                      className="text-cream hover:text-butterscotch grid size-11 place-items-center rounded-full transition-colors"
                     >
-                      <Icon className="size-[18px]" />
+                      <Icon className="size-[22px]" />
                     </a>
                   ) : (
                     <span
                       aria-label={`${label} (coming soon)`}
                       title={`${label} link to be added`}
-                      className="border-gold/25 text-gold/45 grid size-11 place-items-center rounded-full border"
+                      className="text-cream/35 grid size-11 place-items-center"
                     >
-                      <Icon className="size-[18px]" />
+                      <Icon className="size-[22px]" />
                     </span>
                   )}
                 </li>
@@ -72,34 +106,56 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <span aria-hidden className="bg-gold/20 hidden w-px lg:block" />
+          {/* Quick links */}
+          <nav aria-labelledby="footer-links">
+            <h2 id="footer-links" className={headingClass}>
+              Quick links
+            </h2>
+            <ul className="mt-4 space-y-1">
+              {quickLinks.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className={linkClass}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Flavours */}
+          <div>
+            <h2 className={headingClass}>Flavours</h2>
+            <ul className="mt-4 space-y-1">
+              {cakes.slice(0, 6).map((c) => (
+                <li key={c.slug}>
+                  <a href="#flavours" className={linkClass}>
+                    {c.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {/* Contact */}
-          <div className="lg:px-12">
-            <h2 className="text-gold text-[13px] font-extrabold tracking-[0.22em]">
-              CONTACT US
-            </h2>
-            <address className="mt-6 space-y-5 text-[15px] leading-relaxed not-italic">
-              <p className="flex gap-4">
+          <div className="col-span-2 lg:col-span-1">
+            <h2 className={headingClass}>Contact us</h2>
+            <address className="text-cream/70 mt-4 space-y-3 text-[15px] leading-relaxed not-italic">
+              <p className="flex gap-3">
                 <MapPin
-                  className="text-gold mt-0.5 size-5 shrink-0"
-                  strokeWidth={1.5}
+                  className="text-butterscotch mt-0.5 size-5 shrink-0"
+                  strokeWidth={1.6}
                 />
-                {address ? (
-                  <span className="text-cream/85">{address}</span>
-                ) : (
-                  <Pending label="Address" />
-                )}
+                {address ? <span>{address}</span> : <Pending label="Address" />}
               </p>
-              <p className="flex gap-4">
+              <p className="flex gap-3">
                 <Phone
-                  className="text-gold mt-0.5 size-5 shrink-0"
-                  strokeWidth={1.5}
+                  className="text-butterscotch mt-0.5 size-5 shrink-0"
+                  strokeWidth={1.6}
                 />
                 {phone ? (
                   <a
                     href={`tel:${phone.replace(/\s/g, "")}`}
-                    className="text-cream/85 hover:text-gold"
+                    className="hover:text-butterscotch"
                   >
                     {phone}
                   </a>
@@ -107,29 +163,15 @@ export function SiteFooter() {
                   <Pending label="Phone number" />
                 )}
               </p>
-              {whatsapp && whatsappNumber && (
-                <p className="flex gap-4">
-                  <WhatsAppIcon className="text-gold mt-0.5 size-5 shrink-0" />
-                  <a
-                    href={whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-cream/85 hover:text-gold"
-                  >
-                    {whatsappNumber}
-                    <span className="text-cream/50"> (WhatsApp)</span>
-                  </a>
-                </p>
-              )}
-              <p className="flex gap-4">
+              <p className="flex gap-3">
                 <Mail
-                  className="text-gold mt-0.5 size-5 shrink-0"
-                  strokeWidth={1.5}
+                  className="text-butterscotch mt-0.5 size-5 shrink-0"
+                  strokeWidth={1.6}
                 />
                 {email ? (
                   <a
                     href={`mailto:${email}`}
-                    className="text-cream/85 hover:text-gold"
+                    className="hover:text-butterscotch"
                   >
                     {email}
                   </a>
@@ -138,32 +180,33 @@ export function SiteFooter() {
                 )}
               </p>
             </address>
-            <p className="font-script text-butterscotch mt-8 text-[26px]">
-              Freshly baked every day!
-            </p>
-          </div>
-
-          <span aria-hidden className="bg-gold/20 hidden w-px lg:block" />
-
-          {/* Mural */}
-          <div className="md:col-span-2 lg:col-span-1 lg:pl-12">
-            <div className="bg-cream mx-auto max-w-[340px] rounded-[28px] p-2 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
-              <div className="relative aspect-square overflow-hidden rounded-[22px]">
-                <Image
-                  src={img.mural.src}
-                  alt={img.mural.alt}
-                  fill
-                  sizes="340px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+            {whatsapp && whatsappNumber && (
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group border-butterscotch/70 hover:border-butterscotch mt-6 flex max-w-[360px] items-center justify-between gap-3 rounded-full border py-1.5 pr-1.5 pl-5 transition-colors"
+              >
+                <span className="text-[15px]">
+                  <span className="text-cream/60">WhatsApp </span>
+                  {whatsappNumber}
+                </span>
+                <span className="bg-butterscotch text-ink grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5">
+                  <ArrowRight className="size-[18px]" />
+                </span>
+              </a>
+            )}
           </div>
         </div>
 
-        <div className="border-gold/20 text-cream/55 mt-14 flex flex-col items-center justify-between gap-3 border-t py-7 text-[13px] sm:flex-row">
+        <div className="border-cream/15 text-cream/60 relative mt-12 flex flex-col items-center justify-between gap-3 border-t pt-6 pb-24 text-[13px] sm:flex-row sm:pr-28 sm:pb-6">
           <p>© {siteConfig.name}. All rights reserved.</p>
-          <p>Handbaked with love</p>
+          <a
+            href="#top"
+            className="hover:text-butterscotch min-h-8 content-center"
+          >
+            Back to top
+          </a>
         </div>
       </div>
     </footer>

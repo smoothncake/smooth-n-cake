@@ -82,7 +82,7 @@ export function Gallery() {
           <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             <OrderLink className={primaryCta}>Order a cake</OrderLink>
             <a href="#order" className={ghostCta}>
-              Plan a custom cake
+              How to order
             </a>
           </div>
         </div>

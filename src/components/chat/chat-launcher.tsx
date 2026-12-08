@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { MessageCircle } from "lucide-react";
 import { chat } from "@/lib/chat/config";
 import { BrandBadge } from "@/components/shared/brand-badge";
+import { OPEN_CHAT_EVENT } from "@/lib/chat-events";
 
 // The chat window loads only when someone opens it, so it costs the page nothing at first.
 const loadPanel = () => import("./chat-panel");
@@ -22,6 +23,16 @@ export function ChatLauncher() {
       ? 0
       : window.setTimeout(() => setHint(true), 6000);
     return () => window.clearTimeout(t);
+  }, [hintKey]);
+
+  useEffect(() => {
+    const onOpen = () => {
+      setOpen(true);
+      setHint(false);
+      sessionStorage.setItem(hintKey, "1");
+    };
+    window.addEventListener(OPEN_CHAT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
   }, [hintKey]);
 
   const close = useCallback(() => setOpen(false), []);

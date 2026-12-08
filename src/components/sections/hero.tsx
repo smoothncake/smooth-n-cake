@@ -60,7 +60,7 @@ export function Hero() {
     <section
       ref={ref}
       id="top"
-      className="relative overflow-hidden rounded-b-[36px] bg-black md:rounded-b-[56px] lg:h-[100svh] lg:min-h-[680px]"
+      className="relative overflow-hidden bg-black lg:h-[100svh] lg:min-h-[680px]"
     >
       {/* Desktop: the photograph fills the hero, cake on the right */}
       <motion.div
@@ -153,7 +153,7 @@ export function Hero() {
         href="#flavours"
         aria-label="Scroll to flavours"
         style={{ opacity: textOpacity }}
-        className="text-latte absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[12px] font-semibold tracking-[0.2em] lg:flex"
+        className="text-latte absolute bottom-28 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[12px] font-semibold tracking-[0.2em] lg:flex"
       >
         SCROLL
         <span className="bg-cream/15 relative block h-12 w-[2px] overflow-hidden rounded-full">
@@ -164,6 +164,22 @@ export function Hero() {
           />
         </span>
       </motion.a>
+      {/* Wave into the light page */}
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 140"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 -bottom-px z-[5] h-[56px] w-full md:h-[90px] lg:h-[120px]"
+      >
+        <path
+          d="M0 26c220-32 440-20 640 16s400 60 560 58 200-12 240-18v58H0Z"
+          className="fill-butterscotch/45"
+        />
+        <path
+          d="M0 46c220-36 440-24 640 14s400 64 560 62 200-14 240-20v38H0Z"
+          className="fill-sugar"
+        />
+      </svg>
     </section>
   );
 }
