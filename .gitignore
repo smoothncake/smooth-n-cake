@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# env template is safe to commit
+!.env.example
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# editors / OS / temp
+.vscode/*
+!.vscode/extensions.json
+.idea
+Thumbs.db
+*.log
+*.tmp
+.claude/settings.local.json

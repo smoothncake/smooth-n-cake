@@ -1,0 +1,14 @@
+/**
+ * Business configuration. Contact details are intentionally empty until
+ * confirmed by the owner — never invent them.
+ */
+export const siteConfig = {
+  name: "Smooth 'n Cake",
+  description: "Boutique cake bakery — signature and custom celebration cakes.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  contact: {
+    email: "",
+    address: "",
+    instagram: "",
+  },
+} as const;
