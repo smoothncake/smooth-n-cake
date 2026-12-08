@@ -38,12 +38,11 @@ export function Process() {
     <section
       id="process"
       aria-labelledby="process-title"
-      className="bg-ink px-3 py-6 md:px-5"
+      className="px-5 py-20 md:px-10 md:py-28"
     >
-      <div className="bg-espresso mx-auto max-w-[1440px] rounded-[36px] px-5 py-20 md:rounded-[52px] md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
         <SectionHeading
           id="process-title"
-          kicker="How it works"
           title="From your idea to the first slice"
           intro="Ordering a custom cake is simple. Four easy steps, all on WhatsApp."
         />
@@ -52,7 +51,7 @@ export function Process() {
           {/* Rail: horizontal on desktop, vertical on mobile */}
           <div
             aria-hidden
-            className="bg-cream/10 absolute top-[42px] right-[12.5%] left-[12.5%] hidden h-[3px] rounded-full lg:block"
+            className="bg-cocoa/10 absolute top-[42px] right-[12.5%] left-[12.5%] hidden h-[3px] rounded-full lg:block"
           >
             <motion.div
               style={{ scaleX: reduce ? 1 : progress }}
@@ -61,7 +60,7 @@ export function Process() {
           </div>
           <div
             aria-hidden
-            className="bg-cream/10 absolute top-10 bottom-10 left-[41px] w-[3px] rounded-full lg:hidden"
+            className="bg-cocoa/10 absolute top-10 bottom-10 left-[41px] w-[3px] rounded-full lg:hidden"
           >
             <motion.div
               style={{ scaleY: reduce ? 1 : progress }}
@@ -83,8 +82,8 @@ export function Process() {
                     className={cn(
                       "relative grid size-[86px] shrink-0 place-items-center rounded-[26px] ring-1 transition-colors duration-500",
                       on
-                        ? "bg-butterscotch text-ink ring-butterscotch shadow-[0_18px_40px_-14px_rgba(234,165,60,0.6)] [--tile:var(--color-butterscotch)]"
-                        : "bg-roast text-butterscotch ring-cream/10 [--tile:var(--color-roast)]",
+                        ? "bg-butterscotch text-cocoa ring-butterscotch shadow-[0_18px_40px_-14px_rgba(234,165,60,0.7)] [--tile:var(--color-butterscotch)]"
+                        : "text-caramel ring-cocoa/10 bg-white [--tile:#ffffff]",
                     )}
                   >
                     <StepIcon index={i} active={on} className="size-12" />
@@ -92,22 +91,14 @@ export function Process() {
 
                   <div
                     className={cn(
-                      "bg-roast flex-1 rounded-[26px] p-5 ring-1 transition-[box-shadow,background-color] duration-500 md:p-6 lg:mt-7 lg:w-full lg:text-center",
-                      on ? "ring-butterscotch/35" : "ring-cream/[0.06]",
+                      "flex-1 rounded-[26px] bg-white p-5 shadow-[0_24px_50px_-34px_rgba(42,26,16,0.4)] ring-1 transition-[box-shadow,background-color] duration-500 md:p-6 lg:mt-7 lg:w-full lg:text-center",
+                      on ? "ring-butterscotch/60" : "ring-cocoa/[0.06]",
                     )}
                   >
-                    <p
-                      className={cn(
-                        "text-[13px] font-semibold transition-colors duration-500",
-                        on ? "text-butterscotch" : "text-latte/70",
-                      )}
-                    >
-                      Step {i + 1}
-                    </p>
-                    <h3 className="font-display text-cream mt-1 text-[1.4rem] leading-tight">
+                    <h3 className="font-display text-cocoa text-[1.75rem] leading-tight">
                       {step.title}
                     </h3>
-                    <p className="text-latte mt-2 text-[15px] leading-relaxed">
+                    <p className="text-cocoa-soft mt-2 text-[15px] leading-relaxed">
                       {step.description}
                     </p>
                   </div>

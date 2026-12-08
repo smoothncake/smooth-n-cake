@@ -32,8 +32,8 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="bg-ink text-cream px-3 pb-3 md:px-5 md:pb-5">
-      <div className="bg-espresso ring-cream/[0.05] mx-auto max-w-[1440px] rounded-[36px] px-5 pt-16 ring-1 md:rounded-[52px] md:px-10 md:pt-20 lg:px-16">
+    <footer className="text-cream px-3 pt-6 pb-3 md:px-5 md:pb-5">
+      <div className="bg-ink ring-cream/[0.05] mx-auto max-w-[1440px] rounded-[36px] px-5 pt-16 ring-1 md:rounded-[52px] md:px-10 md:pt-20 lg:px-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_auto_1.1fr_auto_1fr] lg:gap-0">
           {/* Brand */}
           <div className="flex flex-col items-center text-center lg:pr-12">

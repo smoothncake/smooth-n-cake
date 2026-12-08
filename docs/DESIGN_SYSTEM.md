@@ -1,58 +1,76 @@
 # Design System
 
-> Status: **implemented** in `src/app/globals.css` (Tailwind v4 `@theme inline`) and `src/app/layout.tsx` (`next/font`). Version 4: "Caramel Noir", set by the owner's dark butterscotch-cake photo.
+> Status: **implemented** in `src/app/globals.css` (Tailwind v4 `@theme inline`) and `src/app/layout.tsx` (`next/font`). Version 5: "Caramel Noir, light and dark": a light sugar page with dark ink panels, modelled on how the owner's reference site mixes the two.
 
 ## Concept
 
-A dark, moody dessert boutique. The butterscotch cake glows out of near-black in the hero, its dark edges dissolving into the page. Light product cards (styled after the owner's "best sellers" reference) and the cream mural card stand out against the dark background. Sections sit as **rounded espresso panels** floating on ink. There are no gradient smudges, hairlines, drips or waves: the owner rejected all of them.
+The hero is dark: the owner's butterscotch cake on black, full-bleed, ending in rounded bottom corners. Below it the page turns light (sugar). Dark **rounded ink panels**, inset from the page edges, break up the light sections: the custom-cake banner, the gallery and the footer. That gives a light / dark rhythm with no seams.
+
+Never use gradient smudges, hairlines, drips, waves or dome frames. The owner rejected all of them, and the drip look belongs to another client. Never add small kicker or eyebrow labels above headings, or "Step N" labels. The owner asked for them to be removed.
+
+Page order:
+
+1. Hero (dark)
+2. Flavour marquee
+3. Why choose us
+4. Signature ice cakes
+5. Customised cakes carousel
+6. Custom cakes we make (pastel cards)
+7. Custom cake banner (dark)
+8. How it works
+9. Gallery (dark)
+10. Story
+11. Order form
+12. Footer (dark)
 
 ## Colour
 
-| Token                             | Hex               | Use                                                        |
-| --------------------------------- | ----------------- | ---------------------------------------------------------- |
-| `ink`                             | #0D0907           | Page background                                            |
-| `espresso`                        | #17110D           | Rounded section panels, footer panel                       |
-| `roast` / `roast-light`           | #221914 / #2E231C | Dark cards (features, steps, form, promises)               |
-| `cream`                           | #FFF6EA           | Text on dark; light card background                        |
-| `latte`                           | #CDB8A3           | Secondary text on dark (10:1 on ink)                       |
-| `butterscotch` / `-soft`          | #EAA53C / #F4BF66 | Primary buttons (ink text), active states, icons, focus    |
-| `gold`                            | #E6BE7A           | Footer details                                             |
-| `oat`                             | #F3EBE1           | Photo backdrop inside light cards                          |
-| `cocoa` / `cocoa-soft`            | #2A1A10 / #6F5646 | Text on light cards                                        |
-| `caramel` / `caramel-deep`        | #A65A12 / #7E420C | Accents and buttons on light cards (4.9:1)                 |
+| Token                      | Hex               | Use                                              |
+| -------------------------- | ----------------- | ------------------------------------------------ |
+| `sugar`                    | #FFF8F0           | Page background                                  |
+| `vanilla`                  | #FBEEE0           | Soft fills, watermark text                       |
+| `ink`                      | #0D0907           | Dark panels, hero, scrolled header               |
+| `espresso`                 | #17110D           | Cards inside dark panels                         |
+| `cream` / `latte`          | #FFF6EA / #CDB8A3 | Text on dark                                     |
+| `butterscotch` / `-soft`   | #EAA53C / #F4BF66 | Primary buttons, featured card, active steps     |
+| `gold`                     | #E6BE7A           | Footer details                                   |
+| `cocoa` / `cocoa-soft`     | #2A1A10 / #6F5646 | Text on light                                    |
+| `caramel` / `caramel-deep` | #A65A12 / #7E420C | Accents on light (4.9:1)                         |
+| `cherry`                   | #D4483B           | Saved-favourite heart                            |
+| `blush` … `sky`            | pastels           | Washes for the "Custom cakes we make" cards only |
 
 WhatsApp send buttons keep WhatsApp green (#1F9D55). The chat window has its own `chat-*` tokens at the end of `globals.css`.
 
 ## Typography
 
-| Role     | Font                           | Notes                                                                         |
-| -------- | ------------------------------ | ----------------------------------------------------------------------------- |
-| Display  | **Caprasimo** (`font-display`) | A soft, chunky dessert-shop serif. One weight (400), no italic                |
-| Body     | **Outfit** (`font-sans`)       | Variable geometric sans                                                       |
-| Wordmark | **Yellowtail** (`font-script`) | Brush script that echoes the logo; also short section kickers                 |
+| Role     | Font                           | Notes                                                                                      |
+| -------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| Display  | **Norican** (`font-display`)   | A bold brush script, standing in for "Cream Cake", which is licensed for personal use only |
+| Body     | **Outfit** (`font-sans`)       | Variable geometric sans                                                                    |
+| Wordmark | **Yellowtail** (`font-script`) | Echoes the logo. Used for the wordmark only                                                |
 
 ## Components
 
 - **Buttons** (`shared/buttons.ts`):
-  - `primaryCta`: butterscotch background, for dark backgrounds.
-  - `ghostCta`: outlined.
+  - `primaryCta`: butterscotch background.
+  - `ghostCta`: outlined, for dark panels.
   - `caramelCta`: for light cards.
-- **Cake card** (`sections/flavours.tsx`):
-  - A cream card with an oat photo well and a "Signature" badge on butterscotch and blueberry.
-  - A heart that saves the cake to favourites (localStorage, `lib/favourites.ts`).
-  - A round caramel WhatsApp order button.
-  - No ratings or prices until the owner supplies real ones.
-- **Section panel:** `bg-espresso rounded-[36px] md:rounded-[52px]` inside `bg-ink px-3 md:px-5`.
-- **Hero photo:** a CSS `mask-image` (horizontal and vertical linear gradients, intersected) fades the photo's already-dark edges into `ink`.
+- **Section heading** (`shared/section-heading.tsx`): a Norican title plus an optional intro. `tone="dark"` sets it inside ink panels. There is no kicker.
+- **Cake card** (`sections/flavours.tsx`), styled after the owner's featured-food reference:
+  - A white card with a round photo, a heart (favourites in localStorage) and a round **+** order button. There is no WhatsApp icon on the cards.
+  - The first card, and any card on hover, turns butterscotch.
+  - No prices or ratings until the owner supplies real ones.
+- **Custom kinds cards** (`sections/custom-kinds.tsx`, data in `data/custom-kinds.ts`): pastel cards, each with an icon disc, a title, a line of copy and an arrow button that starts a WhatsApp enquiry for that occasion.
+- **Gallery** (`gallery/gallery.tsx`): four photos in a staggered two-column mosaic, each tile with one larger outer corner, with the text beside it. Tapping a tile starts an enquiry about that cake.
+- **Dark panel:** `bg-ink rounded-[36px] md:rounded-[52px]` inside `px-3 md:px-5` on the sugar page.
 
 ## Motion (`motion/react`)
 
-| Moment       | Behaviour                                                                                                     |
-| ------------ | ------------------------------------------------------------------------------------------------------------- |
-| Hero         | Headline lines rise from a mask. The cake fades and settles in, then drifts with parallax. On desktop only, the copy fades as you scroll |
-| Process      | A butterscotch rail fills with scroll (horizontal on desktop, vertical on mobile). Each step lights up as the rail reaches it, and its animated icon starts looping (typing dots, sliding knobs, whisk, flickering candle) |
-| Cards        | Staggered rise on view, lift on hover                                                                         |
-| Gallery      | Animated filter pill, masonry re-layout, keyboard lightbox                                                    |
-| Chat         | Panel pops in, typing dots, gentle pulse on the "Order now" launcher                                          |
+| Moment  | Behaviour                                                                                                                    |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Hero    | Headline lines rise from a mask. The cake scales in, then drifts with parallax                                               |
+| Process | A butterscotch rail fills with scroll. Each step tile lights up as the rail reaches it, and its animated icon starts looping |
+| Cards   | Staggered rise on view, lift on hover                                                                                        |
+| Chat    | Panel pops in, typing dots, gentle pulse on the "Order now" launcher                                                         |
 
 All motion respects `prefers-reduced-motion`. `html { overflow-anchor: none }` prevents scroll jumps caused by the parallax.

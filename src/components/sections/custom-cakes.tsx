@@ -70,7 +70,7 @@ function SideCard({
       <span className="relative block">
         <span
           aria-hidden
-          className={`border-butterscotch/70 ease-silk absolute inset-0 rounded-[20px] border-2 transition-transform duration-700 ${
+          className={`border-caramel/50 ease-silk absolute inset-0 rounded-[20px] border-2 transition-transform duration-700 ${
             side === "left"
               ? "-translate-x-4 -translate-y-4 group-hover:-translate-x-2 group-hover:-translate-y-2"
               : "translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2"
@@ -86,7 +86,7 @@ function SideCard({
           />
         </span>
       </span>
-      <span className="font-display text-cream mt-6 block text-center text-xl">
+      <span className="font-display text-cocoa mt-6 block text-center text-[1.6rem]">
         {slide.name}
       </span>
     </button>
@@ -107,11 +107,11 @@ export function CustomCakes() {
     <section
       id="custom"
       aria-labelledby="custom-title"
-      className="bg-ink relative overflow-hidden py-24 md:py-32"
+      className="relative overflow-hidden py-24 md:py-32"
     >
       <span
         aria-hidden
-        className="font-script text-cream/[0.035] pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 text-[22vw] leading-none whitespace-nowrap select-none"
+        className="font-display text-vanilla pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 text-[22vw] leading-none whitespace-nowrap select-none"
       >
         Custom
       </span>
@@ -119,7 +119,6 @@ export function CustomCakes() {
       <div className="relative mx-auto max-w-[1320px] px-5 md:px-10">
         <SectionHeading
           id="custom-title"
-          kicker="Made for your moment"
           title="Customised cakes"
           intro="Tell us the occasion and the idea. We'll design a cake that's completely yours."
         />
@@ -129,7 +128,7 @@ export function CustomCakes() {
             type="button"
             aria-label="Previous design"
             onClick={() => go(-1)}
-            className="text-latte hover:text-butterscotch grid size-12 shrink-0 place-items-center transition-colors"
+            className="text-cocoa/60 hover:text-caramel grid size-12 shrink-0 place-items-center transition-colors"
           >
             <ChevronLeft className="size-10" strokeWidth={1.2} />
           </button>
@@ -141,7 +140,7 @@ export function CustomCakes() {
           />
 
           <div className="w-full max-w-[420px] shrink-0">
-            <div className="bg-roast relative aspect-[4/5] overflow-hidden rounded-[28px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)]">
+            <div className="bg-vanilla relative aspect-[4/5] overflow-hidden rounded-[28px] shadow-[0_40px_70px_-36px_rgba(42,26,16,0.55)]">
               <AnimatePresence initial={false} custom={dir} mode="popLayout">
                 <motion.div
                   key={current.name}
@@ -179,10 +178,12 @@ export function CustomCakes() {
                 transition={{ duration: 0.35 }}
                 className="mt-7 text-center"
               >
-                <h3 className="font-display text-cream text-[2rem] leading-tight">
+                <h3 className="font-display text-cocoa text-[2.5rem] leading-tight">
                   {current.name}
                 </h3>
-                <p className="text-latte mt-1 text-[15px]">{current.blurb}</p>
+                <p className="text-cocoa-soft mt-1 text-[15px]">
+                  {current.blurb}
+                </p>
               </motion.div>
             </AnimatePresence>
             <div className="mt-6 flex justify-center">
@@ -208,7 +209,7 @@ export function CustomCakes() {
             type="button"
             aria-label="Next design"
             onClick={() => go(1)}
-            className="text-latte hover:text-butterscotch grid size-12 shrink-0 place-items-center transition-colors"
+            className="text-cocoa/60 hover:text-caramel grid size-12 shrink-0 place-items-center transition-colors"
           >
             <ChevronRight className="size-10" strokeWidth={1.2} />
           </button>

@@ -15,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 3. Build trust through photography, craftsmanship and real testimonials.
 4. Turn interest into a **WhatsApp enquiry**.
 
-Status: homepage v4 ("Caramel Noir") is built: dark hero on the owner's butterscotch photo, flavour marquee, features, reference-style cake cards, custom cakes, animated "How it works" steps, gallery with lightbox, story (mural card), WhatsApp enquiry form, footer, and a chat assistant. The WhatsApp number is set in `.env.local`. Still awaited: the real menu, prices, cake photos, address, phone, email, social links, and AI keys for the chat. Testimonials are not built until real quotes exist.
+Status: homepage v5 ("Caramel Noir, light and dark") is built. A dark hero on the owner's butterscotch photo leads into a light sugar page broken up by dark rounded ink panels. Sections: flavour marquee, why choose us, featured-style cake cards, custom cakes carousel, "Custom cakes we make" pastel cards, a custom-cake banner, animated "How it works" steps, a 4-photo gallery mosaic, story, WhatsApp enquiry form, footer and a chat assistant. The WhatsApp number is set in `.env.local`. Still awaited: the real menu, prices, cake photos, address, phone, email, social links, and AI keys for the chat. Testimonials are not built until real quotes exist.
 
 ## Commands
 
@@ -70,11 +70,12 @@ docs/                 project documentation, plus reference-screenshots/ (not se
 
 ## Design direction
 
-**The owner's direction:** a dark, photo-led dessert boutique ("Caramel Noir": ink, espresso, butterscotch, cream). Cards follow the owner's best-sellers reference (light card, photo well, heart, round order button). Sections are rounded espresso panels on ink. Never use gradient smudges, hairlines, drips, waves or dome or arch frames: the owner rejected them, and the chocolate-drip look belongs to another client. Fonts are Caprasimo (display), Outfit (body) and Yellowtail (wordmark). See `docs/DESIGN_SYSTEM.md`. Shared CTA classes (`primaryCta`, `ghostCta`, `caramelCta`) live in `src/components/shared/buttons.ts`. Keep `overflow-anchor: none` on `html`: the parallax otherwise causes scroll jumps. Keep the chat theme inside `globals.css`: a relative `@import` of a second CSS file fails to resolve under Turbopack + Tailwind here.
+**The owner's direction:** a light sugar page mixed with dark ink panels, like the owner's reference site (palette: ink, butterscotch, cream, cocoa). Cards follow the owner's featured-food reference: a white card, round photo, heart and a round + button, with no WhatsApp icon on cards. Dark sections are rounded ink panels inset on the sugar page. Never use gradient smudges, hairlines, drips, waves or dome or arch frames: the owner rejected them, and the chocolate-drip look belongs to another client. Never add kicker/eyebrow labels above headings or "Step N" labels. Fonts are Norican (display, standing in for the personal-use-only "Cream Cake"), Outfit (body) and Yellowtail (wordmark). See `docs/DESIGN_SYSTEM.md`. Shared CTA classes (`primaryCta`, `ghostCta`, `caramelCta`) live in `src/components/shared/buttons.ts`. Keep `overflow-anchor: none` on `html`: the parallax otherwise causes scroll jumps. Keep the chat theme inside `globals.css`: a relative `@import` of a second CSS file fails to resolve under Turbopack + Tailwind here.
 
 ## Chat assistant
 
 Adapted from the owner's WhatsApp chatbot kit:
+
 - `src/lib/chat/config.ts`: facts derived from `siteConfig`, `cakes` and the WhatsApp number.
 - `knowledge.ts`: the system prompt.
 - `rules.ts`: instant and offline answers.
@@ -84,6 +85,7 @@ Adapted from the owner's WhatsApp chatbot kit:
 - `src/components/chat/*`: the launcher and panel.
 
 How it behaves:
+
 - The bot may only state facts in `config.ts`. It must never quote prices or invent an address, hours, delivery or eggless options.
 - AI keys (`OPENROUTER_API_KEY`, `GROQ_API_KEY`) are server-only and must be the bakery's own.
 - Without a key, the API returns `{ reply: null }`. The panel then answers from the rules and takes orders through the guided flow, ending in a WhatsApp order card.
@@ -95,7 +97,7 @@ How it behaves:
 - **SEO:** each route sets `metadata` through the title template in `layout.tsx`. Add Open Graph images, `sitemap.ts`, `robots.ts`, and `Bakery` LocalBusiness JSON-LD once the business details are confirmed.
 - **Images:** always use `next/image` with real `width`/`height` (taken from the `ImageAsset` data) or `fill` plus `sizes`. Set `priority` only on the hero (LCP) image. Store originals at sensible web resolution and don't commit duplicates or unused exports.
 - **Animation:** use subtle fades and translates only, about 200–600ms with an ease-out curve, triggered once on view. Never animate layout-critical content in a way that delays LCP. Gate all motion behind reduced-motion preferences.
-- **Gallery:** filter by category and occasion with URL-reflected state where practical. Use a lazy-loaded grid that keeps each photo's aspect ratio and an accessible lightbox. Each item can start a WhatsApp enquiry that references that cake.
+- **Gallery:** the owner wants only four showcase photos in a mosaic (no filters or lightbox). Each tile starts a WhatsApp enquiry that references that cake.
 - **WhatsApp enquiry:** build every link with `buildWhatsAppUrl()` in `src/lib/whatsapp.ts`, which returns a prefilled `wa.me` link with the cake, occasion, date, servings and notes. It returns `null` when no number is set, so hide the CTA in that case and never hard-code a number. Open links in a new tab with `rel="noopener noreferrer"`.
 
 ## Conventions

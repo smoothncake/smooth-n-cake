@@ -1,20 +1,21 @@
 import { cn } from "@/lib/utils";
 
 interface Props {
-  kicker?: string;
   title: string;
   intro?: string;
   align?: "center" | "left";
+  /** "light" for the sugar page (default), "dark" inside ink panels. */
+  tone?: "light" | "dark";
   id?: string;
   className?: string;
 }
 
-/** Script kicker, display title and a short intro, for dark backgrounds. */
+/** Script display title and a short intro. */
 export function SectionHeading({
-  kicker,
   title,
   intro,
   align = "center",
+  tone = "light",
   id,
   className,
 }: Props) {
@@ -22,23 +23,28 @@ export function SectionHeading({
     <div
       className={cn(
         align === "center" ? "mx-auto text-center" : "",
-        "max-w-2xl",
+        "max-w-3xl",
         className,
       )}
     >
-      {kicker && (
-        <p className="font-script text-butterscotch text-[28px] leading-none md:text-[34px]">
-          {kicker}
-        </p>
-      )}
       <h2
         id={id}
-        className="font-display text-cream mt-3 text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.05]"
+        className={cn(
+          "font-display text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.05]",
+          tone === "dark" ? "text-cream" : "text-cocoa",
+        )}
       >
         {title}
       </h2>
       {intro && (
-        <p className="text-latte mt-4 text-[17px] leading-relaxed">{intro}</p>
+        <p
+          className={cn(
+            "mt-4 text-[17px] leading-relaxed",
+            tone === "dark" ? "text-latte" : "text-cocoa-soft",
+          )}
+        >
+          {intro}
+        </p>
       )}
     </div>
   );

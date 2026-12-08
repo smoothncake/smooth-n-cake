@@ -29,7 +29,7 @@ const flavourOptions = [
 const servingOptions = ["Up to 10", "10–20", "20–40", "40+"];
 
 const fieldClass =
-  "mt-2 w-full rounded-2xl border border-cream/10 bg-ink/60 px-4 py-3.5 text-[16px] text-cream [color-scheme:dark] placeholder:text-latte/50 transition-colors focus:border-butterscotch focus:outline-none";
+  "mt-2 w-full rounded-2xl border border-cocoa/10 bg-sugar px-4 py-3.5 text-[16px] text-cocoa [color-scheme:light] placeholder:text-cocoa-soft/60 transition-colors focus:border-caramel focus:outline-none";
 
 function Chip({
   active,
@@ -48,8 +48,8 @@ function Chip({
       className={cn(
         "min-h-11 rounded-full border px-4 text-[14px] font-semibold transition-all duration-300",
         active
-          ? "border-butterscotch bg-butterscotch text-ink"
-          : "text-cream hover:border-butterscotch/50 border-cream/10 bg-cream/[0.04]",
+          ? "border-butterscotch bg-butterscotch text-cocoa"
+          : "text-cocoa hover:border-caramel/50 border-cocoa/10 bg-sugar",
       )}
     >
       {children}
@@ -78,23 +78,22 @@ export function Enquiry() {
     <section
       id="order"
       aria-labelledby="order-title"
-      className="bg-ink relative scroll-mt-10 overflow-hidden pt-20 pb-24 md:pt-28 md:pb-32"
+      className="relative scroll-mt-10 overflow-hidden pt-20 pb-24 md:pt-28 md:pb-32"
     >
       <div className="mx-auto max-w-[1240px] px-5 md:px-10">
         <SectionHeading
           id="order-title"
-          kicker="Let's bake something"
           title="Order your cake"
           intro="Pick what you know. We'll turn it into a WhatsApp message you can send in one tap."
         />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
           <form
-            className="bg-roast ring-cream/[0.06] space-y-9 rounded-[32px] p-6 ring-1 md:p-10"
+            className="space-y-9 rounded-[32px] bg-white p-6 shadow-[0_40px_80px_-46px_rgba(42,26,16,0.45)] md:p-10"
             onSubmit={(e) => e.preventDefault()}
           >
             <fieldset>
-              <legend className="font-display text-cream text-[1.35rem]">
+              <legend className="font-display text-cocoa text-[1.6rem]">
                 What are we celebrating?
               </legend>
               <div className="mt-4 flex flex-wrap gap-2.5">
@@ -111,7 +110,7 @@ export function Enquiry() {
             </fieldset>
 
             <fieldset>
-              <legend className="font-display text-cream text-[1.35rem]">
+              <legend className="font-display text-cocoa text-[1.6rem]">
                 Choose a flavour
               </legend>
               <div className="mt-4 flex flex-wrap gap-2.5">
@@ -128,7 +127,7 @@ export function Enquiry() {
             </fieldset>
 
             <fieldset>
-              <legend className="font-display text-cream text-[1.35rem]">
+              <legend className="font-display text-cocoa text-[1.6rem]">
                 How many guests?
               </legend>
               <div className="mt-4 flex flex-wrap gap-2.5">
@@ -146,7 +145,7 @@ export function Enquiry() {
 
             <div className="grid gap-6 sm:grid-cols-2">
               <label htmlFor={`${id}-date`} className="block">
-                <span className="font-display text-cream text-[1.35rem]">
+                <span className="font-display text-cocoa text-[1.6rem]">
                   Date needed
                 </span>
                 <input
@@ -157,7 +156,7 @@ export function Enquiry() {
                 />
               </label>
               <label htmlFor={`${id}-msg`} className="block">
-                <span className="font-display text-cream text-[1.35rem]">
+                <span className="font-display text-cocoa text-[1.6rem]">
                   Message on the cake
                 </span>
                 <input
@@ -179,14 +178,14 @@ export function Enquiry() {
 
           {/* Order ticket */}
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="bg-cream relative overflow-hidden rounded-[32px] shadow-[0_50px_90px_-40px_rgba(0,0,0,0.95)]">
-              <div className="bg-caramel flex items-center gap-4 px-7 py-5 text-white">
+            <div className="relative overflow-hidden rounded-[32px] bg-white shadow-[0_40px_80px_-46px_rgba(42,26,16,0.45)]">
+              <div className="bg-ink text-cream flex items-center gap-4 px-7 py-5">
                 <BrandBadge size={52} />
                 <div>
-                  <p className="font-script text-[28px] leading-none">
+                  <p className="font-display text-butterscotch text-[30px] leading-none">
                     Your order note
                   </p>
-                  <p className="mt-1 text-[13px] text-white/75">
+                  <p className="text-latte mt-1 text-[13px]">
                     Updates as you choose
                   </p>
                 </div>

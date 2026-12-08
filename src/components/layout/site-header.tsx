@@ -40,7 +40,7 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-500",
         scrolled
-          ? "bg-ink/85 border-cream/[0.06] border-b py-2.5 backdrop-blur-md"
+          ? "bg-ink/95 border-cream/[0.06] border-b py-2.5 backdrop-blur-md"
           : "py-4",
       )}
     >

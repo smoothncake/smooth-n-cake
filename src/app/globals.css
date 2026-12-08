@@ -2,8 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Smooth n' Cake — "Caramel Noir": the dark butterscotch-cake photograph sets the mood */
+/* Smooth n' Cake — light sugar page with dark "Caramel Noir" panels */
 @theme inline {
+  /* light page */
+  --color-sugar: #fff8f0; /* page background */
+  --color-vanilla: #fbeee0; /* soft panels, icon discs */
   /* dark surfaces */
   --color-ink: #0d0907; /* page */
   --color-espresso: #17110d; /* rounded section panels */
@@ -22,6 +25,14 @@
   --color-cocoa-soft: #6f5646;
   --color-caramel: #a65a12; /* accent on light cards, 4.9:1 */
   --color-caramel-deep: #7e420c;
+  --color-cherry: #d4483b;
+  /* Pastel card washes for the custom-cake kinds section */
+  --color-blush: #f6d5dc;
+  --color-peach: #f5dfcf;
+  --color-lilac: #e5d5e9;
+  --color-sage: #d9e8de;
+  --color-butter: #f6e7bf;
+  --color-sky: #d6e4f0;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -43,8 +54,8 @@
   --color-ring: var(--ring);
 
   --font-sans: var(--font-outfit);
-  --font-display: var(--font-caprasimo);
-  --font-heading: var(--font-caprasimo);
+  --font-display: var(--font-norican);
+  --font-heading: var(--font-norican);
   --font-script: var(--font-yellowtail);
 
   --radius-sm: calc(var(--radius) * 0.6);
@@ -56,23 +67,23 @@
 }
 
 :root {
-  --background: #0d0907;
-  --foreground: #fff6ea;
-  --card: #221914;
-  --card-foreground: #fff6ea;
-  --popover: #221914;
-  --popover-foreground: #fff6ea;
+  --background: #fff8f0;
+  --foreground: #2a1a10;
+  --card: #ffffff;
+  --card-foreground: #2a1a10;
+  --popover: #ffffff;
+  --popover-foreground: #2a1a10;
   --primary: #eaa53c;
   --primary-foreground: #0d0907;
-  --secondary: #2e231c;
-  --secondary-foreground: #fff6ea;
-  --muted: #221914;
-  --muted-foreground: #cdb8a3;
-  --accent: #2e231c;
-  --accent-foreground: #fff6ea;
+  --secondary: #fbeee0;
+  --secondary-foreground: #2a1a10;
+  --muted: #fbeee0;
+  --muted-foreground: #6f5646;
+  --accent: #fbeee0;
+  --accent-foreground: #2a1a10;
   --destructive: #e5674a;
-  --border: #3a2d24;
-  --input: #3a2d24;
+  --border: #ecdcc8;
+  --input: #ecdcc8;
   --ring: #eaa53c;
   --radius: 1rem;
 }

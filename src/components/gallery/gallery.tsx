@@ -1,253 +1,92 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
-import { galleryCategories, galleryItems } from "@/data/gallery";
+import { motion, useReducedMotion } from "motion/react";
+import { galleryItems } from "@/data/gallery";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { OrderLink } from "@/components/shared/order-link";
-import { primaryCta } from "@/components/shared/buttons";
+import { ghostCta, primaryCta } from "@/components/shared/buttons";
 import { cn } from "@/lib/utils";
 
-type Filter = (typeof galleryCategories)[number];
-
-function SampleTag() {
-  return (
-    <span className="bg-ink/70 text-cream/90 absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide backdrop-blur-sm">
-      Sample photo
-    </span>
-  );
-}
+/**
+ * Mosaic placement for the four photos: two staggered columns, each tile
+ * with one larger outer corner.
+ */
+const tiles = [
+  "col-start-1 row-span-3 row-start-1 rounded-[22px] rounded-tl-[64px] md:rounded-tl-[90px]",
+  "col-start-2 row-span-2 row-start-2 rounded-[22px] rounded-tr-[48px] md:rounded-tr-[64px]",
+  "col-start-1 row-span-2 row-start-4 rounded-[22px] rounded-bl-[48px] md:rounded-bl-[64px]",
+  "col-start-2 row-span-3 row-start-4 rounded-[22px] rounded-br-[64px] md:rounded-br-[90px]",
+];
 
 export function Gallery() {
   const reduce = useReducedMotion();
-  const [filter, setFilter] = useState<Filter>("All");
-  const [open, setOpen] = useState<number | null>(null);
-
-  const items = useMemo(
-    () =>
-      filter === "All"
-        ? galleryItems
-        : galleryItems.filter((g) => g.category === filter),
-    [filter],
-  );
-  const current = open !== null ? items[open] : null;
-
-  const step = useCallback(
-    (d: number) =>
-      setOpen((i) => (i === null ? i : (i + d + items.length) % items.length)),
-    [items.length],
-  );
-
-  useEffect(() => {
-    if (open === null) return;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open, step]);
+  const items = galleryItems.slice(0, 4);
 
   return (
     <section
       id="gallery"
       aria-labelledby="gallery-title"
-      className="bg-ink relative overflow-hidden pt-20 pb-24 md:pt-28 md:pb-32"
+      className="px-3 py-6 md:px-5"
     >
-      <div className="relative mx-auto max-w-[1400px] px-5 md:px-10">
-        <SectionHeading
-          id="gallery-title"
-          kicker="Fresh from our kitchen"
-          title="Our cake gallery"
-          intro="A look at cakes we've made for birthdays, weddings and every kind of celebration. See one you love? Ask us for something similar."
-        />
-
-        <div
-          role="tablist"
-          aria-label="Filter gallery"
-          className="no-scrollbar mx-auto mt-10 flex max-w-full justify-start gap-2 overflow-x-auto px-1 sm:justify-center"
-        >
-          {galleryCategories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              role="tab"
-              aria-selected={filter === c}
-              onClick={() => setFilter(c)}
-              className={cn(
-                "relative min-h-11 shrink-0 rounded-full px-5 text-[15px] font-bold transition-colors duration-300",
-                filter === c ? "text-ink" : "text-latte hover:text-cream",
-              )}
+      <div className="bg-ink mx-auto grid max-w-[1440px] items-center gap-12 overflow-hidden rounded-[36px] px-5 py-16 md:rounded-[52px] md:px-10 md:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-20 lg:px-20">
+        <ul className="mx-auto grid w-full max-w-[560px] grid-cols-2 grid-rows-[repeat(6,64px)] gap-3 sm:grid-rows-[repeat(6,92px)] md:gap-4 lg:grid-rows-[repeat(6,104px)]">
+          {items.map((item, i) => (
+            <motion.li
+              key={item.id}
+              initial={reduce ? false : { opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10% 0px" }}
+              transition={{
+                duration: 0.6,
+                delay: i * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className={cn("relative overflow-hidden", tiles[i])}
             >
-              {filter === c && (
-                <motion.span
-                  layoutId="gallery-pill"
-                  className="bg-butterscotch absolute inset-0 rounded-full"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+              <OrderLink
+                details={{ cakeName: item.title }}
+                aria-label={`Ask about a cake like the ${item.title}`}
+                className="group relative block size-full"
+              >
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 280px, 45vw"
+                  className="ease-silk object-cover transition-transform duration-[1.1s] group-hover:scale-[1.06]"
                 />
-              )}
-              <span className="relative">{c}</span>
-            </button>
+                <span className="from-ink/85 absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent px-4 pt-10 pb-3.5 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="font-display text-cream block text-lg leading-tight">
+                    {item.title}
+                  </span>
+                </span>
+                {item.image.placeholder && (
+                  <span className="bg-ink/70 text-cream/90 absolute top-3 right-3 rounded-full px-2 py-0.5 text-[10px] font-semibold backdrop-blur-sm">
+                    Sample photo
+                  </span>
+                )}
+              </OrderLink>
+            </motion.li>
           ))}
+        </ul>
+
+        <div className="text-center lg:text-left">
+          <SectionHeading
+            id="gallery-title"
+            tone="dark"
+            align="left"
+            title="Our cake gallery"
+            intro="A taste of what comes out of our kitchen, from creamy ice cakes to tall celebration tiers. See one you love? Tap it and ask us for something similar."
+          />
+          <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <OrderLink className={primaryCta}>Order a cake</OrderLink>
+            <a href="#order" className={ghostCta}>
+              Plan a custom cake
+            </a>
+          </div>
         </div>
-
-        <motion.ul
-          layout
-          className="mt-12 columns-2 gap-4 md:columns-3 md:gap-5 xl:columns-4"
-        >
-          <AnimatePresence mode="popLayout">
-            {items.map((item, i) => (
-              <motion.li
-                key={item.id}
-                layout
-                initial={reduce ? false : { opacity: 0, y: 30, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{
-                  duration: 0.55,
-                  delay: reduce ? 0 : (i % 8) * 0.04,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="mb-4 break-inside-avoid md:mb-5"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpen(i)}
-                  aria-label={`View ${item.title}`}
-                  className="group bg-roast relative block w-full overflow-hidden rounded-[24px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]"
-                >
-                  <Image
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    width={item.image.width}
-                    height={item.image.height}
-                    sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
-                    className="ease-silk h-auto w-full transition-transform duration-[1.1s] group-hover:scale-[1.07]"
-                  />
-                  <span className="from-ink/90 via-ink/15 absolute inset-0 bg-gradient-to-t to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
-                  <span className="ease-silk absolute inset-x-0 bottom-0 flex translate-y-3 items-end justify-between gap-3 p-4 text-left opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 md:p-5">
-                    <span>
-                      <span className="text-butterscotch block text-[12px] font-bold tracking-wide">
-                        {item.category}
-                      </span>
-                      <span className="font-display text-cream block text-lg leading-tight md:text-xl">
-                        {item.title}
-                      </span>
-                    </span>
-                    <span className="bg-butterscotch text-ink grid size-10 shrink-0 place-items-center rounded-full">
-                      <Expand className="size-4" />
-                    </span>
-                  </span>
-                  {item.image.placeholder && <SampleTag />}
-                </button>
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
       </div>
-
-      {/* Lightbox */}
-      <AnimatePresence>
-        {current && open !== null && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={current.title}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="bg-ink/95 fixed inset-0 z-[70] flex items-center justify-center p-4 backdrop-blur-sm md:p-10"
-            onClick={() => setOpen(null)}
-          >
-            <div
-              className="relative grid w-full max-w-6xl items-center gap-6 md:grid-cols-[1.4fr_1fr] md:gap-12"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative mx-auto h-[56vh] w-full overflow-hidden rounded-[28px] md:h-[78vh]"
-                >
-                  <Image
-                    src={current.image.src}
-                    alt={current.image.alt}
-                    fill
-                    sizes="(min-width: 768px) 60vw, 92vw"
-                    className="object-contain"
-                  />
-                </motion.div>
-              </AnimatePresence>
-              <div className="text-cream">
-                <p className="text-butterscotch text-[13px] font-bold tracking-wide">
-                  {current.category}
-                  {current.image.placeholder && (
-                    <span className="text-cream/50 ml-3 font-semibold">
-                      · Sample photo
-                    </span>
-                  )}
-                </p>
-                <h3 className="font-display mt-2 text-[clamp(1.8rem,3vw,2.6rem)] leading-tight">
-                  {current.title}
-                </h3>
-                <p className="text-cream/75 mt-4 max-w-sm text-[16px] leading-relaxed">
-                  Love this design? We can bake something similar in your choice
-                  of flavour, size and colours.
-                </p>
-                <OrderLink
-                  details={{
-                    cakeName: `Something similar to: ${current.title}`,
-                    occasion: current.category,
-                  }}
-                  className={cn(primaryCta, "mt-8")}
-                >
-                  Order something similar
-                </OrderLink>
-                <div className="mt-10 flex items-center gap-3">
-                  <button
-                    type="button"
-                    aria-label="Previous cake"
-                    onClick={() => step(-1)}
-                    className="border-cream/25 hover:bg-cream hover:text-ink grid size-12 place-items-center rounded-full border transition-colors"
-                  >
-                    <ChevronLeft className="size-5" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next cake"
-                    onClick={() => step(1)}
-                    className="border-cream/25 hover:bg-cream hover:text-ink grid size-12 place-items-center rounded-full border transition-colors"
-                  >
-                    <ChevronRight className="size-5" />
-                  </button>
-                  <span className="text-cream/60 ml-2 text-[14px]">
-                    {open + 1} / {items.length}
-                  </span>
-                </div>
-              </div>
-              <button
-                type="button"
-                aria-label="Close"
-                autoFocus
-                onClick={() => setOpen(null)}
-                className="bg-cream text-ink absolute -top-2 right-0 grid size-12 place-items-center rounded-full transition-transform hover:rotate-90 md:-top-4 md:-right-4"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

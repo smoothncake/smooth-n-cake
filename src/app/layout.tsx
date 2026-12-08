@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Caprasimo, Outfit, Yellowtail } from "next/font/google";
+import { Norican, Outfit, Yellowtail } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const caprasimo = Caprasimo({
-  variable: "--font-caprasimo",
+const norican = Norican({
+  variable: "--font-norican",
   subsets: ["latin"],
   weight: "400",
 });
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/hero/butterscotch-caramel-cake-dark.png",
+        url: "/images/hero/butterscotch-cake-dark-wide.png",
         width: 1679,
         height: 937,
       },
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${caprasimo.variable} ${outfit.variable} ${yellowtail.variable}`}
+      className={`${norican.variable} ${outfit.variable} ${yellowtail.variable}`}
     >
       <body className="min-h-full">{children}</body>
     </html>

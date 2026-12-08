@@ -20,8 +20,8 @@ const ph = (
 
 export const img = {
   heroDark: {
-    src: "/images/hero/butterscotch-caramel-cake-dark.png",
-    alt: "Butterscotch ice cake glowing on a dark table, caramel dripping down its frosting, crowned with toasted hazelnuts and amber caramel shards",
+    src: "/images/hero/butterscotch-cake-dark-wide.png",
+    alt: "Butterscotch ice cake on a dark table, caramel dripping down its frosting, crowned with toasted hazelnuts and amber caramel shards",
     width: 1679,
     height: 937,
   },
@@ -43,23 +43,11 @@ export const img = {
     width: 1254,
     height: 1254,
   },
-  butterscotch: ph(
-    "butterscotch-glaze-cake.jpg",
-    "Round cake with a glossy butterscotch glaze, strawberries and chocolate shards",
-    1600,
-    936,
-  ),
   butterscotchSlice: ph(
     "butterscotch-caramel-slice.jpg",
     "Slice of caramel cake with crunchy praline on a dark slate",
     1600,
     2133,
-  ),
-  blueberrySlices: ph(
-    "blueberry-slices.jpg",
-    "Slices of blueberry cream cake on a white plate",
-    1600,
-    2400,
   ),
   pineapple: ph(
     "pineapple-cream-cake.jpg",
@@ -103,24 +91,6 @@ export const img = {
     1600,
     2400,
   ),
-  weddingFlorals: ph(
-    "wedding-three-tier-florals.jpg",
-    "Three-tier white wedding cake with fresh flowers on a wooden stand",
-    1600,
-    1180,
-  ),
-  weddingFondant: ph(
-    "wedding-white-fondant.jpg",
-    "Tall white fondant wedding cake with a floral topper",
-    1600,
-    2400,
-  ),
-  weddingBlooms: ph(
-    "wedding-ivory-blooms.jpg",
-    "Ivory wedding cake covered in cream sugar flowers",
-    1600,
-    2400,
-  ),
   themeCamping: ph(
     "theme-camping-cake.jpg",
     "Chocolate theme cake decorated as a camping scene with tents and trees",
@@ -138,35 +108,5 @@ export const img = {
     "Two-tier white cream cake decorated with strawberries and blueberries",
     1600,
     2394,
-  ),
-  birthdayFloral: ph(
-    "birthday-floral-cake.jpg",
-    "White birthday cake with Happy Birthday lettering and pink roses",
-    1600,
-    1067,
-  ),
-  nakedFig: ph(
-    "naked-fig-cake.jpg",
-    "Semi-naked cream cake with figs and rosemary held on a plate",
-    1600,
-    2400,
-  ),
-  mango: ph(
-    "mango-drip-cake.jpg",
-    "Cream cake with a golden mango glaze on a gold board",
-    1600,
-    1072,
-  ),
-  cherryMinis: ph(
-    "cherry-mini-cakes.jpg",
-    "Mini cakes with chocolate drip and fresh red currants",
-    1600,
-    1067,
-  ),
-  strawberrySponge: ph(
-    "strawberry-sponge-cake.jpg",
-    "Sponge cake filled with cream and strawberries on a blue cake stand",
-    1600,
-    2133,
   ),
 } satisfies Record<string, ImageAsset>;
