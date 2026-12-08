@@ -12,7 +12,6 @@ import { PREFILL_EVENT } from "@/lib/enquiry-events";
 import { BrandBadge } from "@/components/shared/brand-badge";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { WhatsAppIcon } from "@/components/shared/social-icons";
-import { Smudge, blend } from "@/components/shared/edges";
 import { cn } from "@/lib/utils";
 
 const occasionOptions = [
@@ -30,7 +29,7 @@ const flavourOptions = [
 const servingOptions = ["Up to 10", "10–20", "20–40", "40+"];
 
 const fieldClass =
-  "mt-2 w-full rounded-2xl border-2 border-transparent bg-white px-4 py-3.5 text-[16px] text-cocoa placeholder:text-cocoa-soft/60 transition-colors focus:border-caramel focus:outline-none";
+  "mt-2 w-full rounded-2xl border border-cream/10 bg-ink/60 px-4 py-3.5 text-[16px] text-cream [color-scheme:dark] placeholder:text-latte/50 transition-colors focus:border-butterscotch focus:outline-none";
 
 function Chip({
   active,
@@ -47,10 +46,10 @@ function Chip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "min-h-11 rounded-full border-2 px-4 text-[14px] font-bold transition-all duration-300",
+        "min-h-11 rounded-full border px-4 text-[14px] font-semibold transition-all duration-300",
         active
-          ? "border-caramel bg-caramel text-cream"
-          : "text-cocoa hover:border-caramel/40 border-transparent bg-white",
+          ? "border-butterscotch bg-butterscotch text-ink"
+          : "text-cream hover:border-butterscotch/50 border-cream/10 bg-cream/[0.04]",
       )}
     >
       {children}
@@ -79,14 +78,8 @@ export function Enquiry() {
     <section
       id="order"
       aria-labelledby="order-title"
-      className="relative scroll-mt-10 overflow-hidden pt-24 pb-40 md:pt-32 md:pb-52"
-      style={{ background: blend.creamHoney }}
+      className="bg-ink relative scroll-mt-10 overflow-hidden pt-20 pb-24 md:pt-28 md:pb-32"
     >
-      <Smudge
-        color="rgba(166,90,18,0.09)"
-        className="top-1/4 -left-48 size-[620px]"
-      />
-
       <div className="mx-auto max-w-[1240px] px-5 md:px-10">
         <SectionHeading
           id="order-title"
@@ -97,11 +90,11 @@ export function Enquiry() {
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
           <form
-            className="bg-custard/70 space-y-9 rounded-[32px] p-6 md:p-10"
+            className="bg-roast ring-cream/[0.06] space-y-9 rounded-[32px] p-6 ring-1 md:p-10"
             onSubmit={(e) => e.preventDefault()}
           >
             <fieldset>
-              <legend className="font-display text-cocoa text-[1.45rem]">
+              <legend className="font-display text-cream text-[1.35rem]">
                 What are we celebrating?
               </legend>
               <div className="mt-4 flex flex-wrap gap-2.5">
@@ -118,7 +111,7 @@ export function Enquiry() {
             </fieldset>
 
             <fieldset>
-              <legend className="font-display text-cocoa text-[1.45rem]">
+              <legend className="font-display text-cream text-[1.35rem]">
                 Choose a flavour
               </legend>
               <div className="mt-4 flex flex-wrap gap-2.5">
@@ -135,7 +128,7 @@ export function Enquiry() {
             </fieldset>
 
             <fieldset>
-              <legend className="font-display text-cocoa text-[1.45rem]">
+              <legend className="font-display text-cream text-[1.35rem]">
                 How many guests?
               </legend>
               <div className="mt-4 flex flex-wrap gap-2.5">
@@ -153,7 +146,7 @@ export function Enquiry() {
 
             <div className="grid gap-6 sm:grid-cols-2">
               <label htmlFor={`${id}-date`} className="block">
-                <span className="font-display text-cocoa text-[1.45rem]">
+                <span className="font-display text-cream text-[1.35rem]">
                   Date needed
                 </span>
                 <input
@@ -164,7 +157,7 @@ export function Enquiry() {
                 />
               </label>
               <label htmlFor={`${id}-msg`} className="block">
-                <span className="font-display text-cocoa text-[1.45rem]">
+                <span className="font-display text-cream text-[1.35rem]">
                   Message on the cake
                 </span>
                 <input
@@ -186,14 +179,14 @@ export function Enquiry() {
 
           {/* Order ticket */}
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="relative overflow-hidden rounded-[32px] bg-white shadow-[0_40px_80px_-40px_rgba(59,32,22,0.55)]">
-              <div className="bg-caramel text-cream flex items-center gap-4 px-7 py-5">
+            <div className="bg-cream relative overflow-hidden rounded-[32px] shadow-[0_50px_90px_-40px_rgba(0,0,0,0.95)]">
+              <div className="bg-caramel flex items-center gap-4 px-7 py-5 text-white">
                 <BrandBadge size={52} />
                 <div>
                   <p className="font-script text-[28px] leading-none">
                     Your order note
                   </p>
-                  <p className="text-cream/75 mt-1 text-[13px]">
+                  <p className="mt-1 text-[13px] text-white/75">
                     Updates as you choose
                   </p>
                 </div>
@@ -223,7 +216,7 @@ export function Enquiry() {
                   ))}
                 </AnimatePresence>
               </div>
-              <div className="border-honey-deep border-t-2 border-dashed px-7 py-6">
+              <div className="border-cocoa/15 border-t-2 border-dashed px-7 py-6">
                 {url ? (
                   <a
                     href={url}
@@ -235,7 +228,7 @@ export function Enquiry() {
                     Send on WhatsApp
                   </a>
                 ) : (
-                  <p className="bg-custard text-cocoa-soft rounded-2xl px-4 py-3 text-[14px] leading-relaxed">
+                  <p className="bg-oat text-cocoa-soft rounded-2xl px-4 py-3 text-[14px] leading-relaxed">
                     WhatsApp ordering opens soon. The bakery&rsquo;s number
                     hasn&rsquo;t been added yet.
                   </p>

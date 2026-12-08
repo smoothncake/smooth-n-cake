@@ -2,21 +2,26 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Smooth n' Cake — "Butterscotch & Toffee" palette, drawn from the signature butterscotch cake */
+/* Smooth n' Cake — "Caramel Noir": the dark butterscotch-cake photograph sets the mood */
 @theme inline {
-  --color-cream: #fffaf1;
-  --color-custard: #fdf1dc;
-  --color-honey: #f9e4c2;
-  --color-honey-deep: #f2d09b;
-  --color-caramel: #a65a12; /* primary — 4.9:1 on cream */
-  --color-caramel-deep: #7e420c;
-  --color-cocoa: #3b2016; /* toffee-brown text */
-  --color-cocoa-deep: #2a160f;
-  --color-cocoa-soft: #7a5546; /* secondary text */
-  --color-toffee: #5b2f10; /* footer */
-  --color-toffee-deep: #3f1f09;
-  --color-butterscotch: #e8a33a;
+  /* dark surfaces */
+  --color-ink: #0d0907; /* page */
+  --color-espresso: #17110d; /* rounded section panels */
+  --color-roast: #221914; /* dark cards */
+  --color-roast-light: #2e231c;
+  /* text on dark */
+  --color-cream: #fff6ea;
+  --color-latte: #cdb8a3; /* secondary text, 10:1 on ink */
+  /* accents */
+  --color-butterscotch: #eaa53c; /* primary actions (ink text on top) */
+  --color-butterscotch-soft: #f4bf66;
   --color-gold: #e6be7a;
+  /* light cards */
+  --color-oat: #f3ebe1; /* photo backdrop */
+  --color-cocoa: #2a1a10; /* text on light cards */
+  --color-cocoa-soft: #6f5646;
+  --color-caramel: #a65a12; /* accent on light cards, 4.9:1 */
+  --color-caramel-deep: #7e420c;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -38,8 +43,8 @@
   --color-ring: var(--ring);
 
   --font-sans: var(--font-outfit);
-  --font-display: var(--font-gloock);
-  --font-heading: var(--font-gloock);
+  --font-display: var(--font-caprasimo);
+  --font-heading: var(--font-caprasimo);
   --font-script: var(--font-yellowtail);
 
   --radius-sm: calc(var(--radius) * 0.6);
@@ -51,24 +56,24 @@
 }
 
 :root {
-  --background: #fffaf1;
-  --foreground: #3b2016;
-  --card: #fffdf8;
-  --card-foreground: #3b2016;
-  --popover: #fffdf8;
-  --popover-foreground: #3b2016;
-  --primary: #a65a12;
-  --primary-foreground: #fffaf1;
-  --secondary: #fdf1dc;
-  --secondary-foreground: #3b2016;
-  --muted: #f9e4c2;
-  --muted-foreground: #7a5546;
-  --accent: #fdf1dc;
-  --accent-foreground: #3b2016;
-  --destructive: #9a2a0f;
-  --border: #efd9b8;
-  --input: #e8cfa8;
-  --ring: #a65a12;
+  --background: #0d0907;
+  --foreground: #fff6ea;
+  --card: #221914;
+  --card-foreground: #fff6ea;
+  --popover: #221914;
+  --popover-foreground: #fff6ea;
+  --primary: #eaa53c;
+  --primary-foreground: #0d0907;
+  --secondary: #2e231c;
+  --secondary-foreground: #fff6ea;
+  --muted: #221914;
+  --muted-foreground: #cdb8a3;
+  --accent: #2e231c;
+  --accent-foreground: #fff6ea;
+  --destructive: #e5674a;
+  --border: #3a2d24;
+  --input: #3a2d24;
+  --ring: #eaa53c;
   --radius: 1rem;
 }
 
@@ -85,11 +90,11 @@
     @apply bg-background text-foreground antialiased;
   }
   ::selection {
-    background: var(--color-cherry);
-    color: var(--color-cream);
+    background: var(--color-butterscotch);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-cherry);
+    outline: 2px solid var(--color-butterscotch);
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -103,5 +108,74 @@
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/*
+ * Chat assistant theme (from the WhatsApp chatbot kit), matched to the Caramel Noir palette.
+ * Chat assistant theme.
+ */
+@theme {
+  --color-chat-dark: #17110d; /* header, launcher ring, dark buttons */
+  --color-chat-text: #2a1a10; /* message text */
+  --color-chat-bg: #fbf4ea; /* chat window background */
+  --color-chat-card: #fffaf3; /* order card background */
+  --color-chat-header-text: #fff6ea; /* text on the dark header */
+  --color-chat-accent: #a65a12; /* customer bubbles, send button */
+  --color-chat-accent-dark: #7e420c; /* send button hover */
+  --color-chat-accent-soft: #d08a2e; /* bullets, thinking dots, focus ring */
+  --color-chat-accent-mid: #e3b77a; /* quick-reply chip border */
+  --color-chat-accent-light: #efd3a8; /* order card border */
+  --color-chat-gold: #eaa53c; /* ring around the logo */
+}
+
+@keyframes chat-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes chat-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+@keyframes chat-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.15, 1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-pop {
+    animation: chat-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: bottom right;
+  }
+  .chat-in {
+    animation: chat-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .chat-dot {
+    animation: chat-dot 1.1s ease-in-out infinite;
+  }
+  .chat-ping {
+    animation: chat-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 }

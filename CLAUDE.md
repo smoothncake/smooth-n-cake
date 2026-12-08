@@ -15,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 3. Build trust through photography, craftsmanship and real testimonials.
 4. Turn interest into a **WhatsApp enquiry**.
 
-Status: homepage v3 is built: hero (the owner's butterscotch cake photo), flavour marquee, features, ice-cake flavours carousel, custom cakes, process, gallery with lightbox, story (mural), WhatsApp enquiry form, footer. The WhatsApp number is set in `.env.local`. Real menu, prices, cake photos, address, phone, email and social links are still awaited. Testimonials are not built until real quotes exist.
+Status: homepage v4 ("Caramel Noir") is built: dark hero on the owner's butterscotch photo, flavour marquee, features, reference-style cake cards, custom cakes, animated "How it works" steps, gallery with lightbox, story (mural card), WhatsApp enquiry form, footer, and a chat assistant. The WhatsApp number is set in `.env.local`. Still awaited: the real menu, prices, cake photos, address, phone, email, social links, and AI keys for the chat. Testimonials are not built until real quotes exist.
 
 ## Commands
 
@@ -70,7 +70,23 @@ docs/                 project documentation, plus reference-screenshots/ (not se
 
 ## Design direction
 
-**The owner's direction:** led by photos, warm and rich in colour, cards like the reference designs, with sections that melt into each other through smooth gradients and `Smudge` glows (`src/components/shared/edges.tsx`). Never use hairlines, drips or waves: the chocolate-drip look belongs to another client. The palette is "Butterscotch & Toffee" (cream, custard, honey, caramel, cocoa, toffee, butterscotch, gold). Fonts are Gloock (display), Outfit (body) and Yellowtail (wordmark). See `docs/DESIGN_SYSTEM.md`. Shared CTA classes (`caramelCta`…) live in `src/components/shared/buttons.ts`. Keep `overflow-anchor: none` on `html`: the parallax otherwise causes scroll jumps.
+**The owner's direction:** a dark, photo-led dessert boutique ("Caramel Noir": ink, espresso, butterscotch, cream). Cards follow the owner's best-sellers reference (light card, photo well, heart, round order button). Sections are rounded espresso panels on ink. Never use gradient smudges, hairlines, drips, waves or dome or arch frames: the owner rejected them, and the chocolate-drip look belongs to another client. Fonts are Caprasimo (display), Outfit (body) and Yellowtail (wordmark). See `docs/DESIGN_SYSTEM.md`. Shared CTA classes (`primaryCta`, `ghostCta`, `caramelCta`) live in `src/components/shared/buttons.ts`. Keep `overflow-anchor: none` on `html`: the parallax otherwise causes scroll jumps. Keep the chat theme inside `globals.css`: a relative `@import` of a second CSS file fails to resolve under Turbopack + Tailwind here.
+
+## Chat assistant
+
+Adapted from the owner's WhatsApp chatbot kit:
+- `src/lib/chat/config.ts`: facts derived from `siteConfig`, `cakes` and the WhatsApp number.
+- `knowledge.ts`: the system prompt.
+- `rules.ts`: instant and offline answers.
+- `guided.ts`: the offline step-by-step order flow.
+- `llm.ts`: OpenRouter and Groq providers. It imports `server-only`, so it must never be imported by client code.
+- `src/app/api/chat/route.ts`: the API endpoint.
+- `src/components/chat/*`: the launcher and panel.
+
+How it behaves:
+- The bot may only state facts in `config.ts`. It must never quote prices or invent an address, hours, delivery or eggless options.
+- AI keys (`OPENROUTER_API_KEY`, `GROQ_API_KEY`) are server-only and must be the bakery's own.
+- Without a key, the API returns `{ reply: null }`. The panel then answers from the rules and takes orders through the guided flow, ending in a WhatsApp order card.
 
 ## Standards
 

@@ -40,7 +40,7 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-500",
         scrolled
-          ? "bg-cream/95 py-2.5 shadow-[0_10px_30px_-20px_rgba(59,32,22,0.45)] backdrop-blur-md"
+          ? "bg-ink/85 border-cream/[0.06] border-b py-2.5 backdrop-blur-md"
           : "py-4",
       )}
     >
@@ -48,7 +48,7 @@ export function SiteHeader() {
         <a
           href="#top"
           aria-label="Smooth n' Cake — home"
-          className={cn("flex items-center gap-3", "text-cocoa")}
+          className="text-cream flex items-center gap-3"
         >
           <BrandBadge
             size={scrolled ? 42 : 50}
@@ -64,7 +64,7 @@ export function SiteHeader() {
               href={item.href}
               className={cn(
                 "relative py-1 text-[15px] font-semibold transition-colors after:absolute after:-bottom-0.5 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:transition-[width] after:duration-300 hover:after:w-full",
-                "text-cocoa/80 after:bg-caramel hover:text-cocoa",
+                "text-latte after:bg-butterscotch hover:text-cream",
               )}
             >
               {item.label}
@@ -73,7 +73,7 @@ export function SiteHeader() {
           <OrderLink
             className={cn(
               "rounded-full px-5 py-2.5 text-[14px] font-bold transition-colors duration-300",
-              "bg-caramel text-cream hover:bg-caramel-deep",
+              "bg-butterscotch text-ink hover:bg-butterscotch-soft",
             )}
           >
             Order a cake
@@ -84,7 +84,7 @@ export function SiteHeader() {
           type="button"
           className={cn(
             "-mr-2 grid size-11 place-items-center lg:hidden",
-            "text-cocoa",
+            "text-cream",
           )}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -101,7 +101,7 @@ export function SiteHeader() {
             animate={{ clipPath: "circle(150% at 100% 0%)" }}
             exit={{ clipPath: "circle(0% at 100% 0%)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-cream fixed inset-0 -z-10 flex flex-col justify-center px-8 lg:hidden"
+            className="bg-ink fixed inset-0 -z-10 flex flex-col justify-center px-8 lg:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col gap-5">
               {[...mainNav, { label: "Order a cake", href: "#order" }].map(
@@ -117,7 +117,7 @@ export function SiteHeader() {
                       duration: 0.5,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="font-display text-cocoa text-[2.6rem] leading-tight"
+                    className="font-display text-cream hover:text-butterscotch text-[2.5rem] leading-tight transition-colors"
                   >
                     {item.label}
                   </motion.a>

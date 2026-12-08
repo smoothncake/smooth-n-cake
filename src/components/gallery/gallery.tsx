@@ -7,15 +7,14 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { galleryCategories, galleryItems } from "@/data/gallery";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { OrderLink } from "@/components/shared/order-link";
-import { Smudge, blend } from "@/components/shared/edges";
-import { caramelCta } from "@/components/shared/buttons";
+import { primaryCta } from "@/components/shared/buttons";
 import { cn } from "@/lib/utils";
 
 type Filter = (typeof galleryCategories)[number];
 
 function SampleTag() {
   return (
-    <span className="bg-cocoa/70 text-cream/90 absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide backdrop-blur-sm">
+    <span className="bg-ink/70 text-cream/90 absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide backdrop-blur-sm">
       Sample photo
     </span>
   );
@@ -60,22 +59,8 @@ export function Gallery() {
     <section
       id="gallery"
       aria-labelledby="gallery-title"
-      className="relative overflow-hidden pt-16 pb-28 md:pt-20 md:pb-36"
-      style={{ background: blend.custardHoneyCream }}
+      className="bg-ink relative overflow-hidden pt-20 pb-24 md:pt-28 md:pb-32"
     >
-      <Smudge
-        color="rgba(166,90,18,0.10)"
-        className="top-40 -right-52 size-[700px]"
-      />
-      <Smudge
-        color="rgba(232,163,58,0.18)"
-        className="top-[45%] -left-60 size-[640px]"
-      />
-      <Smudge
-        color="rgba(166,90,18,0.07)"
-        className="bottom-0 left-1/3 size-[560px]"
-      />
-
       <div className="relative mx-auto max-w-[1400px] px-5 md:px-10">
         <SectionHeading
           id="gallery-title"
@@ -98,13 +83,13 @@ export function Gallery() {
               onClick={() => setFilter(c)}
               className={cn(
                 "relative min-h-11 shrink-0 rounded-full px-5 text-[15px] font-bold transition-colors duration-300",
-                filter === c ? "text-cream" : "text-cocoa/70 hover:text-cocoa",
+                filter === c ? "text-ink" : "text-latte hover:text-cream",
               )}
             >
               {filter === c && (
                 <motion.span
                   layoutId="gallery-pill"
-                  className="bg-caramel absolute inset-0 rounded-full"
+                  className="bg-butterscotch absolute inset-0 rounded-full"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -136,7 +121,7 @@ export function Gallery() {
                   type="button"
                   onClick={() => setOpen(i)}
                   aria-label={`View ${item.title}`}
-                  className="group bg-honey relative block w-full overflow-hidden rounded-[22px] shadow-[0_24px_50px_-34px_rgba(59,32,22,0.55)]"
+                  className="group bg-roast relative block w-full overflow-hidden rounded-[24px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]"
                 >
                   <Image
                     src={item.image.src}
@@ -146,7 +131,7 @@ export function Gallery() {
                     sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
                     className="ease-silk h-auto w-full transition-transform duration-[1.1s] group-hover:scale-[1.07]"
                   />
-                  <span className="from-toffee-deep/85 via-toffee-deep/10 absolute inset-0 bg-gradient-to-t to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                  <span className="from-ink/90 via-ink/15 absolute inset-0 bg-gradient-to-t to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
                   <span className="ease-silk absolute inset-x-0 bottom-0 flex translate-y-3 items-end justify-between gap-3 p-4 text-left opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 md:p-5">
                     <span>
                       <span className="text-butterscotch block text-[12px] font-bold tracking-wide">
@@ -156,7 +141,7 @@ export function Gallery() {
                         {item.title}
                       </span>
                     </span>
-                    <span className="bg-cream text-cocoa grid size-10 shrink-0 place-items-center rounded-full">
+                    <span className="bg-butterscotch text-ink grid size-10 shrink-0 place-items-center rounded-full">
                       <Expand className="size-4" />
                     </span>
                   </span>
@@ -178,7 +163,7 @@ export function Gallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="bg-toffee-deep/95 fixed inset-0 z-[70] flex items-center justify-center p-4 backdrop-blur-sm md:p-10"
+            className="bg-ink/95 fixed inset-0 z-[70] flex items-center justify-center p-4 backdrop-blur-sm md:p-10"
             onClick={() => setOpen(null)}
           >
             <div
@@ -192,7 +177,7 @@ export function Gallery() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative mx-auto h-[56vh] w-full overflow-hidden rounded-[24px] md:h-[78vh]"
+                  className="relative mx-auto h-[56vh] w-full overflow-hidden rounded-[28px] md:h-[78vh]"
                 >
                   <Image
                     src={current.image.src}
@@ -224,7 +209,7 @@ export function Gallery() {
                     cakeName: `Something similar to: ${current.title}`,
                     occasion: current.category,
                   }}
-                  className={cn(caramelCta, "mt-8")}
+                  className={cn(primaryCta, "mt-8")}
                 >
                   Order something similar
                 </OrderLink>
@@ -233,7 +218,7 @@ export function Gallery() {
                     type="button"
                     aria-label="Previous cake"
                     onClick={() => step(-1)}
-                    className="border-cream/25 hover:bg-cream hover:text-cocoa grid size-12 place-items-center rounded-full border transition-colors"
+                    className="border-cream/25 hover:bg-cream hover:text-ink grid size-12 place-items-center rounded-full border transition-colors"
                   >
                     <ChevronLeft className="size-5" />
                   </button>
@@ -241,7 +226,7 @@ export function Gallery() {
                     type="button"
                     aria-label="Next cake"
                     onClick={() => step(1)}
-                    className="border-cream/25 hover:bg-cream hover:text-cocoa grid size-12 place-items-center rounded-full border transition-colors"
+                    className="border-cream/25 hover:bg-cream hover:text-ink grid size-12 place-items-center rounded-full border transition-colors"
                   >
                     <ChevronRight className="size-5" />
                   </button>
@@ -255,7 +240,7 @@ export function Gallery() {
                 aria-label="Close"
                 autoFocus
                 onClick={() => setOpen(null)}
-                className="bg-cream text-cocoa absolute -top-2 right-0 grid size-12 place-items-center rounded-full transition-transform hover:rotate-90 md:-top-4 md:-right-4"
+                className="bg-cream text-ink absolute -top-2 right-0 grid size-12 place-items-center rounded-full transition-transform hover:rotate-90 md:-top-4 md:-right-4"
               >
                 <X className="size-5" />
               </button>

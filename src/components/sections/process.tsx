@@ -1,39 +1,46 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
-  useTransform,
+  useSpring,
 } from "motion/react";
 import { processSteps } from "@/data/process";
-import { ProcessIcon } from "@/components/shared/process-icons";
+import { StepIcon } from "@/components/shared/step-icons";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Smudge, blend } from "@/components/shared/edges";
+import { cn } from "@/lib/utils";
+
+const LAST = processSteps.length - 1;
 
 export function Process() {
-  const ref = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.85", "center 0.5"],
+    target: railRef,
+    offset: ["start 0.8", "end 0.6"],
   });
-  const dash = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0, 1]);
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    mass: 0.4,
+  });
+  const [reached, setReached] = useState(-1);
+  useMotionValueEvent(scrollYProgress, "change", (v) =>
+    setReached(Math.floor(v * LAST + 0.08)),
+  );
+  // Reduced motion: every step is lit and the rail is full, with no scroll-linked change.
+  const lit = (i: number) => (reduce ? true : i <= reached);
 
   return (
     <section
       id="process"
       aria-labelledby="process-title"
-      className="relative overflow-hidden pt-24 pb-12 md:pt-32 md:pb-16"
-      style={{ background: blend.creamCustard }}
+      className="bg-ink px-3 py-6 md:px-5"
     >
-      <Smudge
-        color="rgba(166,90,18,0.08)"
-        className="bottom-0 -left-40 size-[600px]"
-      />
-
-      <div className="mx-auto max-w-[1240px] px-5 md:px-10">
+      <div className="bg-espresso mx-auto max-w-[1440px] rounded-[36px] px-5 py-20 md:rounded-[52px] md:px-10 md:py-28">
         <SectionHeading
           id="process-title"
           kicker="How it works"
@@ -41,54 +48,72 @@ export function Process() {
           intro="Ordering a custom cake is simple. Four easy steps, all on WhatsApp."
         />
 
-        <div ref={ref} className="relative mt-16 md:mt-20">
-          {/* connecting dashed line (desktop) */}
-          <svg
+        <div ref={railRef} className="relative mx-auto mt-16 max-w-[1240px]">
+          {/* Rail: horizontal on desktop, vertical on mobile */}
+          <div
             aria-hidden
-            viewBox="0 0 1000 60"
-            preserveAspectRatio="none"
-            className="absolute top-[34px] left-[12.5%] hidden h-[60px] w-[75%] lg:block"
+            className="bg-cream/10 absolute top-[42px] right-[12.5%] left-[12.5%] hidden h-[3px] rounded-full lg:block"
           >
-            <motion.path
-              d="M0,30 C120,-5 210,65 333,30 S546,-5 666,30 880,65 1000,30"
-              fill="none"
-              stroke="var(--color-caramel)"
-              strokeOpacity={0.35}
-              strokeWidth={2}
-              strokeDasharray="2 10"
-              strokeLinecap="round"
-              style={{ pathLength: dash }}
+            <motion.div
+              style={{ scaleX: reduce ? 1 : progress }}
+              className="bg-butterscotch h-full origin-left rounded-full"
             />
-          </svg>
+          </div>
+          <div
+            aria-hidden
+            className="bg-cream/10 absolute top-10 bottom-10 left-[41px] w-[3px] rounded-full lg:hidden"
+          >
+            <motion.div
+              style={{ scaleY: reduce ? 1 : progress }}
+              className="bg-butterscotch h-full w-full origin-top rounded-full"
+            />
+          </div>
 
-          <ol className="relative grid gap-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {processSteps.map((step, i) => (
-              <motion.li
-                key={step.title}
-                initial={reduce ? false : { opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
-                transition={{
-                  duration: 0.7,
-                  delay: i * 0.12,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group relative text-center"
-              >
-                <div className="bg-cream text-caramel ease-silk relative mx-auto grid size-[128px] place-items-center rounded-full shadow-[0_20px_40px_-26px_rgba(166,90,18,0.6)] transition-transform duration-500 group-hover:-translate-y-1.5">
-                  <ProcessIcon index={i} className="size-[72px]" />
-                  <span className="bg-caramel text-cream absolute -top-1 -right-1 grid size-9 place-items-center rounded-full text-[14px] font-extrabold">
-                    {i + 1}
-                  </span>
-                </div>
-                <h3 className="text-cocoa mt-7 text-[15px] font-extrabold tracking-[0.14em] uppercase">
-                  {step.title}
-                </h3>
-                <p className="text-cocoa-soft mx-auto mt-3 max-w-[16rem] text-[15px] leading-relaxed">
-                  {step.description}
-                </p>
-              </motion.li>
-            ))}
+          <ol className="relative grid gap-6 lg:grid-cols-4">
+            {processSteps.map((step, i) => {
+              const on = lit(i);
+              return (
+                <li
+                  key={step.title}
+                  className="flex items-start gap-5 lg:flex-col lg:items-center lg:gap-0"
+                >
+                  <motion.div
+                    animate={{ scale: on ? 1 : 0.9 }}
+                    transition={{ type: "spring", stiffness: 260, damping: 18 }}
+                    className={cn(
+                      "relative grid size-[86px] shrink-0 place-items-center rounded-[26px] ring-1 transition-colors duration-500",
+                      on
+                        ? "bg-butterscotch text-ink ring-butterscotch shadow-[0_18px_40px_-14px_rgba(234,165,60,0.6)] [--tile:var(--color-butterscotch)]"
+                        : "bg-roast text-butterscotch ring-cream/10 [--tile:var(--color-roast)]",
+                    )}
+                  >
+                    <StepIcon index={i} active={on} className="size-12" />
+                  </motion.div>
+
+                  <div
+                    className={cn(
+                      "bg-roast flex-1 rounded-[26px] p-5 ring-1 transition-[box-shadow,background-color] duration-500 md:p-6 lg:mt-7 lg:w-full lg:text-center",
+                      on ? "ring-butterscotch/35" : "ring-cream/[0.06]",
+                    )}
+                  >
+                    <p
+                      className={cn(
+                        "text-[13px] font-semibold transition-colors duration-500",
+                        on ? "text-butterscotch" : "text-latte/70",
+                      )}
+                    >
+                      Step {i + 1}
+                    </p>
+                    <h3 className="font-display text-cream mt-1 text-[1.4rem] leading-tight">
+                      {step.title}
+                    </h3>
+                    <p className="text-latte mt-2 text-[15px] leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { FloatingWhatsApp } from "@/components/shared/floating-whatsapp";
+import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { FlavourMarquee, Hero } from "@/components/sections/hero";
 import { Features } from "@/components/sections/features";
 import { Flavours } from "@/components/sections/flavours";
@@ -26,7 +26,7 @@ export default function Home() {
         <Enquiry />
       </main>
       <SiteFooter />
-      <FloatingWhatsApp />
+      <ChatLauncher />
     </>
   );
 }

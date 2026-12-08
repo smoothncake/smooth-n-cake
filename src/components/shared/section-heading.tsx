@@ -5,18 +5,16 @@ interface Props {
   title: string;
   intro?: string;
   align?: "center" | "left";
-  tone?: "dark" | "light";
   id?: string;
   className?: string;
 }
 
-/** Script kicker + serif title + short intro — the reference catalogue heading style. */
+/** Script kicker, display title and a short intro, for dark backgrounds. */
 export function SectionHeading({
   kicker,
   title,
   intro,
   align = "center",
-  tone = "dark",
   id,
   className,
 }: Props) {
@@ -29,33 +27,18 @@ export function SectionHeading({
       )}
     >
       {kicker && (
-        <p
-          className={cn(
-            "font-script text-[28px] leading-none md:text-[34px]",
-            tone === "dark" ? "text-caramel" : "text-butterscotch",
-          )}
-        >
+        <p className="font-script text-butterscotch text-[28px] leading-none md:text-[34px]">
           {kicker}
         </p>
       )}
       <h2
         id={id}
-        className={cn(
-          "font-display mt-2 text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.05]",
-          tone === "dark" ? "text-cocoa" : "text-cream",
-        )}
+        className="font-display text-cream mt-3 text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.05]"
       >
         {title}
       </h2>
       {intro && (
-        <p
-          className={cn(
-            "mt-4 text-[17px] leading-relaxed",
-            tone === "dark" ? "text-cocoa-soft" : "text-cream/75",
-          )}
-        >
-          {intro}
-        </p>
+        <p className="text-latte mt-4 text-[17px] leading-relaxed">{intro}</p>
       )}
     </div>
   );

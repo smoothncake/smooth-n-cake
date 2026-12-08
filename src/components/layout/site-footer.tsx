@@ -32,17 +32,8 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="bg-toffee text-cream relative">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-full h-40 md:h-56"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(91,47,16,0) 0%, rgba(166,90,18,0.28) 45%, var(--color-toffee) 100%)",
-        }}
-      />
-
-      <div className="mx-auto max-w-[1320px] px-5 pt-16 md:px-10 md:pt-20">
+    <footer className="bg-ink text-cream px-3 pb-3 md:px-5 md:pb-5">
+      <div className="bg-espresso ring-cream/[0.05] mx-auto max-w-[1440px] rounded-[36px] px-5 pt-16 ring-1 md:rounded-[52px] md:px-10 md:pt-20 lg:px-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_auto_1.1fr_auto_1fr] lg:gap-0">
           {/* Brand */}
           <div className="flex flex-col items-center text-center lg:pr-12">
@@ -63,7 +54,7 @@ export function SiteFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="border-gold/50 text-gold hover:bg-gold hover:text-toffee grid size-11 place-items-center rounded-full border transition-colors"
+                      className="border-gold/50 text-gold hover:bg-gold hover:text-ink grid size-11 place-items-center rounded-full border transition-colors"
                     >
                       <Icon className="size-[18px]" />
                     </a>
@@ -156,14 +147,14 @@ export function SiteFooter() {
 
           {/* Mural */}
           <div className="md:col-span-2 lg:col-span-1 lg:pl-12">
-            <div className="border-gold/40 relative mx-auto aspect-[4/3] max-w-[340px] overflow-hidden rounded-t-[160px] rounded-b-[20px] border p-2">
-              <div className="relative size-full overflow-hidden rounded-t-[152px] rounded-b-[14px]">
+            <div className="bg-cream mx-auto max-w-[340px] rounded-[28px] p-2 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
+              <div className="relative aspect-square overflow-hidden rounded-[22px]">
                 <Image
                   src={img.mural.src}
                   alt={img.mural.alt}
                   fill
                   sizes="340px"
-                  className="object-cover object-[50%_35%] opacity-90 sepia-[0.25]"
+                  className="object-cover"
                 />
               </div>
             </div>

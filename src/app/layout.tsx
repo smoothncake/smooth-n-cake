@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Gloock, Outfit, Yellowtail } from "next/font/google";
+import { Caprasimo, Outfit, Yellowtail } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const gloock = Gloock({
-  variable: "--font-gloock",
+const caprasimo = Caprasimo({
+  variable: "--font-caprasimo",
   subsets: ["latin"],
   weight: "400",
 });
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/hero/butterscotch-caramel-cake-hero.png",
+        url: "/images/hero/butterscotch-caramel-cake-dark.png",
         width: 1679,
         height: 937,
       },
@@ -40,13 +40,13 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#a65a12" };
+export const viewport: Viewport = { themeColor: "#0d0907" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${gloock.variable} ${outfit.variable} ${yellowtail.variable}`}
+      className={`${caprasimo.variable} ${outfit.variable} ${yellowtail.variable}`}
     >
       <body className="min-h-full">{children}</body>
     </html>
