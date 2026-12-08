@@ -2,15 +2,21 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Smooth n' Cake brand tokens */
+/* Smooth n' Cake — "Butterscotch & Toffee" palette, drawn from the signature butterscotch cake */
 @theme inline {
-  --color-ivory: #faf7f2;
-  --color-blush: #f1e5dc;
-  --color-rose: #e8d4cb;
-  --color-champagne: #c6a46a;
-  --color-champagne-deep: #8a6a36; /* AA-contrast gold for small text on ivory */
-  --color-espresso: #41342f;
-  --color-cocoa: #6e5d55; /* secondary text */
+  --color-cream: #fffaf1;
+  --color-custard: #fdf1dc;
+  --color-honey: #f9e4c2;
+  --color-honey-deep: #f2d09b;
+  --color-caramel: #a65a12; /* primary — 4.9:1 on cream */
+  --color-caramel-deep: #7e420c;
+  --color-cocoa: #3b2016; /* toffee-brown text */
+  --color-cocoa-deep: #2a160f;
+  --color-cocoa-soft: #7a5546; /* secondary text */
+  --color-toffee: #5b2f10; /* footer */
+  --color-toffee-deep: #3f1f09;
+  --color-butterscotch: #e8a33a;
+  --color-gold: #e6be7a;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -31,10 +37,10 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-figtree);
-  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-gloock);
+  --font-heading: var(--font-gloock);
   --font-script: var(--font-yellowtail);
-  --font-heading: var(--font-fraunces);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -45,25 +51,25 @@
 }
 
 :root {
-  --background: #faf7f2;
-  --foreground: #41342f;
-  --card: #f1e5dc;
-  --card-foreground: #41342f;
-  --popover: #faf7f2;
-  --popover-foreground: #41342f;
-  --primary: #41342f;
-  --primary-foreground: #faf7f2;
-  --secondary: #f1e5dc;
-  --secondary-foreground: #41342f;
-  --muted: #f1e5dc;
-  --muted-foreground: #6e5d55;
-  --accent: #e8d4cb;
-  --accent-foreground: #41342f;
-  --destructive: #a5432f;
-  --border: #e8d4cb;
-  --input: #e8d4cb;
-  --ring: #c6a46a;
-  --radius: 0.5rem;
+  --background: #fffaf1;
+  --foreground: #3b2016;
+  --card: #fffdf8;
+  --card-foreground: #3b2016;
+  --popover: #fffdf8;
+  --popover-foreground: #3b2016;
+  --primary: #a65a12;
+  --primary-foreground: #fffaf1;
+  --secondary: #fdf1dc;
+  --secondary-foreground: #3b2016;
+  --muted: #f9e4c2;
+  --muted-foreground: #7a5546;
+  --accent: #fdf1dc;
+  --accent-foreground: #3b2016;
+  --destructive: #9a2a0f;
+  --border: #efd9b8;
+  --input: #e8cfa8;
+  --ring: #a65a12;
+  --radius: 1rem;
 }
 
 @layer base {
@@ -72,16 +78,18 @@
   }
   html {
     @apply scroll-smooth font-sans;
+    /* Scroll-linked parallax shifts confuse browser scroll anchoring (page jumps). */
+    overflow-anchor: none;
   }
   body {
     @apply bg-background text-foreground antialiased;
   }
   ::selection {
-    background: var(--color-rose);
-    color: var(--color-espresso);
+    background: var(--color-cherry);
+    color: var(--color-cream);
   }
   :focus-visible {
-    outline: 2px solid var(--color-champagne);
+    outline: 2px solid var(--color-cherry);
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -91,9 +99,9 @@
   }
 }
 
-/* Soft optical setting for Fraunces — rounder, "smoother" serifs */
-.font-display {
-  font-variation-settings:
-    "SOFT" 100,
-    "WONK" 0;
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

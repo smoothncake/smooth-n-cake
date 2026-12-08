@@ -15,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 3. Build trust through photography, craftsmanship and real testimonials.
 4. Turn interest into a **WhatsApp enquiry**.
 
-Status: homepage v1 is built (hero, manifesto, occasions, process, craft, enquiry, footer). The gallery and testimonials are waiting for real photos and quotes.
+Status: homepage v3 is built: hero (the owner's butterscotch cake photo), flavour marquee, features, ice-cake flavours carousel, custom cakes, process, gallery with lightbox, story (mural), WhatsApp enquiry form, footer. The WhatsApp number is set in `.env.local`. Real menu, prices, cake photos, address, phone, email and social links are still awaited. Testimonials are not built until real quotes exist.
 
 ## Commands
 
@@ -63,14 +63,14 @@ docs/                 project documentation, plus reference-screenshots/ (not se
 
 ## Content integrity (strict)
 
-- **Never invent** the logo, contact details, prices, cake products, or testimonials. The data arrays stay empty until the owner supplies real content.
-- **Never generate or substitute images** (AI or stock) for the logo, hero, or cake photos. If an asset is missing, leave a clearly marked gap and ask for it.
+- **Never invent** the logo, contact details, prices or testimonials. Empty contact fields render as "… to be added".
+- **Temporary cake photos (owner-approved):** until the real menu and photos arrive, flavours and gallery use Unsplash placeholders from `public/images/placeholder/`. Each is flagged `placeholder: true` in `src/data/images.ts` and shows a "Sample photo" tag. Replace them; don't add more without asking. The flavour names and descriptions are working copy, with no prices.
+- **Never generate images** (AI) for the logo, hero, or cake photos.
 - Preserve the original quality and aspect ratio of every image. Never crop a cake out of its photo without approval.
 
 ## Design direction
 
-A premium boutique cake brand with an editorial, image-led look. Use warm ivory and cream backgrounds, soft pastel accents and subtle champagne-gold details. Pair an elegant serif display face with a clean sans-serif body face, and leave generous whitespace.
-**Avoid:** template looks, heavy gradients, glassmorphism, heavy shadows, clutter, decorative noise and complicated animation. Tokens (ivory, blush, rose, champagne, espresso, cocoa) and fonts (Fraunces, Figtree, Yellowtail wordmark) are implemented; see `docs/DESIGN_SYSTEM.md`. Shared CTA classes live in `src/components/shared/buttons.ts`.
+**The owner's direction:** led by photos, warm and rich in colour, cards like the reference designs, with sections that melt into each other through smooth gradients and `Smudge` glows (`src/components/shared/edges.tsx`). Never use hairlines, drips or waves: the chocolate-drip look belongs to another client. The palette is "Butterscotch & Toffee" (cream, custard, honey, caramel, cocoa, toffee, butterscotch, gold). Fonts are Gloock (display), Outfit (body) and Yellowtail (wordmark). See `docs/DESIGN_SYSTEM.md`. Shared CTA classes (`caramelCta`…) live in `src/components/shared/buttons.ts`. Keep `overflow-anchor: none` on `html`: the parallax otherwise causes scroll jumps.
 
 ## Standards
 

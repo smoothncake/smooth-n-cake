@@ -1,10 +1,12 @@
-/** Shared content types. Every image path points to a real photo under /public/images. */
+/** Shared content types. */
 
 export interface ImageAsset {
   src: string;
   alt: string;
   width: number;
   height: number;
+  /** true = temporary stock photo (Unsplash License); replace with the bakery's own photo. */
+  placeholder?: boolean;
 }
 
 export interface Cake {
@@ -17,11 +19,12 @@ export interface Cake {
   featured?: boolean;
 }
 
+export type GalleryCategory = "Ice cakes" | "Birthday" | "Wedding" | "Custom";
+
 export interface GalleryItem {
   id: string;
   title: string;
-  occasion?: string;
-  category?: string;
+  category: GalleryCategory;
   image: ImageAsset;
 }
 

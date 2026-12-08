@@ -10,14 +10,21 @@ import {
 import { Menu, X } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { Wordmark } from "@/components/shared/wordmark";
+import { BrandBadge } from "@/components/shared/brand-badge";
+import { OrderLink } from "@/components/shared/order-link";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 40));
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setScrolled(y > 60);
+    setHidden(y > 600 && y > prev && !open);
+  });
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -27,44 +34,58 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header
+    <motion.header
+      animate={{ y: hidden ? "-110%" : "0%" }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "ease-silk fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding] duration-500",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-500",
         scrolled
-          ? "border-rose/70 bg-ivory/95 border-b py-3 backdrop-blur-[2px]"
-          : "border-b border-transparent py-5",
+          ? "bg-cream/95 py-2.5 shadow-[0_10px_30px_-20px_rgba(59,32,22,0.45)] backdrop-blur-md"
+          : "py-4",
       )}
     >
       <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 md:px-10">
         <a
           href="#top"
-          className="text-espresso"
           aria-label="Smooth n' Cake — home"
+          className={cn("flex items-center gap-3", "text-cocoa")}
         >
-          <Wordmark className="text-[30px] md:text-[34px]" />
+          <BrandBadge
+            size={scrolled ? 42 : 50}
+            className="transition-[width,height] duration-500"
+          />
+          <Wordmark className="text-[26px] md:text-[30px]" />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {mainNav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-espresso/80 hover:text-espresso after:bg-champagne after:ease-silk relative text-[15px] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:transition-transform after:duration-500 hover:after:scale-x-100"
+              className={cn(
+                "relative py-1 text-[15px] font-semibold transition-colors after:absolute after:-bottom-0.5 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:transition-[width] after:duration-300 hover:after:w-full",
+                "text-cocoa/80 after:bg-caramel hover:text-cocoa",
+              )}
             >
               {item.label}
             </a>
           ))}
-          <a
-            href="#enquire"
-            className="border-espresso/80 text-espresso hover:bg-espresso hover:text-ivory rounded-full border px-5 py-2 text-[14px] font-medium transition-colors duration-300"
+          <OrderLink
+            className={cn(
+              "rounded-full px-5 py-2.5 text-[14px] font-bold transition-colors duration-300",
+              "bg-caramel text-cream hover:bg-caramel-deep",
+            )}
           >
             Order a cake
-          </a>
+          </OrderLink>
         </nav>
 
         <button
           type="button"
-          className="text-espresso -mr-2 grid size-11 place-items-center md:hidden"
+          className={cn(
+            "-mr-2 grid size-11 place-items-center lg:hidden",
+            "text-cocoa",
+          )}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -76,27 +97,27 @@ export function SiteHeader() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            initial={{ clipPath: "circle(0% at 100% 0%)" }}
+            animate={{ clipPath: "circle(150% at 100% 0%)" }}
+            exit={{ clipPath: "circle(0% at 100% 0%)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-ivory fixed inset-0 top-0 -z-10 flex flex-col justify-center px-8 md:hidden"
+            className="bg-cream fixed inset-0 -z-10 flex flex-col justify-center px-8 lg:hidden"
           >
-            <nav aria-label="Mobile" className="flex flex-col gap-6">
-              {[...mainNav, { label: "Order a cake", href: "#enquire" }].map(
+            <nav aria-label="Mobile" className="flex flex-col gap-5">
+              {[...mainNav, { label: "Order a cake", href: "#order" }].map(
                 (item, i) => (
                   <motion.a
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
                     transition={{
                       delay: 0.15 + i * 0.06,
                       duration: 0.5,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="font-display text-espresso text-4xl"
+                    className="font-display text-cocoa text-[2.6rem] leading-tight"
                   >
                     {item.label}
                   </motion.a>
@@ -106,6 +127,6 @@ export function SiteHeader() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

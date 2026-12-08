@@ -2,23 +2,23 @@ import type { ProcessStep } from "@/types/content";
 
 export const processSteps: ProcessStep[] = [
   {
-    title: "Tell us the idea",
+    title: "Share your idea",
     description:
-      "Send the occasion, date, number of guests and any inspiration photos on WhatsApp. A rough idea is plenty.",
+      "Message us the occasion, date, guests and any inspiration photos on WhatsApp.",
   },
   {
-    title: "Shape it together",
+    title: "Customise it",
     description:
-      "We suggest flavours, sizes and finishes, and agree the design with you before anything is baked.",
+      "Pick your flavour, size and design. We'll shape it to your liking together.",
   },
   {
-    title: "Baked by hand",
+    title: "Handbaked with love",
     description:
-      "Your cake is made fresh at home for your date, and every detail is finished by hand.",
+      "Your cake is freshly baked and finished by hand for your date.",
   },
   {
-    title: "Time to celebrate",
+    title: "Celebrate",
     description:
-      "We confirm handover details with you, then all that's left is the candles.",
+      "Collect your cake ready for candles, photos and the very first slice.",
   },
 ];

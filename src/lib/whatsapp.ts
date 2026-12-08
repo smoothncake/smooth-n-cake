@@ -25,3 +25,15 @@ export function buildWhatsAppUrl(details: EnquiryDetails = {}): string | null {
   if (!number) return null;
   return `https://wa.me/${number}?text=${encodeURIComponent(buildEnquiryMessage(details))}`;
 }
+
+/** Human-readable WhatsApp number, e.g. "+91 80983 34222"; null when unset. */
+export function formatWhatsAppNumber(
+  number: string = whatsappConfig.number,
+): string | null {
+  const digits = number.replace(/\D/g, "");
+  if (!digits) return null;
+  if (digits.startsWith("91") && digits.length === 12) {
+    return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+  }
+  return `+${digits}`;
+}

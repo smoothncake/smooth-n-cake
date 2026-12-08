@@ -1,17 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Fraunces, Yellowtail } from "next/font/google";
+import { Gloock, Outfit, Yellowtail } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const gloock = Gloock({
+  variable: "--font-gloock",
   subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
-  style: ["normal", "italic"],
+  weight: "400",
 });
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
 });
 
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/hero/blueberry-vanilla-cake-hero.png",
+        url: "/images/hero/butterscotch-caramel-cake-hero.png",
         width: 1679,
         height: 937,
       },
@@ -41,13 +40,13 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#faf7f2" };
+export const viewport: Viewport = { themeColor: "#a65a12" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${figtree.variable} ${yellowtail.variable}`}
+      className={`${gloock.variable} ${outfit.variable} ${yellowtail.variable}`}
     >
       <body className="min-h-full">{children}</body>
     </html>

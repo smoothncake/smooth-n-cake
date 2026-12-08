@@ -4,5 +4,5 @@
  */
 export const whatsappConfig = {
   number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-  defaultMessage: "Hello Smooth n' Cake! I'd like to enquire about a cake.",
+  defaultMessage: "Hi Smooth n' Cake! I'd like to order a cake.",
 } as const;

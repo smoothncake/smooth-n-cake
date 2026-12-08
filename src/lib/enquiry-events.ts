@@ -1,8 +1,12 @@
-/** Tiny cross-component channel: occasion cards preselect the enquiry form. */
-export const OCCASION_EVENT = "snc:select-occasion";
+import type { EnquiryDetails } from "@/lib/whatsapp";
 
-export function selectOccasion(occasion: string) {
+/** Cross-component channel: cards and slides prefill the order form. */
+export const PREFILL_EVENT = "snc:prefill-enquiry";
+
+export function prefillEnquiry(details: Partial<EnquiryDetails>) {
   window.dispatchEvent(
-    new CustomEvent<string>(OCCASION_EVENT, { detail: occasion }),
+    new CustomEvent<Partial<EnquiryDetails>>(PREFILL_EVENT, {
+      detail: details,
+    }),
   );
 }

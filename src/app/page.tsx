@@ -1,27 +1,32 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { ScrollProgress } from "@/components/shared/scroll-progress";
-import { Hero } from "@/components/sections/hero";
-import { Manifesto } from "@/components/sections/manifesto";
-import { Occasions } from "@/components/sections/occasions";
+import { FloatingWhatsApp } from "@/components/shared/floating-whatsapp";
+import { FlavourMarquee, Hero } from "@/components/sections/hero";
+import { Features } from "@/components/sections/features";
+import { Flavours } from "@/components/sections/flavours";
+import { CustomCakes } from "@/components/sections/custom-cakes";
 import { Process } from "@/components/sections/process";
-import { Craft } from "@/components/sections/craft";
+import { Gallery } from "@/components/gallery/gallery";
+import { Story } from "@/components/sections/story";
 import { Enquiry } from "@/components/sections/enquiry";
 
 export default function Home() {
   return (
     <>
-      <ScrollProgress />
       <SiteHeader />
       <main>
         <Hero />
-        <Manifesto />
-        <Occasions />
+        <FlavourMarquee />
+        <Features />
+        <Flavours />
+        <CustomCakes />
         <Process />
-        <Craft />
+        <Gallery />
+        <Story />
         <Enquiry />
       </main>
       <SiteFooter />
+      <FloatingWhatsApp />
     </>
   );
 }
