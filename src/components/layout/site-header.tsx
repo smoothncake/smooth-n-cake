@@ -44,12 +44,12 @@ export function SiteHeader() {
           : "py-4",
       )}
     >
-      <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 md:px-10">
+      <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 md:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
         <a
           href="#top"
           aria-label="Smooth n' Cake — home"
           className={cn(
-            "flex items-center gap-3 transition-colors duration-500",
+            "flex items-center gap-3 justify-self-start transition-colors duration-500",
             scrolled || open ? "text-cream" : "text-cocoa",
           )}
         >
@@ -69,21 +69,24 @@ export function SiteHeader() {
                 "relative py-1 text-[15px] font-semibold transition-colors after:absolute after:-bottom-0.5 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:transition-[width] after:duration-300 hover:after:w-full",
                 scrolled
                   ? "text-latte after:bg-butterscotch hover:text-cream"
-                  : "text-cocoa/75 after:bg-blueberry hover:text-cocoa",
+                  : "text-cocoa/75 after:bg-caramel hover:text-cocoa",
               )}
             >
               {item.label}
             </a>
           ))}
-          <OrderLink
-            className={cn(
-              "rounded-full px-5 py-2.5 text-[14px] font-bold transition-colors duration-300",
-              "bg-butterscotch text-ink hover:bg-butterscotch-soft",
-            )}
-          >
-            Order a cake
-          </OrderLink>
         </nav>
+
+        <OrderLink
+          className={cn(
+            "hidden min-h-11 items-center justify-self-end rounded-full px-5 text-[14px] font-bold transition-colors duration-300 lg:inline-flex",
+            scrolled
+              ? "bg-butterscotch text-ink hover:bg-butterscotch-soft"
+              : "bg-cocoa text-cream hover:bg-caramel-deep",
+          )}
+        >
+          Order a cake
+        </OrderLink>
 
         <button
           type="button"

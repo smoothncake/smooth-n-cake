@@ -26,16 +26,10 @@
   --color-caramel: #a65a12; /* accent on light cards, 4.9:1 */
   --color-caramel-deep: #7e420c;
   --color-cherry: #d4483b;
-  /* hero: the light blueberry photo */
-  --color-linen: #f6ebe1; /* matches the photo backdrop */
-  --color-blueberry: #3b3366; /* hero accent, 10:1 on linen */
-  /* Pastel card washes for the custom-cake kinds section */
-  --color-blush: #f6d5dc;
-  --color-peach: #f5dfcf;
-  --color-lilac: #e5d5e9;
-  --color-sage: #d9e8de;
-  --color-butter: #f6e7bf;
-  --color-sky: #d6e4f0;
+  /* hero: the light caramel cake photo */
+  --color-linen: #fcf0e4; /* matches the photo backdrop */
+  /* full-screen gallery band */
+  --color-toffee: #f2dcc2;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

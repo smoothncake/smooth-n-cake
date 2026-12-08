@@ -25,6 +25,12 @@ export const img = {
     width: 1679,
     height: 937,
   },
+  heroCaramel: {
+    src: "/images/hero/caramel-hazelnut-crunch-cake.png",
+    alt: "Caramel hazelnut crunch cake with a glossy caramel drip, toasted hazelnuts and amber caramel shards on a cream plate",
+    width: 1679,
+    height: 937,
+  },
   blueberry: {
     src: "/images/hero/blueberry-vanilla-cake-hero.png",
     alt: "Vanilla ice cake with piped cream and fresh blueberries, a slice cut to show blueberry compote between the layers",

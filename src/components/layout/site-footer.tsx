@@ -50,7 +50,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="bg-roast text-cream mt-6 rounded-t-[28px] md:rounded-t-[40px]">
+    <footer className="bg-roast text-cream">
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         {/* Top row */}
         <div className="flex flex-col items-center gap-5 py-8 text-center lg:flex-row lg:justify-between lg:text-left">

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/hero/blueberry-vanilla-cake-hero.png",
+        url: "/images/hero/caramel-hazelnut-crunch-cake.png",
         width: 1679,
         height: 937,
       },
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#f6ebe1" };
+export const viewport: Viewport = { themeColor: "#fcf0e4" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
