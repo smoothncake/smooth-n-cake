@@ -42,32 +42,6 @@ const FIELDS = chat.order.fields;
 const whatsappUrl = (message: string) =>
   `https://wa.me/${chat.business.whatsappDigits}?text=${encodeURIComponent(message)}`;
 
-function parseOrder(text: string): { text: string; order?: Order } {
-  const at = text.indexOf("[[ORDER]]");
-  if (at < 0) return { text };
-  const rest = text.slice(at + 9);
-  const json = rest.slice(rest.indexOf("{"), rest.lastIndexOf("}") + 1);
-  let order: Order | undefined;
-  try {
-    const o = JSON.parse(json) as Record<string, unknown>;
-    order = Object.fromEntries(
-      Object.entries(o)
-        .filter(([, v]) => typeof v === "string" && v.trim())
-        .map(([k, v]) => [k, (v as string).trim()]),
-    ) as Order;
-    // drop vague values the model sometimes writes ("yes", "none")
-    for (const k of Object.keys(order))
-      if (/^(yes|no|true|false|none|null|n\/a)$/i.test(order[k]))
-        delete order[k];
-  } catch {
-    order = undefined;
-  }
-  return {
-    text: text.slice(0, at).trim(),
-    order: order && Object.keys(order).length ? order : undefined,
-  };
-}
-
 function orderMessage(o: Order) {
   const lines = FIELDS.filter((f) => o[f.key]).map(
     (f) => `${f.waLabel ?? f.label}: ${o[f.key]}`,
@@ -399,7 +373,6 @@ export default function ChatPanel({
     const q = text.trim();
     if (!q || busy) return;
     setInput("");
-    const history = [...msgs, { id: -1, role: "user" as const, text: q }];
     add({ role: "user", text: q });
     const settle = startThinking();
     setBusy(true);
@@ -424,42 +397,7 @@ export default function ChatPanel({
       return;
     }
 
-    let reply: string | null = null;
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: history
-            .slice(-16)
-            .map((m) => ({ role: m.role, content: m.text })),
-        }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { reply?: unknown };
-      reply = typeof data.reply === "string" ? data.reply : null;
-    } catch {
-      reply = null;
-    }
-
-    if (reply) {
-      await settle(reply);
-      setBusy(false);
-      const { text: body, order } = parseOrder(reply);
-      const mapLink =
-        chat.business.directionsUrl &&
-        /map|direction|address|location|where/i.test(q + body)
-          ? [{ label: "Open Google Maps", href: chat.business.directionsUrl }]
-          : undefined;
-      add({
-        role: "assistant",
-        text: body || "Here is your summary.",
-        order,
-        links: mapLink,
-      });
-      return;
-    }
-
-    // No AI available: wanting to order starts the guided flow, anything else gets a rule answer.
+    // Guided WhatsApp order flow or instant rule-based answer (static site, no server call).
     const wantsOrder =
       q === CHIPS.order ||
       /\b(order|book|plan|custom|birthday|wedding|anniversary|party)\b/i.test(
