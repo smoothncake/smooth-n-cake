@@ -6,7 +6,6 @@ import { Features } from "@/components/sections/features";
 import { Flavours } from "@/components/sections/flavours";
 import { CustomCakes } from "@/components/sections/custom-cakes";
 import { CustomKinds } from "@/components/sections/custom-kinds";
-import { CustomCta } from "@/components/sections/custom-cta";
 import { Process } from "@/components/sections/process";
 import { Gallery } from "@/components/gallery/gallery";
 import { Story } from "@/components/sections/story";
@@ -23,7 +22,6 @@ export default function Home() {
         <Flavours />
         <CustomCakes />
         <CustomKinds />
-        <CustomCta />
         <Process />
         <Gallery />
         <Story />

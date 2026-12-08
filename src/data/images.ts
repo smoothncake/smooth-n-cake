@@ -19,12 +19,6 @@ const ph = (
 });
 
 export const img = {
-  heroDark: {
-    src: "/images/hero/butterscotch-cake-dark-wide.png",
-    alt: "Butterscotch ice cake on a dark table, caramel dripping down its frosting, crowned with toasted hazelnuts and amber caramel shards",
-    width: 1679,
-    height: 937,
-  },
   hero: {
     src: "/images/hero/butterscotch-caramel-cake-hero.png",
     alt: "Butterscotch ice cake with caramel dripping down pale butterscotch frosting, topped with toasted nuts and amber caramel shards, on a white cake stand",

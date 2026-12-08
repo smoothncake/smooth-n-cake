@@ -4,14 +4,13 @@
 
 ## Owner-supplied assets
 
-| File                                                    | Dimensions | Used in                             |
-| ------------------------------------------------------- | ---------- | ----------------------------------- |
-| `public/images/brand/smooth-n-cake-badge.png`           | 2048×2048  | Header, footer, chat, favicon       |
-| `public/images/brand/smooth-n-cake-wordmark.png`        | —          | Not used yet (3D wordmark on black) |
-| `public/images/hero/butterscotch-cake-dark-wide.png`    | 1679×937   | Hero, Open Graph                    |
-| `public/images/hero/butterscotch-caramel-cake-hero.png` | 1679×937   | Butterscotch card                   |
-| `public/images/hero/blueberry-vanilla-cake-hero.png`    | 1679×937   | Blueberry card                      |
-| `public/images/craftsmanship/smooth-n-cake-mural.png`   | 1254×1254  | Story card, footer card             |
+| File                                                    | Dimensions | Used in                                   |
+| ------------------------------------------------------- | ---------- | ----------------------------------------- |
+| `public/images/brand/smooth-n-cake-badge.png`           | 2048×2048  | Header, footer, chat, favicon             |
+| `public/images/brand/smooth-n-cake-wordmark.png`        | —          | Not used yet (3D wordmark on black)       |
+| `public/images/hero/butterscotch-caramel-cake-hero.png` | 1679×937   | Butterscotch card, gallery                |
+| `public/images/hero/blueberry-vanilla-cake-hero.png`    | 1679×937   | Hero, Open Graph, Blueberry card, gallery |
+| `public/images/craftsmanship/smooth-n-cake-mural.png`   | 1254×1254  | Story card, footer card                   |
 
 ## Temporary placeholders (`public/images/placeholder/`)
 

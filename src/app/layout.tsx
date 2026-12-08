@@ -1,10 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Norican, Outfit, Yellowtail } from "next/font/google";
+import { Gloock, Norican, Outfit, Yellowtail } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 const norican = Norican({
   variable: "--font-norican",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const gloock = Gloock({
+  variable: "--font-gloock",
   subsets: ["latin"],
   weight: "400",
 });
@@ -32,7 +38,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/hero/butterscotch-cake-dark-wide.png",
+        url: "/images/hero/blueberry-vanilla-cake-hero.png",
         width: 1679,
         height: 937,
       },
@@ -40,13 +46,13 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#0d0907" };
+export const viewport: Viewport = { themeColor: "#f6ebe1" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${norican.variable} ${outfit.variable} ${yellowtail.variable}`}
+      className={`${norican.variable} ${gloock.variable} ${outfit.variable} ${yellowtail.variable}`}
     >
       <body className="min-h-full">{children}</body>
     </html>

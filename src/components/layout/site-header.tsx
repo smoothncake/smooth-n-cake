@@ -48,7 +48,10 @@ export function SiteHeader() {
         <a
           href="#top"
           aria-label="Smooth n' Cake — home"
-          className="text-cream flex items-center gap-3"
+          className={cn(
+            "flex items-center gap-3 transition-colors duration-500",
+            scrolled || open ? "text-cream" : "text-cocoa",
+          )}
         >
           <BrandBadge
             size={scrolled ? 42 : 50}
@@ -64,7 +67,9 @@ export function SiteHeader() {
               href={item.href}
               className={cn(
                 "relative py-1 text-[15px] font-semibold transition-colors after:absolute after:-bottom-0.5 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:transition-[width] after:duration-300 hover:after:w-full",
-                "text-latte after:bg-butterscotch hover:text-cream",
+                scrolled
+                  ? "text-latte after:bg-butterscotch hover:text-cream"
+                  : "text-cocoa/75 after:bg-blueberry hover:text-cocoa",
               )}
             >
               {item.label}
@@ -83,8 +88,8 @@ export function SiteHeader() {
         <button
           type="button"
           className={cn(
-            "-mr-2 grid size-11 place-items-center lg:hidden",
-            "text-cream",
+            "-mr-2 grid size-11 place-items-center transition-colors lg:hidden",
+            scrolled || open ? "text-cream" : "text-cocoa",
           )}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}

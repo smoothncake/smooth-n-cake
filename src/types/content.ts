@@ -25,6 +25,8 @@ export interface GalleryItem {
   id: string;
   title: string;
   category: GalleryCategory;
+  /** One short line shown under the title. */
+  caption: string;
   image: ImageAsset;
 }
 

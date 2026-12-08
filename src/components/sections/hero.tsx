@@ -60,7 +60,7 @@ export function Hero() {
     <section
       ref={ref}
       id="top"
-      className="relative overflow-hidden bg-black lg:h-[100svh] lg:min-h-[680px]"
+      className="bg-linen relative overflow-hidden lg:h-[100svh] lg:min-h-[680px]"
     >
       {/* Desktop: the photograph fills the hero, cake on the right */}
       <motion.div
@@ -74,12 +74,12 @@ export function Hero() {
           transition={{ duration: 2, ease: EASE }}
         >
           <Image
-            src={img.heroDark.src}
-            alt={img.heroDark.alt}
+            src={img.blueberry.src}
+            alt={img.blueberry.alt}
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[85%_50%]"
+            className="object-cover object-[80%_50%]"
           />
         </motion.div>
       </motion.div>
@@ -89,12 +89,12 @@ export function Hero() {
           style={isDesktop ? { y: textY, opacity: textOpacity } : undefined}
           className="relative z-10 max-w-[36rem] lg:max-w-[30rem] xl:max-w-[38rem]"
         >
-          <h1 className="font-display text-cream text-[clamp(3.2rem,6.4vw,6.4rem)] leading-[1.02]">
+          <h1 className="font-hero text-cocoa text-[clamp(2.7rem,5.2vw,5.4rem)] leading-[1.04] tracking-[-0.01em]">
             {["Ice cakes made", "just the way", "you love them."].map(
               (line, i) => (
                 <span key={line} className="block overflow-hidden pb-[0.12em]">
                   <motion.span
-                    className={i === 2 ? "text-butterscotch block" : "block"}
+                    className={i === 2 ? "text-blueberry block" : "block"}
                     initial={reduce ? false : { y: "110%" }}
                     animate={{ y: "0%" }}
                     transition={{
@@ -115,7 +115,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.8, ease: EASE }}
           >
-            <p className="text-latte mt-6 max-w-[30rem] text-[17px] leading-relaxed md:text-[19px]">
+            <p className="text-cocoa-soft mt-6 max-w-[30rem] text-[17px] leading-relaxed md:text-[19px]">
               Butterscotch, blueberry and more, or a cake designed entirely
               around your celebration. Handbaked with love, freshly baked every
               day.
@@ -125,9 +125,9 @@ export function Hero() {
               <OrderLink className={primaryCta}>Order your cake</OrderLink>
               <a
                 href="#flavours"
-                className="group text-cream inline-flex min-h-12 items-center gap-2 text-[15px] font-semibold"
+                className="group text-cocoa inline-flex min-h-12 items-center gap-2 text-[15px] font-semibold"
               >
-                <span className="border-cream/30 group-hover:border-butterscotch border-b-2 pb-0.5 transition-colors">
+                <span className="border-cocoa/30 group-hover:border-blueberry border-b-2 pb-0.5 transition-colors">
                   See our flavours
                 </span>
               </a>
@@ -136,10 +136,10 @@ export function Hero() {
         </motion.div>
 
         {/* Mobile and tablet: the cake sits below the text */}
-        <div className="relative -mx-5 mt-4 h-[420px] md:-mx-10 md:h-[520px] lg:hidden">
+        <div className="relative -mx-5 mt-4 h-[300px] sm:h-[400px] md:-mx-10 md:h-[440px] lg:hidden">
           <Image
-            src={img.heroDark.src}
-            alt={img.heroDark.alt}
+            src={img.blueberry.src}
+            alt={img.blueberry.alt}
             fill
             priority
             sizes="100vw"
@@ -153,12 +153,12 @@ export function Hero() {
         href="#flavours"
         aria-label="Scroll to flavours"
         style={{ opacity: textOpacity }}
-        className="text-latte absolute bottom-28 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[12px] font-semibold tracking-[0.2em] lg:flex"
+        className="text-cocoa-soft absolute bottom-28 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[12px] font-semibold tracking-[0.2em] lg:flex"
       >
         SCROLL
-        <span className="bg-cream/15 relative block h-12 w-[2px] overflow-hidden rounded-full">
+        <span className="bg-cocoa/15 relative block h-12 w-[2px] overflow-hidden rounded-full">
           <motion.span
-            className="bg-butterscotch absolute inset-x-0 top-0 h-1/2 rounded-full"
+            className="bg-blueberry absolute inset-x-0 top-0 h-1/2 rounded-full"
             animate={reduce ? undefined : { y: ["-100%", "220%"] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -173,7 +173,7 @@ export function Hero() {
       >
         <path
           d="M0 26c220-32 440-20 640 16s400 60 560 58 200-12 240-18v58H0Z"
-          className="fill-butterscotch/45"
+          className="fill-blueberry/20"
         />
         <path
           d="M0 46c220-36 440-24 640 14s400 64 560 62 200-14 240-20v38H0Z"

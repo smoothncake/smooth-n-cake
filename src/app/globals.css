@@ -26,6 +26,9 @@
   --color-caramel: #a65a12; /* accent on light cards, 4.9:1 */
   --color-caramel-deep: #7e420c;
   --color-cherry: #d4483b;
+  /* hero: the light blueberry photo */
+  --color-linen: #f6ebe1; /* matches the photo backdrop */
+  --color-blueberry: #3b3366; /* hero accent, 10:1 on linen */
   /* Pastel card washes for the custom-cake kinds section */
   --color-blush: #f6d5dc;
   --color-peach: #f5dfcf;
@@ -55,6 +58,7 @@
 
   --font-sans: var(--font-outfit);
   --font-display: var(--font-norican);
+  --font-hero: var(--font-gloock);
   --font-heading: var(--font-norican);
   --font-script: var(--font-yellowtail);
 
