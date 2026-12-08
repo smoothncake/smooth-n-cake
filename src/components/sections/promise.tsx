@@ -3,32 +3,13 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Cake, CakeSlice, HeartHandshake, Truck } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { useSiteContent } from "@/lib/cms/store";
 
-const promises = [
-  {
-    icon: Truck,
-    title: "ON-TIME DELIVERY",
-    body: "Because no one likes late surprises.",
-  },
-  {
-    icon: Cake,
-    title: "CUSTOM DESIGNS",
-    body: "Wishes come in all shapes and sizes.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "HANDBAKED WITH LOVE",
-    body: "You can close your eyes and trust us.",
-  },
-  {
-    icon: CakeSlice,
-    title: "BAKED FRESH",
-    body: "Spreading smiles, one slice at a time.",
-  },
-];
+const promiseIcons = [Truck, Cake, HeartHandshake, CakeSlice];
 
 /** Four honest bakery promises placed before the Order Guide. */
 export function PromiseSection() {
+  const { promise } = useSiteContent();
   const reduce = useReducedMotion();
 
   return (
@@ -40,15 +21,17 @@ export function PromiseSection() {
       <div className="mx-auto max-w-[1180px]">
         <SectionHeading
           id="promise-title"
-          title="Our Promise"
-          intro="There's no secret spell—only honest, hard work!"
+          title={promise.title}
+          intro={promise.intro}
           tone="dark"
         />
 
         <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-          {promises.map((item, i) => (
+          {promise.items.map((item, i) => {
+            const Icon = promiseIcons[i % promiseIcons.length];
+            return (
             <motion.div
-              key={item.title}
+              key={`${i}-${item.title}`}
               initial={reduce ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10% 0px" }}
@@ -60,7 +43,7 @@ export function PromiseSection() {
               className="text-center"
             >
               <span className="bg-roast-light text-butterscotch ring-cream/10 mx-auto grid size-18 place-items-center rounded-2xl ring-1">
-                <item.icon className="size-9" strokeWidth={1.5} />
+                <Icon className="size-9" strokeWidth={1.5} />
               </span>
               <h3 className="text-cream mt-5 text-[14px] font-bold tracking-wider uppercase">
                 {item.title}
@@ -69,7 +52,8 @@ export function PromiseSection() {
                 {item.body}
               </p>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,0 +1,152 @@
+import { cakes } from "@/data/cakes";
+import { galleryItems } from "@/data/gallery";
+import { img } from "@/data/images";
+import { siteConfig } from "@/config/site";
+import { whatsappConfig } from "@/config/whatsapp";
+import type { CmsSiteContent } from "@/lib/cms/types";
+
+export const defaultSiteContent: CmsSiteContent = {
+  hero: {
+    line1: "Sweet Moments,",
+    line2: "Beautifully Baked.",
+    subtitle:
+      "Butterscotch, blueberry and more, or a cake designed entirely around your celebration. Handbaked with love, freshly baked every day.",
+    ctaLabel: "Order your cake",
+    imageSrc: img.heroCaramel.src,
+  },
+  flavoursHeading: "Signature ice cakes",
+  features: {
+    title: "Why choose us?",
+    items: [
+      {
+        title: "Handbaked with love",
+        body: "Every cake is made by hand, never on a production line.",
+      },
+      {
+        title: "Customised to you",
+        body: "Your flavour, your colours, your message, your design.",
+      },
+      {
+        title: "Freshly baked daily",
+        body: "Baked fresh every day, so it tastes its best on yours.",
+      },
+      {
+        title: "Ice cake specialists",
+        body: "Soft, creamy, chilled ice cakes in all your favourite flavours.",
+      },
+    ],
+  },
+  customCakes: {
+    title: "Customised cakes",
+    intro:
+      "Tell us the occasion and the idea. We'll design a cake that's completely yours.",
+    items: [
+      {
+        name: "Wedding cakes",
+        occasion: "Wedding",
+        blurb: "Tiered, elegant and designed around your day.",
+        imageSrc: img.weddingRoses.src,
+        imageAlt: img.weddingRoses.alt,
+      },
+      {
+        name: "Birthday cakes",
+        occasion: "Birthday",
+        blurb: "Their favourite flavour, their age, their colours.",
+        imageSrc: img.redVelvet.src,
+        imageAlt: img.redVelvet.alt,
+      },
+      {
+        name: "Theme cakes",
+        occasion: "Theme party",
+        blurb: "Any idea you can imagine, turned into cake.",
+        imageSrc: img.themeCamping.src,
+        imageAlt: img.themeCamping.alt,
+      },
+      {
+        name: "Kids' party cakes",
+        occasion: "Kids' party",
+        blurb: "Bright, playful and loved before the first slice.",
+        imageSrc: img.kidsSprinkles.src,
+        imageAlt: img.kidsSprinkles.alt,
+      },
+      {
+        name: "Anniversary cakes",
+        occasion: "Anniversary",
+        blurb: "A sweet way to celebrate the years together.",
+        imageSrc: img.berryTier.src,
+        imageAlt: img.berryTier.alt,
+      },
+    ],
+  },
+  gallery: {
+    title: "Our cake gallery",
+    items: galleryItems.map((g) => ({
+      id: g.id,
+      title: g.title,
+      category: g.category,
+      caption: g.caption,
+      imageSrc: g.image.src,
+      imageAlt: g.image.alt,
+    })),
+  },
+  story: {
+    title: "A little bakery with a lot of love in every layer",
+    body: "Smooth n' Cake is all about soft, creamy ice cakes and cakes made exactly your way. The words on our wall are the promise behind every order.",
+    imageSrc: img.mural.src,
+  },
+  promise: {
+    title: "Our Promise",
+    intro: "There's no secret spell—only honest, hard work!",
+    items: [
+      {
+        title: "ON-TIME DELIVERY",
+        body: "Because no one likes late surprises.",
+      },
+      {
+        title: "CUSTOM DESIGNS",
+        body: "Wishes come in all shapes and sizes.",
+      },
+      {
+        title: "HANDBAKED WITH LOVE",
+        body: "You can close your eyes and trust us.",
+      },
+      {
+        title: "BAKED FRESH",
+        body: "Spreading smiles, one slice at a time.",
+      },
+    ],
+  },
+  orderGuide: {
+    title: "Order your cake",
+    intro:
+      "Our cake assistant takes your order in about a minute—no long forms, just a quick chat that prepares your WhatsApp message.",
+    ctaLabel: "Open the cake assistant",
+  },
+  contact: {
+    tagline: siteConfig.tagline,
+    address: siteConfig.contact.address,
+    phone: siteConfig.contact.phone,
+    email: siteConfig.contact.email,
+    instagram: siteConfig.social.instagram,
+    whatsappNumber: whatsappConfig.number,
+  },
+  cakes: cakes.map((c) => ({
+    slug: c.slug,
+    name: c.name,
+    category: c.categories[0] ?? "Flavours",
+    description: c.description,
+    imageSrc: c.image.src,
+    imageAlt: c.image.alt,
+    featured: Boolean(c.featured),
+  })),
+  testimonials: [],
+  popup: {
+    enabled: false,
+    badge: "Special Offer",
+    title: "Custom Celebration Cakes — Book Early!",
+    body: "Order your signature ice cake or custom theme cake today and let us craft something unforgettable for your celebration.",
+    imageSrc: img.heroCaramel.src,
+    ctaText: "Order your cake",
+    ctaAction: "chat",
+  },
+};

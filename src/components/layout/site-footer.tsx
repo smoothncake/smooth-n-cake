@@ -1,6 +1,9 @@
+"use client";
+
 import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { mainNav } from "@/data/navigation";
+import { useSiteContent } from "@/lib/cms/store";
 import { BrandBadge } from "@/components/shared/brand-badge";
 import { Wordmark } from "@/components/shared/wordmark";
 import {
@@ -24,10 +27,14 @@ const cakeLinks = [
 
 /** Dark multi-column footer with brand, links, contact details and Instagram. */
 export function SiteFooter() {
-  const { address, phone, email } = siteConfig.contact;
-  const instagram = siteConfig.social.instagram;
-  const whatsapp = buildWhatsAppUrl();
-  const whatsappNumber = formatWhatsAppNumber();
+  const { contact } = useSiteContent();
+  const { address, phone, email, instagram, tagline, whatsappNumber: rawWa } =
+    contact;
+  const waDigits = rawWa.replace(/\D/g, "");
+  const whatsapp = waDigits
+    ? `https://wa.me/${waDigits}?text=${encodeURIComponent("Hi Smooth n' Cake! I'd like to order a cake.")}`
+    : buildWhatsAppUrl();
+  const whatsappNumber = formatWhatsAppNumber(rawWa) ?? formatWhatsAppNumber();
 
   return (
     <footer className="bg-ink text-cream border-cream/10 border-t">
@@ -44,7 +51,7 @@ export function SiteFooter() {
               <Wordmark className="text-cream text-[30px]" />
             </a>
             <p className="text-latte mt-3 max-w-[18rem] text-[14px] leading-relaxed">
-              {siteConfig.tagline}
+              {tagline}
             </p>
             <div className="mt-5 flex items-center gap-2.5">
               {instagram && (

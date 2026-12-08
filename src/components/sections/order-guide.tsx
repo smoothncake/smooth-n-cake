@@ -9,6 +9,7 @@ import {
   Palette,
 } from "lucide-react";
 import { img } from "@/data/images";
+import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { primaryCta } from "@/components/shared/buttons";
 import { WhatsAppIcon } from "@/components/shared/social-icons";
@@ -48,6 +49,7 @@ const assistantSteps = [
 
 /** Order your cake: subtle cake backdrop with a compact icon-stepper card. */
 export function OrderGuide() {
+  const { orderGuide } = useSiteContent();
   const reduce = useReducedMotion();
 
   return (
@@ -72,8 +74,8 @@ export function OrderGuide() {
           <SectionHeading
             id="order-title"
             align="left"
-            title="Order your cake"
-            intro="Our cake assistant takes your order in about a minute—no long forms, just a quick chat that prepares your WhatsApp message."
+            title={orderGuide.title}
+            intro={orderGuide.intro}
           />
           <button
             type="button"
@@ -81,7 +83,7 @@ export function OrderGuide() {
             className={`${primaryCta} mt-8`}
           >
             <MessageCircle className="size-5" />
-            Open the cake assistant
+            {orderGuide.ctaLabel}
           </button>
         </div>
 

@@ -9,8 +9,10 @@ import {
   useTransform,
 } from "motion/react";
 import { img } from "@/data/images";
+import { useSiteContent } from "@/lib/cms/store";
 
 export function Story() {
+  const { story } = useSiteContent();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -43,7 +45,7 @@ export function Story() {
           <div className="rounded-[32px] bg-white p-2.5 shadow-[0_50px_90px_-44px_rgba(42,26,16,0.55)] md:rounded-[40px] md:p-3">
             <div className="relative aspect-square overflow-hidden rounded-[24px] md:rounded-[30px]">
               <Image
-                src={img.mural.src}
+                src={story.imageSrc || img.mural.src}
                 alt={img.mural.alt}
                 fill
                 sizes="(min-width: 1024px) 520px, 90vw"
@@ -58,12 +60,10 @@ export function Story() {
             id="story-title"
             className="font-display text-cocoa mx-auto max-w-[34rem] text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.05] font-semibold"
           >
-            A little bakery with a lot of love in every layer
+            {story.title}
           </h2>
           <p className="text-cocoa-soft mx-auto mt-5 max-w-[32rem] text-[17px] leading-relaxed">
-            Smooth n&rsquo; Cake is all about soft, creamy ice cakes and cakes
-            made exactly your way. The words on our wall are the promise behind
-            every order.
+            {story.body}
           </p>
         </div>
       </div>

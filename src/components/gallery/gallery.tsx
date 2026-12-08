@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { galleryItems } from "@/data/gallery";
+import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { OrderLink } from "@/components/shared/order-link";
 import { heroCta } from "@/components/shared/buttons";
@@ -9,17 +9,21 @@ import PolaroidLineCarousel, {
   type Slide,
 } from "@/components/ui/polaroid-line-carousel";
 
-const slides: Slide[] = galleryItems.map((g) => ({
-  image: g.image.src,
-  alt: g.image.alt,
-  title: g.title,
-  caption: g.image.placeholder ? `${g.caption} (Sample photo)` : g.caption,
-}));
-
 /** Past cakes as instant photos pegged to a line, in a full-screen toffee band. */
 export function Gallery() {
+  const { gallery } = useSiteContent();
   const [active, setActive] = useState(0);
-  const current = galleryItems[active];
+  const items = gallery.items;
+  const current = items[active] ?? items[0];
+
+  const slides: Slide[] = items.map((g) => ({
+    image: g.imageSrc,
+    alt: g.imageAlt || g.title,
+    title: g.title,
+    caption: g.caption,
+  }));
+
+  if (!slides.length) return null;
 
   return (
     <section
@@ -30,10 +34,11 @@ export function Gallery() {
       <div className="w-full">
         <SectionHeading
           id="gallery-title"
-          title="Our cake gallery"
+          title={gallery.title}
           className="px-5"
         />
         <PolaroidLineCarousel
+          key={slides.length}
           slides={slides}
           height="clamp(440px, 58svh, 600px)"
           cardWidth={280}

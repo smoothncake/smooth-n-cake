@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { cakes } from "@/data/cakes";
+import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { OrderLink } from "@/components/shared/order-link";
 import { primaryCta } from "@/components/shared/buttons";
@@ -23,17 +23,17 @@ type Category = (typeof CATEGORIES)[number];
 
 /** The ice cake flavours as a 3D coverflow; the centred cake can be ordered. */
 export function Flavours() {
+  const { cakes, flavoursHeading } = useSiteContent();
   const [activeCategory, setActiveCategory] = useState<Category>("Flavours");
   const [active, setActive] = useState(0);
 
-  const visibleCakes = cakes.filter((c) =>
-    c.categories.includes(activeCategory),
-  );
+  const filtered = cakes.filter((c) => c.category === activeCategory);
+  const visibleCakes = filtered.length ? filtered : cakes;
   const cake = visibleCakes[active] ?? visibleCakes[0];
 
   const slides: CoverflowSlide[] = visibleCakes.map((c) => ({
-    src: c.image.src,
-    alt: c.image.alt,
+    src: c.imageSrc,
+    alt: c.imageAlt || c.name,
     title: c.name,
   }));
 
@@ -50,7 +50,7 @@ export function Flavours() {
     >
       <SectionHeading
         id="flavours-title"
-        title="Signature ice cakes"
+        title={flavoursHeading}
         className="px-5"
       />
 
@@ -82,7 +82,7 @@ export function Flavours() {
       </div>
 
       <CoverflowCarousel
-        key={activeCategory}
+        key={`${activeCategory}-${visibleCakes.length}`}
         slides={slides}
         label={`${activeCategory} ice cakes`}
         cardWidth="clamp(190px, 26vw, 320px)"
@@ -94,38 +94,35 @@ export function Flavours() {
         cardClassName="rounded-[28px] bg-oat shadow-[0_30px_60px_-28px_rgba(42,26,16,0.55)]"
       />
 
-      <div
-        key={cake.slug}
-        aria-live="polite"
-        className="animate-in fade-in mx-auto mt-6 flex max-w-xl flex-col items-center px-5 text-center duration-300"
-      >
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {cake.featured && (
-            <span className="bg-caramel rounded-full px-3 py-1 text-[11px] font-bold tracking-wide text-white">
-              Signature
-            </span>
-          )}
-          {cake.image.placeholder && (
-            <span className="bg-cocoa/10 text-cocoa-soft rounded-full px-3 py-1 text-[11px] font-semibold">
-              Sample photo
-            </span>
-          )}
-        </div>
-        <h3 className="font-display text-cocoa mt-2 text-[clamp(2.2rem,4vw,3rem)] leading-tight font-semibold">
-          {cake.name}
-        </h3>
-        <p className="text-cocoa-soft mt-1 text-[16px] leading-relaxed">
-          {cake.description}
-        </p>
-        <OrderLink
-          details={{ cakeName: `${cake.name} ice cake` }}
-          aria-label={`Order ${cake.name} ice cake`}
-          className={`${primaryCta} mt-6`}
+      {cake && (
+        <div
+          key={cake.slug}
+          aria-live="polite"
+          className="animate-in fade-in mx-auto mt-6 flex max-w-xl flex-col items-center px-5 text-center duration-300"
         >
-          <Plus className="size-5" strokeWidth={2.5} />
-          Order {cake.name}
-        </OrderLink>
-      </div>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {cake.featured && (
+              <span className="bg-caramel rounded-full px-3 py-1 text-[11px] font-bold tracking-wide text-white">
+                Signature
+              </span>
+            )}
+          </div>
+          <h3 className="font-display text-cocoa mt-2 text-[clamp(2.2rem,4vw,3rem)] leading-tight font-semibold">
+            {cake.name}
+          </h3>
+          <p className="text-cocoa-soft mt-1 text-[16px] leading-relaxed">
+            {cake.description}
+          </p>
+          <OrderLink
+            details={{ cakeName: `${cake.name} ice cake` }}
+            aria-label={`Order ${cake.name} ice cake`}
+            className={`${primaryCta} mt-6`}
+          >
+            <Plus className="size-5" strokeWidth={2.5} />
+            Order {cake.name}
+          </OrderLink>
+        </div>
+      )}
     </section>
   );
 }

@@ -9,6 +9,7 @@ import {
   useTransform,
 } from "motion/react";
 import { img } from "@/data/images";
+import { useSiteContent } from "@/lib/cms/store";
 import { OrderLink } from "@/components/shared/order-link";
 import { heroCta } from "@/components/shared/buttons";
 
@@ -35,6 +36,7 @@ function useIsDesktop() {
  * always stays in the empty left side of the photo and never covers the cake.
  */
 export function Hero() {
+  const { hero } = useSiteContent();
   const isDesktop = useIsDesktop();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -73,7 +75,7 @@ export function Hero() {
           transition={{ duration: 1.4, ease: EASE }}
         >
           <Image
-            src={img.heroCaramel.src}
+            src={hero.imageSrc || img.heroCaramel.src}
             alt={img.heroCaramel.alt}
             fill
             priority
@@ -89,8 +91,8 @@ export function Hero() {
           className="relative z-10 max-w-[36rem] lg:max-w-[min(34rem,40vw)]"
         >
           <h1 className="font-display text-cocoa text-[clamp(2.7rem,4.9vw,5rem)] leading-[1.08] font-semibold">
-            {["Sweet Moments,", "Beautifully Baked."].map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.12em]">
+            {[hero.line1, hero.line2].map((line, i) => (
+              <span key={`${i}-${line}`} className="block overflow-hidden pb-[0.12em]">
                 <motion.span
                   className={i === 1 ? "text-caramel-deep block" : "block"}
                   initial={reduce ? false : { y: "110%" }}
@@ -113,13 +115,11 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.8, ease: EASE }}
           >
             <p className="text-cocoa-soft mt-6 max-w-[30rem] text-[17px] leading-relaxed md:text-[19px]">
-              Butterscotch, blueberry and more, or a cake designed entirely
-              around your celebration. Handbaked with love, freshly baked every
-              day.
+              {hero.subtitle}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <OrderLink className={heroCta}>Order your cake</OrderLink>
+              <OrderLink className={heroCta}>{hero.ctaLabel}</OrderLink>
               <a
                 href="#flavours"
                 className="group text-cocoa inline-flex min-h-12 items-center gap-2 text-[15px] font-semibold"
@@ -135,7 +135,7 @@ export function Hero() {
         {/* Mobile and tablet: the whole cake sits below the text */}
         <div className="relative -mx-5 mt-6 h-[340px] sm:h-[420px] md:-mx-10 md:h-[460px] lg:hidden">
           <Image
-            src={img.heroCaramel.src}
+            src={hero.imageSrc || img.heroCaramel.src}
             alt={img.heroCaramel.alt}
             fill
             priority

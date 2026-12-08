@@ -4,51 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { img } from "@/data/images";
+import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { OrderLink } from "@/components/shared/order-link";
 import { primaryCta } from "@/components/shared/buttons";
-import type { ImageAsset } from "@/types/content";
+import type { CmsCustomCakeItem } from "@/lib/cms/types";
 
-const slides: {
-  name: string;
-  occasion: string;
-  blurb: string;
-  image: ImageAsset;
-}[] = [
-  {
-    name: "Wedding cakes",
-    occasion: "Wedding",
-    blurb: "Tiered, elegant and designed around your day.",
-    image: img.weddingRoses,
-  },
-  {
-    name: "Birthday cakes",
-    occasion: "Birthday",
-    blurb: "Their favourite flavour, their age, their colours.",
-    image: img.redVelvet,
-  },
-  {
-    name: "Theme cakes",
-    occasion: "Theme party",
-    blurb: "Any idea you can imagine, turned into cake.",
-    image: img.themeCamping,
-  },
-  {
-    name: "Kids' party cakes",
-    occasion: "Kids' party",
-    blurb: "Bright, playful and loved before the first slice.",
-    image: img.kidsSprinkles,
-  },
-  {
-    name: "Anniversary cakes",
-    occasion: "Anniversary",
-    blurb: "A sweet way to celebrate the years together.",
-    image: img.berryTier,
-  },
-];
-
-const wrap = (i: number) => (i + slides.length) % slides.length;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 function SideCard({
@@ -56,7 +17,7 @@ function SideCard({
   side,
   onClick,
 }: {
-  slide: (typeof slides)[number];
+  slide: CmsCustomCakeItem;
   side: "left" | "right";
   onClick: () => void;
 }) {
@@ -78,8 +39,8 @@ function SideCard({
         />
         <span className="relative block aspect-[4/5] overflow-hidden rounded-[20px]">
           <Image
-            src={slide.image.src}
-            alt={slide.image.alt}
+            src={slide.imageSrc}
+            alt={slide.imageAlt || slide.name}
             fill
             sizes="280px"
             className="ease-silk object-cover transition-transform duration-700 group-hover:scale-105"
@@ -94,14 +55,21 @@ function SideCard({
 }
 
 export function CustomCakes() {
+  const { customCakes } = useSiteContent();
+  const slides = customCakes.items;
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
   const reduce = useReducedMotion();
+
+  if (!slides.length) return null;
+
+  const wrap = (i: number) => (i + slides.length) % slides.length;
+  const safeIndex = index % slides.length;
   const go = (d: number) => {
     setDir(d);
     setIndex((i) => wrap(i + d));
   };
-  const current = slides[index];
+  const current = slides[safeIndex];
 
   return (
     <section
@@ -112,8 +80,8 @@ export function CustomCakes() {
       <div className="relative mx-auto max-w-[1320px] px-5 md:px-10">
         <SectionHeading
           id="custom-title"
-          title="Customised cakes"
-          intro="Tell us the occasion and the idea. We'll design a cake that's completely yours."
+          title={customCakes.title}
+          intro={customCakes.intro}
         />
 
         <div className="mt-14 flex items-center justify-center gap-4 md:gap-10">
@@ -127,7 +95,7 @@ export function CustomCakes() {
           </button>
 
           <SideCard
-            slide={slides[wrap(index - 1)]}
+            slide={slides[wrap(safeIndex - 1)]}
             side="left"
             onClick={() => go(-1)}
           />
@@ -153,8 +121,8 @@ export function CustomCakes() {
                   className="absolute inset-0"
                 >
                   <Image
-                    src={current.image.src}
-                    alt={current.image.alt}
+                    src={current.imageSrc}
+                    alt={current.imageAlt || current.name}
                     fill
                     sizes="(min-width: 768px) 420px, 80vw"
                     className="object-cover"
@@ -193,7 +161,7 @@ export function CustomCakes() {
           </div>
 
           <SideCard
-            slide={slides[wrap(index + 1)]}
+            slide={slides[wrap(safeIndex + 1)]}
             side="right"
             onClick={() => go(1)}
           />
