@@ -29,7 +29,12 @@ export interface Occasion {
   slug: string;
   name: string;
   description: string;
-  image: ImageAsset;
+  image?: ImageAsset;
+}
+
+export interface ProcessStep {
+  title: string;
+  description: string;
 }
 
 export interface Testimonial {

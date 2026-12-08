@@ -8,14 +8,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-**Smooth 'n Cake** is a boutique cake bakery website. It is a **showcase plus a custom-order enquiry site, not e-commerce**: there is no cart, checkout or payments. The site has four goals:
+**Smooth n' Cake** (spelled as on the logo) is a boutique cake bakery website. It is a **showcase plus a custom-order enquiry site, not e-commerce**: there is no cart, checkout or payments. The site has four goals:
 
 1. Showcase signature cakes and past creations.
 2. Help visitors find cakes by category and occasion.
 3. Build trust through photography, craftsmanship and real testimonials.
 4. Turn interest into a **WhatsApp enquiry**.
 
-Status: the foundation only. Do not start website design or implementation until the owner approves.
+Status: homepage v1 is built (hero, manifesto, occasions, process, craft, enquiry, footer). The gallery and testimonials are waiting for real photos and quotes.
 
 ## Commands
 
@@ -70,7 +70,7 @@ docs/                 project documentation, plus reference-screenshots/ (not se
 ## Design direction
 
 A premium boutique cake brand with an editorial, image-led look. Use warm ivory and cream backgrounds, soft pastel accents and subtle champagne-gold details. Pair an elegant serif display face with a clean sans-serif body face, and leave generous whitespace.
-**Avoid:** template looks, heavy gradients, glassmorphism, heavy shadows, clutter, decorative noise and complicated animation. The tokens and fonts go in `globals.css` and `layout.tsx` once the design is approved. See `docs/DESIGN_SYSTEM.md`.
+**Avoid:** template looks, heavy gradients, glassmorphism, heavy shadows, clutter, decorative noise and complicated animation. Tokens (ivory, blush, rose, champagne, espresso, cocoa) and fonts (Fraunces, Figtree, Yellowtail wordmark) are implemented; see `docs/DESIGN_SYSTEM.md`. Shared CTA classes live in `src/components/shared/buttons.ts`.
 
 ## Standards
 

@@ -1,46 +1,54 @@
 # Design System
 
-> Status: **direction agreed, tokens not yet implemented.** Tokens and fonts are added to `src/app/globals.css` (Tailwind v4 `@theme`) and `src/app/layout.tsx` (`next/font`) once the design is approved. Until then, the scaffold's default shadcn `neutral` theme and Geist fonts remain in place.
+> Status: **implemented** in `src/app/globals.css` (Tailwind v4 `@theme`) and `src/app/layout.tsx` (`next/font`). The palette and type direction come from the owner.
 
-## Character
+## Concept
 
-A premium boutique cake brand: calm, editorial and led by photography. The cakes are the hero, and the interface stays quiet around them.
+A home cake atelier: a warm, quiet interface in which the cake photographs are the colour. The memorable moment is the hero photograph, with parallax and a line-by-line headline reveal. Everything around it stays disciplined.
 
-## Colour (intent)
+## Colour
 
-| Role       | Direction                                                     |
-| ---------- | ------------------------------------------------------------- |
-| Background | Warm ivory and cream                                          |
-| Surface    | A slightly deeper cream for cards and sections                |
-| Text       | A warm near-black or espresso brown, never pure #000          |
-| Accent     | Soft pastels (blush, sage or similar), used sparingly         |
-| Detail     | Subtle champagne gold for rules, small icons and hover states |
+| Token            | Hex     | Use                                                                                 |
+| ---------------- | ------- | ----------------------------------------------------------------------------------- |
+| `ivory`          | #FAF7F2 | Page background                                                                     |
+| `blush`          | #F1E5DC | Alternate sections, cards, order note                                               |
+| `rose`           | #E8D4CB | Borders, dividers, cards                                                            |
+| `champagne`      | #C6A46A | Hairlines, progress line, active states, footer wordmark. Never small text on ivory |
+| `champagne-deep` | #8A6A36 | Small gold text on light backgrounds (meets AA)                                     |
+| `espresso`       | #41342F | Text, primary buttons, footer, feature card                                         |
+| `cocoa`          | #6E5D55 | Secondary text                                                                      |
 
-All text must meet WCAG AA contrast. Gold and pastel shades are for decoration, not body text.
+## Typography
 
-## Typography (intent)
+| Role     | Font                           | Notes                                                                                             |
+| -------- | ------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Wordmark | **Yellowtail** (`font-script`) | A brush script that echoes the logo. Used only for the brand name and the "Your order note" title |
+| Display  | **Fraunces** (`font-display`)  | Variable, with `SOFT` at 100 for rounded, "smooth" serifs. Light weight (300) for headings        |
+| Body     | **Figtree** (`font-sans`)      | 15–18px, relaxed line-height                                                                      |
 
-- **Display:** an elegant serif for headings and large editorial moments.
-- **Body:** a clean, modern sans-serif.
-- The two families are chosen during the design phase and loaded through `next/font` (self-hosted, no layout shift).
+Headings are sentence case, with no all-caps eyebrow labels and no single-word accents.
 
-## Layout
+## Shape and surface
 
-- Generous whitespace, editorial asymmetry where it serves the photography, and a restrained grid.
-- Mobile-first. Check at 360, 768, 1024 and 1440 or more.
+- Images and cards have 2px corners. Only buttons and chips are pill-shaped.
+- There are no shadows. Depth comes from tonal steps (ivory, blush, rose, espresso) and hairline borders.
 
-## Imagery
+## Motion (Motion for React, `motion/react`)
 
-Use real cake photography only and keep each photo's original aspect ratio. No stock or AI-generated substitutes.
+| Moment    | Behaviour                                                                                                                                             |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero      | The headline lines rise from a mask on load. The image drifts at a slower speed and scales as you scroll (parallax), and the copy rises and fades out |
+| Manifesto | Words brighten in step with scroll position                                                                                                           |
+| Occasions | Pinned horizontal scroll on desktop; native snap scrolling on mobile                                                                                  |
+| Process   | A champagne line draws down as you scroll, and each step lights up when reached                                                                       |
+| Craft     | Parallax inside the image frame, a counter-moving frame, and a badge that rotates with scroll                                                         |
+| Footer    | The large wordmark rises into place                                                                                                                   |
+| Global    | A thin champagne scroll-progress bar at the top                                                                                                       |
 
-## Motion
+All motion respects `prefers-reduced-motion`.
 
-Subtle fade and translate on reveal (about 200–600ms, ease-out, plays once) and gentle hover states. Respect `prefers-reduced-motion`. Use the `motion/react` library.
+## Logo usage
 
-## Avoid
-
-Template looks, heavy gradients, glassmorphism, heavy shadows, clutter, unnecessary decoration and complicated animation.
-
-## Components
-
-UI primitives come from shadcn/ui (`base-nova` style on Base UI) and are restyled to these tokens. Add them with `npx shadcn@latest add <name>`.
+- Header and footer use the typographic wordmark (`Wordmark`).
+- The real round badge (`BrandBadge`) is masked to a circle so its black canvas never shows. It appears in the craft section, the footer and the favicon.
+- The original 3D wordmark PNG (on black) is kept in `public/images/brand/` but not used yet; it suits dark backgrounds only.
