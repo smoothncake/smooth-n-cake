@@ -2,7 +2,7 @@ import type { GalleryItem } from "@/types/content";
 import { img } from "@/data/images";
 
 /**
- * Real creations from the Smooth n' Cake kitchen (@smoothnkarthik).
+ * All 29 real cake creations from the Smooth n' Cake kitchen (@smoothnkarthik).
  */
 export const galleryItems: GalleryItem[] = [
   {
@@ -88,5 +88,124 @@ export const galleryItems: GalleryItem[] = [
     category: "Custom",
     caption: "Baked fresh every single day.",
     image: img.gallery12,
+  },
+  {
+    id: "g13",
+    title: "Custom creation",
+    category: "Custom",
+    caption: "Crafted fresh with your favourite flavours.",
+    image: img.gallery13,
+  },
+  {
+    id: "g14",
+    title: "Milestone cake",
+    category: "Wedding",
+    caption: "Made to be the centrepiece of your day.",
+    image: img.gallery14,
+  },
+  {
+    id: "g15",
+    title: "Chilled ice cake",
+    category: "Ice cakes",
+    caption: "Light, creamy and freshly frosted.",
+    image: img.gallery15,
+  },
+  {
+    id: "g16",
+    title: "Custom frosted cake",
+    category: "Birthday",
+    caption: "Your colours, your message, your design.",
+    image: img.gallery16,
+  },
+  {
+    id: "g17",
+    title: "Party centrepiece",
+    category: "Birthday",
+    caption: "Hand-decorated for an unforgettable celebration.",
+    image: img.gallery17,
+  },
+  {
+    id: "g18",
+    title: "Birthday delight",
+    category: "Birthday",
+    caption: "Baked fresh to order from scratch.",
+    image: img.gallery18,
+  },
+  {
+    id: "g19",
+    title: "Bespoke cake",
+    category: "Custom",
+    caption: "Designed around your celebration.",
+    image: img.gallery19,
+  },
+  {
+    id: "g20",
+    title: "Signature finish",
+    category: "Ice cakes",
+    caption: "Smooth cream layers and crisp details.",
+    image: img.gallery20,
+  },
+  {
+    id: "g21",
+    title: "Celebration treat",
+    category: "Custom",
+    caption: "Made with care in every single layer.",
+    image: img.gallery21,
+  },
+  {
+    id: "g22",
+    title: "Handcrafted design",
+    category: "Custom",
+    caption: "Customised to your liking.",
+    image: img.gallery22,
+  },
+  {
+    id: "g23",
+    title: "Theme party cake",
+    category: "Custom",
+    caption: "Playful details made by hand.",
+    image: img.gallery23,
+  },
+  {
+    id: "g24",
+    title: "Creamy classic",
+    category: "Ice cakes",
+    caption: "Soft, chilled and freshly baked.",
+    image: img.gallery24,
+  },
+  {
+    id: "g25",
+    title: "Special occasion",
+    category: "Birthday",
+    caption: "Sweet moments, beautifully baked.",
+    image: img.gallery25,
+  },
+  {
+    id: "g26",
+    title: "Freshly baked cake",
+    category: "Ice cakes",
+    caption: "Made fresh every day for your table.",
+    image: img.gallery26,
+  },
+  {
+    id: "g27",
+    title: "Tiered celebration",
+    category: "Wedding",
+    caption: "Tall, elegant and custom-finished.",
+    image: img.gallery27,
+  },
+  {
+    id: "g28",
+    title: "Custom celebration",
+    category: "Custom",
+    caption: "Handbaked with love for your big day.",
+    image: img.gallery28,
+  },
+  {
+    id: "g29",
+    title: "Homemade special",
+    category: "Birthday",
+    caption: "Crafted fresh from our kitchen to yours.",
+    image: img.gallery29,
   },
 ];
