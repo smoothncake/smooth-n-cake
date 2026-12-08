@@ -135,6 +135,7 @@ export const defaultSiteContent: CmsSiteContent = {
     name: c.name,
     category: c.categories[0] ?? "Flavours",
     description: c.description,
+    price: "",
     imageSrc: c.image.src,
     imageAlt: c.image.alt,
     featured: Boolean(c.featured),

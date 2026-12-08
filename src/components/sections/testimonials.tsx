@@ -3,6 +3,7 @@
 import { Star } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 
 /**
  * Customer testimonials placed above the Order Guide.
@@ -19,7 +20,7 @@ export function Testimonials() {
       aria-labelledby="testimonials-title"
       className="bg-vanilla/50 px-5 py-20 md:px-10 md:py-24"
     >
-      <div className="mx-auto max-w-[1240px]">
+      <ScrollReveal className="mx-auto max-w-[1240px]">
         <SectionHeading
           id="testimonials-title"
           title="Loved by our customers"
@@ -60,7 +61,7 @@ export function Testimonials() {
             </article>
           ))}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

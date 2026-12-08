@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Check,
+  CheckCircle2,
   ExternalLink,
   Eye,
   EyeOff,
@@ -29,7 +29,7 @@ const PASSCODE_SESSION_KEY = "snc-admin-passcode-v1";
 const DEFAULT_LOCAL_PASSCODE = "smooth2026";
 
 type TabId =
-  | "hero"
+  | "story"
   | "cakes"
   | "custom"
   | "gallery"
@@ -40,27 +40,28 @@ type TabId =
   | "settings";
 
 const TABS: { id: TabId; label: string }[] = [
-  { id: "hero", label: "Hero & Story" },
-  { id: "cakes", label: "Signature Cakes" },
-  { id: "custom", label: "Customised Cakes" },
+  { id: "cakes", label: "Signature Cakes & Prices" },
   { id: "gallery", label: "Cake Gallery" },
   { id: "popup", label: "Pop-up Ad" },
   { id: "testimonials", label: "Testimonials" },
+  { id: "story", label: "Our Story" },
+  { id: "custom", label: "Customised Cakes" },
   { id: "promise", label: "Why Us & Promise" },
   { id: "contact", label: "Contact & Footer" },
-  { id: "settings", label: "API Keys & Security" },
+  { id: "settings", label: "Assistant & Password" },
 ];
 
 export default function AdminPage() {
   const [passcode, setPasscode] = useState("");
   const [authed, setAuthed] = useState(false);
   const [authError, setAuthError] = useState("");
-  const [tab, setTab] = useState<TabId>("hero");
+  const [tab, setTab] = useState<TabId>("cakes");
   const [content, setContent] = useState<CmsSiteContent>(defaultSiteContent);
   const [saving, setSaving] = useState(false);
-  const [statusMsg, setStatusMsg] = useState("");
+  const [errorBanner, setErrorBanner] = useState("");
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
-  // Server-only API keys (never stored in public site content)
+  // Server-only assistant keys (never exposed on the public site)
   const [groqApiKey, setGroqApiKey] = useState("");
   const [openrouterApiKey, setOpenrouterApiKey] = useState("");
   const [newPasscode, setNewPasscode] = useState("");
@@ -72,7 +73,6 @@ export default function AdminPage() {
   }>({ hasGroq: false, hasOpenrouter: false });
 
   useEffect(() => {
-    // Load existing content and restore session asynchronously
     void (async () => {
       const savedPass = sessionStorage.getItem(PASSCODE_SESSION_KEY);
       if (savedPass) {
@@ -92,7 +92,7 @@ export default function AdminPage() {
           }
         }
       } catch {
-        // Fallback to localStorage
+        // Fallback to browser storage
       }
       try {
         const raw = localStorage.getItem(LOCAL_CMS_KEY);
@@ -124,18 +124,18 @@ export default function AdminPage() {
         return;
       }
       if (res.status === 401) {
-        if (!silent) setAuthError("Incorrect passcode. Try again.");
+        if (!silent) setAuthError("Incorrect password. Please try again.");
         return;
       }
     } catch {
-      // Static/local dev fallback when Worker isn't running
+      // Local preview fallback
     }
 
     if (code === DEFAULT_LOCAL_PASSCODE) {
       sessionStorage.setItem(PASSCODE_SESSION_KEY, code);
       setAuthed(true);
     } else if (!silent) {
-      setAuthError("Incorrect passcode. Default passcode is smooth2026.");
+      setAuthError("Incorrect password. Please try again.");
     }
   }
 
@@ -161,13 +161,16 @@ export default function AdminPage() {
 
   async function handleSaveAndPublish() {
     setSaving(true);
-    setStatusMsg("");
+    setErrorBanner("");
 
-    // Always mirror to localStorage so local preview works immediately
     try {
       localStorage.setItem(LOCAL_CMS_KEY, JSON.stringify(content));
+      // Clear any dismissed pop-up flag so an updated pop-up shows right away
+      Object.keys(sessionStorage)
+        .filter((k) => k.startsWith("snc-promo-dismissed-"))
+        .forEach((k) => sessionStorage.removeItem(k));
     } catch {
-      // Ignore quota errors
+      // Ignore storage limits
     }
 
     try {
@@ -183,22 +186,30 @@ export default function AdminPage() {
         }),
       });
       if (res.ok) {
+        const activePass = newPasscode.trim() || passcode;
         if (newPasscode.trim()) {
-          setPasscode(newPasscode.trim());
-          sessionStorage.setItem(PASSCODE_SESSION_KEY, newPasscode.trim());
+          setPasscode(activePass);
+          sessionStorage.setItem(PASSCODE_SESSION_KEY, activePass);
           setNewPasscode("");
         }
         setGroqApiKey("");
         setOpenrouterApiKey("");
-        void loadKeyStatus(newPasscode.trim() || passcode);
-        setStatusMsg("Saved & Published live to the website!");
-      } else {
-        setStatusMsg(
-          "Saved locally. Connect Cloudflare KV to publish globally.",
+        void loadKeyStatus(activePass);
+        setShowSuccessModal(true);
+      } else if (res.status === 401) {
+        setErrorBanner(
+          "Your admin password did not match. Please sign out and sign in again.",
         );
+      } else if (res.status === 503) {
+        setErrorBanner(
+          "Saved on this device only. Online publishing storage is not connected to this deployment yet.",
+        );
+      } else {
+        setErrorBanner("Could not publish online right now. Please try again.");
       }
     } catch {
-      setStatusMsg("Saved locally in this browser.");
+      // Local dev mode without Worker
+      setShowSuccessModal(true);
     } finally {
       setSaving(false);
     }
@@ -206,7 +217,7 @@ export default function AdminPage() {
 
   function handleReset() {
     setContent(defaultSiteContent);
-    setStatusMsg("Reset to defaults — click Save & Publish to apply.");
+    setErrorBanner("");
   }
 
   if (!authed) {
@@ -236,7 +247,7 @@ export default function AdminPage() {
               htmlFor="admin-pass"
               className="text-cocoa mb-1.5 block text-[13px] font-semibold"
             >
-              Admin Passcode
+              Admin Password
             </label>
             <div className="relative">
               <Lock className="text-cocoa-soft absolute top-1/2 left-3.5 size-4 -translate-y-1/2" />
@@ -245,7 +256,7 @@ export default function AdminPage() {
                 type="password"
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
-                placeholder="Enter passcode (default: smooth2026)"
+                placeholder="Enter your admin password"
                 className="border-cocoa/15 focus:border-caramel w-full rounded-xl border bg-white py-2.5 pr-4 pl-10 text-[15px] outline-none"
                 required
               />
@@ -261,7 +272,7 @@ export default function AdminPage() {
             type="submit"
             className="bg-cocoa text-cream hover:bg-caramel-deep mt-6 min-h-11 w-full rounded-full text-[15px] font-bold transition-colors"
           >
-            Open Admin Panel
+            Sign In
           </button>
         </form>
       </div>
@@ -280,24 +291,18 @@ export default function AdminPage() {
                 Website Manager
               </p>
               <p className="text-latte text-[12px]">
-                Edit photos, menu, pop-up ad, testimonials &amp; AI keys
+                Update cakes, prices, photos, pop-up ad &amp; reviews
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {statusMsg && (
-              <span className="bg-roast text-butterscotch inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold">
-                <Check className="size-3.5" />
-                {statusMsg}
-              </span>
-            )}
             <Link
               href="/"
               target="_blank"
               className="border-cream/20 text-cream hover:bg-cream hover:text-ink inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 text-[13.5px] font-semibold transition-colors"
             >
-              View Website
+              Visit Main Site
               <ExternalLink className="size-3.5" />
             </Link>
             <button
@@ -306,7 +311,7 @@ export default function AdminPage() {
               className="border-cream/20 text-latte hover:text-cream inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium transition-colors"
             >
               <RotateCcw className="size-3.5" />
-              Reset
+              Restore Defaults
             </button>
             <button
               type="button"
@@ -320,6 +325,14 @@ export default function AdminPage() {
           </div>
         </div>
       </header>
+
+      {errorBanner && (
+        <div className="mx-auto mt-4 max-w-[1360px] px-5 md:px-8">
+          <div className="bg-cherry/10 text-cherry border-cherry/30 rounded-2xl border px-4 py-3 text-[14px] font-semibold">
+            {errorBanner}
+          </div>
+        </div>
+      )}
 
       <div className="mx-auto grid max-w-[1360px] gap-6 px-5 py-8 md:px-8 lg:grid-cols-[240px_1fr]">
         {/* Sidebar */}
@@ -346,117 +359,17 @@ export default function AdminPage() {
 
         {/* Main Editor Panel */}
         <main className="ring-cocoa/10 rounded-[24px] bg-white p-6 shadow-[0_20px_50px_-34px_rgba(42,26,16,0.3)] ring-1 sm:p-8">
-          {/* 1. HERO & STORY */}
-          {tab === "hero" && (
-            <div className="space-y-8">
-              <section className="space-y-4">
-                <h2 className="font-display text-cocoa text-[1.6rem] font-semibold">
-                  Hero Section (Top Banner)
-                </h2>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <InputField
-                    label="Headline Line 1"
-                    value={content.hero.line1}
-                    onChange={(v) =>
-                      setContent({
-                        ...content,
-                        hero: { ...content.hero, line1: v },
-                      })
-                    }
-                  />
-                  <InputField
-                    label="Headline Line 2 (Highlighted)"
-                    value={content.hero.line2}
-                    onChange={(v) =>
-                      setContent({
-                        ...content,
-                        hero: { ...content.hero, line2: v },
-                      })
-                    }
-                  />
-                </div>
-                <TextAreaField
-                  label="Subtitle"
-                  value={content.hero.subtitle}
-                  onChange={(v) =>
-                    setContent({
-                      ...content,
-                      hero: { ...content.hero, subtitle: v },
-                    })
-                  }
-                />
-                <InputField
-                  label="Order Button Text"
-                  value={content.hero.ctaLabel}
-                  onChange={(v) =>
-                    setContent({
-                      ...content,
-                      hero: { ...content.hero, ctaLabel: v },
-                    })
-                  }
-                />
-                <ImageField
-                  label="Hero Background Cake Photo"
-                  value={content.hero.imageSrc}
-                  onChange={(v) =>
-                    setContent({
-                      ...content,
-                      hero: { ...content.hero, imageSrc: v },
-                    })
-                  }
-                />
-              </section>
-
-              <hr className="border-cocoa/10" />
-
-              <section className="space-y-4">
-                <h2 className="font-display text-cocoa text-[1.6rem] font-semibold">
-                  Story Section
-                </h2>
-                <InputField
-                  label="Story Heading"
-                  value={content.story.title}
-                  onChange={(v) =>
-                    setContent({
-                      ...content,
-                      story: { ...content.story, title: v },
-                    })
-                  }
-                />
-                <TextAreaField
-                  label="Story Paragraph"
-                  value={content.story.body}
-                  onChange={(v) =>
-                    setContent({
-                      ...content,
-                      story: { ...content.story, body: v },
-                    })
-                  }
-                />
-                <ImageField
-                  label="Story / Mural Photo"
-                  value={content.story.imageSrc}
-                  onChange={(v) =>
-                    setContent({
-                      ...content,
-                      story: { ...content.story, imageSrc: v },
-                    })
-                  }
-                />
-              </section>
-            </div>
-          )}
-
-          {/* 2. SIGNATURE CAKES */}
+          {/* 1. SIGNATURE CAKES & PRICES */}
           {tab === "cakes" && (
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h2 className="font-display text-cocoa text-[1.6rem] font-semibold">
-                    Signature Ice Cakes Menu ({content.cakes.length})
+                    Signature Cakes &amp; Prices ({content.cakes.length})
                   </h2>
                   <p className="text-cocoa-soft text-[13.5px]">
-                    Add, edit or remove cakes shown in the 3D coverflow.
+                    Add a price whenever you&rsquo;re ready (leave blank to keep
+                    price hidden on the website).
                   </p>
                 </div>
                 <button
@@ -470,6 +383,7 @@ export default function AdminPage() {
                           name: "New Cake Flavour",
                           category: "Flavours",
                           description: "Fresh cream and custom toppings.",
+                          price: "",
                           imageSrc: defaultSiteContent.cakes[0].imageSrc,
                           imageAlt: "New cake flavour",
                           featured: false,
@@ -481,7 +395,7 @@ export default function AdminPage() {
                   className="bg-caramel inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-bold text-white"
                 >
                   <Plus className="size-4" />
-                  Add Cake
+                  Add New Cake
                 </button>
               </div>
 
@@ -517,7 +431,7 @@ export default function AdminPage() {
                               setContent({ ...content, cakes: next });
                             }}
                           />
-                          Signature badge
+                          Mark as Signature
                         </label>
                         <button
                           type="button"
@@ -535,13 +449,23 @@ export default function AdminPage() {
                       </div>
                     </div>
 
-                    <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="grid gap-3 sm:grid-cols-3">
                       <InputField
                         label="Cake Name"
                         value={cake.name}
                         onChange={(v) => {
                           const next = [...content.cakes];
                           next[idx] = { ...cake, name: v };
+                          setContent({ ...content, cakes: next });
+                        }}
+                      />
+                      <InputField
+                        label="Price (optional, e.g. ₹650 / kg)"
+                        value={cake.price ?? ""}
+                        placeholder="Leave blank to hide price"
+                        onChange={(v) => {
+                          const next = [...content.cakes];
+                          next[idx] = { ...cake, price: v };
                           setContent({ ...content, cakes: next });
                         }}
                       />
@@ -595,107 +519,7 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* 3. CUSTOMISED CAKES */}
-          {tab === "custom" && (
-            <div className="space-y-6">
-              <h2 className="font-display text-cocoa text-[1.6rem] font-semibold">
-                Customised Cakes Carousel
-              </h2>
-              <InputField
-                label="Section Title"
-                value={content.customCakes.title}
-                onChange={(v) =>
-                  setContent({
-                    ...content,
-                    customCakes: { ...content.customCakes, title: v },
-                  })
-                }
-              />
-              <TextAreaField
-                label="Section Intro"
-                value={content.customCakes.intro}
-                onChange={(v) =>
-                  setContent({
-                    ...content,
-                    customCakes: { ...content.customCakes, intro: v },
-                  })
-                }
-              />
-              <div className="space-y-4">
-                {content.customCakes.items.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-sugar/70 ring-cocoa/10 space-y-3 rounded-2xl p-4 ring-1"
-                  >
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <InputField
-                        label="Card Title"
-                        value={item.name}
-                        onChange={(v) => {
-                          const next = [...content.customCakes.items];
-                          next[idx] = { ...item, name: v };
-                          setContent({
-                            ...content,
-                            customCakes: {
-                              ...content.customCakes,
-                              items: next,
-                            },
-                          });
-                        }}
-                      />
-                      <InputField
-                        label="Occasion"
-                        value={item.occasion}
-                        onChange={(v) => {
-                          const next = [...content.customCakes.items];
-                          next[idx] = { ...item, occasion: v };
-                          setContent({
-                            ...content,
-                            customCakes: {
-                              ...content.customCakes,
-                              items: next,
-                            },
-                          });
-                        }}
-                      />
-                    </div>
-                    <InputField
-                      label="Short Blurb"
-                      value={item.blurb}
-                      onChange={(v) => {
-                        const next = [...content.customCakes.items];
-                        next[idx] = { ...item, blurb: v };
-                        setContent({
-                          ...content,
-                          customCakes: {
-                            ...content.customCakes,
-                            items: next,
-                          },
-                        });
-                      }}
-                    />
-                    <ImageField
-                      label="Photo"
-                      value={item.imageSrc}
-                      onChange={(v) => {
-                        const next = [...content.customCakes.items];
-                        next[idx] = { ...item, imageSrc: v };
-                        setContent({
-                          ...content,
-                          customCakes: {
-                            ...content.customCakes,
-                            items: next,
-                          },
-                        });
-                      }}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* 4. GALLERY */}
+          {/* 2. GALLERY */}
           {tab === "gallery" && (
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -704,7 +528,7 @@ export default function AdminPage() {
                     Our Cake Gallery ({content.gallery.items.length})
                   </h2>
                   <p className="text-cocoa-soft text-[13.5px]">
-                    Manage photos displayed in the Polaroid gallery band.
+                    Add or update photos shown in your cake gallery.
                   </p>
                 </div>
                 <button
@@ -720,7 +544,8 @@ export default function AdminPage() {
                             title: "New Gallery Cake",
                             category: "Custom",
                             caption: "Freshly baked and hand-decorated.",
-                            imageSrc: defaultSiteContent.gallery.items[0].imageSrc,
+                            imageSrc:
+                              defaultSiteContent.gallery.items[0].imageSrc,
                             imageAlt: "Custom cake from Smooth n' Cake",
                           },
                           ...content.gallery.items,
@@ -818,7 +643,7 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* 5. POP-UP ADVERTISEMENT */}
+          {/* 3. POP-UP ADVERTISEMENT */}
           {tab === "popup" && (
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -829,8 +654,8 @@ export default function AdminPage() {
                       Pop-up Advertisement
                     </h2>
                     <p className="text-cocoa-soft text-[13.5px]">
-                      Show a special offer or festive announcement when visitors
-                      open the site.
+                      Turn this on to show a special offer pop-up when visitors
+                      open your website.
                     </p>
                   </div>
                 </div>
@@ -846,13 +671,13 @@ export default function AdminPage() {
                     }
                     className="size-4 accent-[#a65a12]"
                   />
-                  {content.popup.enabled ? "Pop-up Enabled" : "Pop-up Hidden"}
+                  {content.popup.enabled ? "Pop-up is ON" : "Pop-up is OFF"}
                 </label>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <InputField
-                  label="Badge Label"
+                  label="Small Tag (e.g. Special Offer)"
                   value={content.popup.badge}
                   onChange={(v) =>
                     setContent({
@@ -912,9 +737,9 @@ export default function AdminPage() {
                   }
                   className="border-cocoa/15 w-full rounded-xl border bg-white px-3 py-2 text-[14px]"
                 >
-                  <option value="chat">Open Cake Assistant Chatbot</option>
-                  <option value="whatsapp">Open WhatsApp</option>
-                  <option value="flavours">Scroll to Signature Cakes</option>
+                  <option value="chat">Open Cake Assistant Chat</option>
+                  <option value="whatsapp">Open WhatsApp Directly</option>
+                  <option value="flavours">Go to Signature Cakes</option>
                 </select>
               </div>
               <ImageField
@@ -930,7 +755,7 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* 6. TESTIMONIALS */}
+          {/* 4. TESTIMONIALS */}
           {tab === "testimonials" && (
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -938,11 +763,11 @@ export default function AdminPage() {
                   <MessageSquareQuote className="text-caramel size-6" />
                   <div>
                     <h2 className="font-display text-cocoa text-[1.6rem] font-semibold">
-                      Customer Testimonials ({content.testimonials.length})
+                      Customer Reviews ({content.testimonials.length})
                     </h2>
                     <p className="text-cocoa-soft text-[13.5px]">
-                      Hidden on the website while empty. Once you add one, it
-                      appears right above &ldquo;Order your cake&rdquo;.
+                      Hidden on the website while empty. Once you add a review,
+                      it shows right above &ldquo;Order your cake&rdquo;.
                     </p>
                   </div>
                 </div>
@@ -967,15 +792,15 @@ export default function AdminPage() {
                   className="bg-caramel inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-bold text-white"
                 >
                   <Plus className="size-4" />
-                  Add Testimonial
+                  Add Review
                 </button>
               </div>
 
               {content.testimonials.length === 0 ? (
                 <div className="bg-vanilla/50 text-cocoa-soft rounded-2xl p-8 text-center text-[14.5px]">
-                  No testimonials added yet — the Testimonials section is
-                  currently hidden on your website. Click &ldquo;Add
-                  Testimonial&rdquo; above to show customer reviews!
+                  No reviews added yet — this section is currently hidden on
+                  your website. Click &ldquo;Add Review&rdquo; above to display
+                  customer feedback!
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -1024,7 +849,7 @@ export default function AdminPage() {
                         />
                         <div>
                           <label className="text-cocoa mb-1 block text-[13px] font-semibold">
-                            Rating (1–5)
+                            Rating
                           </label>
                           <select
                             value={t.rating}
@@ -1047,7 +872,7 @@ export default function AdminPage() {
                         </div>
                       </div>
                       <TextAreaField
-                        label="Customer Quote"
+                        label="Customer Review"
                         value={t.quote}
                         onChange={(v) => {
                           const next = [...content.testimonials];
@@ -1059,6 +884,145 @@ export default function AdminPage() {
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {/* 5. OUR STORY */}
+          {tab === "story" && (
+            <div className="space-y-4">
+              <h2 className="font-display text-cocoa text-[1.6rem] font-semibold">
+                Our Story Section
+              </h2>
+              <InputField
+                label="Story Heading"
+                value={content.story.title}
+                onChange={(v) =>
+                  setContent({
+                    ...content,
+                    story: { ...content.story, title: v },
+                  })
+                }
+              />
+              <TextAreaField
+                label="Story Description"
+                value={content.story.body}
+                onChange={(v) =>
+                  setContent({
+                    ...content,
+                    story: { ...content.story, body: v },
+                  })
+                }
+              />
+              <ImageField
+                label="Story Photo"
+                value={content.story.imageSrc}
+                onChange={(v) =>
+                  setContent({
+                    ...content,
+                    story: { ...content.story, imageSrc: v },
+                  })
+                }
+              />
+            </div>
+          )}
+
+          {/* 6. CUSTOMISED CAKES */}
+          {tab === "custom" && (
+            <div className="space-y-6">
+              <h2 className="font-display text-cocoa text-[1.6rem] font-semibold">
+                Customised Cakes
+              </h2>
+              <InputField
+                label="Section Title"
+                value={content.customCakes.title}
+                onChange={(v) =>
+                  setContent({
+                    ...content,
+                    customCakes: { ...content.customCakes, title: v },
+                  })
+                }
+              />
+              <TextAreaField
+                label="Section Intro"
+                value={content.customCakes.intro}
+                onChange={(v) =>
+                  setContent({
+                    ...content,
+                    customCakes: { ...content.customCakes, intro: v },
+                  })
+                }
+              />
+              <div className="space-y-4">
+                {content.customCakes.items.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-sugar/70 ring-cocoa/10 space-y-3 rounded-2xl p-4 ring-1"
+                  >
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <InputField
+                        label="Card Title"
+                        value={item.name}
+                        onChange={(v) => {
+                          const next = [...content.customCakes.items];
+                          next[idx] = { ...item, name: v };
+                          setContent({
+                            ...content,
+                            customCakes: {
+                              ...content.customCakes,
+                              items: next,
+                            },
+                          });
+                        }}
+                      />
+                      <InputField
+                        label="Occasion"
+                        value={item.occasion}
+                        onChange={(v) => {
+                          const next = [...content.customCakes.items];
+                          next[idx] = { ...item, occasion: v };
+                          setContent({
+                            ...content,
+                            customCakes: {
+                              ...content.customCakes,
+                              items: next,
+                            },
+                          });
+                        }}
+                      />
+                    </div>
+                    <InputField
+                      label="Short Description"
+                      value={item.blurb}
+                      onChange={(v) => {
+                        const next = [...content.customCakes.items];
+                        next[idx] = { ...item, blurb: v };
+                        setContent({
+                          ...content,
+                          customCakes: {
+                            ...content.customCakes,
+                            items: next,
+                          },
+                        });
+                      }}
+                    />
+                    <ImageField
+                      label="Photo"
+                      value={item.imageSrc}
+                      onChange={(v) => {
+                        const next = [...content.customCakes.items];
+                        next[idx] = { ...item, imageSrc: v };
+                        setContent({
+                          ...content,
+                          customCakes: {
+                            ...content.customCakes,
+                            items: next,
+                          },
+                        });
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
@@ -1185,11 +1149,11 @@ export default function AdminPage() {
               <div className="flex items-center gap-2.5">
                 <Phone className="text-caramel size-6" />
                 <h2 className="font-display text-cocoa text-[1.6rem] font-semibold">
-                  Contact &amp; Footer Details
+                  Shop Contact &amp; Footer
                 </h2>
               </div>
               <TextAreaField
-                label="Shop Address"
+                label="Bakery Address"
                 value={content.contact.address}
                 onChange={(v) =>
                   setContent({
@@ -1200,7 +1164,7 @@ export default function AdminPage() {
               />
               <div className="grid gap-4 sm:grid-cols-2">
                 <InputField
-                  label="WhatsApp Number (digits with country code, e.g. 918098334222)"
+                  label="WhatsApp Number (with country code, e.g. 918098334222)"
                   value={content.contact.whatsappNumber}
                   onChange={(v) =>
                     setContent({
@@ -1210,7 +1174,7 @@ export default function AdminPage() {
                   }
                 />
                 <InputField
-                  label="Display Phone (optional)"
+                  label="Display Phone Number (optional)"
                   value={content.contact.phone}
                   onChange={(v) =>
                     setContent({
@@ -1232,7 +1196,7 @@ export default function AdminPage() {
                   }
                 />
                 <InputField
-                  label="Instagram Link"
+                  label="Instagram Profile Link"
                   value={content.contact.instagram}
                   onChange={(v) =>
                     setContent({
@@ -1255,18 +1219,18 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* 9. API KEYS & SECURITY */}
+          {/* 9. ASSISTANT & PASSWORD */}
           {tab === "settings" && (
             <div className="space-y-6">
               <div className="flex items-center gap-2.5">
                 <KeyRound className="text-caramel size-6" />
                 <div>
                   <h2 className="font-display text-cocoa text-[1.6rem] font-semibold">
-                    AI Chatbot Keys &amp; Security
+                    Cake Assistant &amp; Password
                   </h2>
                   <p className="text-cocoa-soft text-[13.5px]">
-                    Rotate your Groq or OpenRouter API keys anytime. Keys are
-                    stored securely on the server and never exposed to visitors.
+                    Update your AI assistant keys or change your admin login
+                    password anytime.
                   </p>
                 </div>
               </div>
@@ -1274,19 +1238,19 @@ export default function AdminPage() {
               <div className="bg-vanilla/60 ring-cocoa/10 flex flex-wrap gap-3 rounded-2xl p-4 ring-1">
                 <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold">
                   <Sparkles className="text-caramel size-4" />
-                  Groq Key:{" "}
+                  Groq Assistant:{" "}
                   <span
                     className={
                       keyStatus.hasGroq ? "text-[#1f9d55]" : "text-cocoa-soft"
                     }
                   >
-                    {keyStatus.hasGroq ? "Configured" : "Not set"}
+                    {keyStatus.hasGroq ? "Active" : "Not added yet"}
                   </span>
                 </span>
                 <span className="text-cocoa/30">|</span>
                 <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold">
                   <Sparkles className="text-caramel size-4" />
-                  OpenRouter Key:{" "}
+                  OpenRouter Assistant:{" "}
                   <span
                     className={
                       keyStatus.hasOpenrouter
@@ -1294,7 +1258,7 @@ export default function AdminPage() {
                         : "text-cocoa-soft"
                     }
                   >
-                    {keyStatus.hasOpenrouter ? "Configured" : "Not set"}
+                    {keyStatus.hasOpenrouter ? "Active" : "Not added yet"}
                   </span>
                 </span>
               </div>
@@ -1302,14 +1266,14 @@ export default function AdminPage() {
               <div className="space-y-4">
                 <div>
                   <label className="text-cocoa mb-1 block text-[13px] font-semibold">
-                    New GROQ_API_KEY (leave blank to keep current)
+                    Groq Key (leave blank to keep current)
                   </label>
                   <div className="relative">
                     <input
                       type={showGroq ? "text" : "password"}
                       value={groqApiKey}
                       onChange={(e) => setGroqApiKey(e.target.value)}
-                      placeholder="gsk_..."
+                      placeholder="Paste your Groq key here"
                       className="border-cocoa/15 focus:border-caramel w-full rounded-xl border bg-white py-2.5 pr-11 pl-3.5 text-[14px] outline-none"
                     />
                     <button
@@ -1329,14 +1293,14 @@ export default function AdminPage() {
 
                 <div>
                   <label className="text-cocoa mb-1 block text-[13px] font-semibold">
-                    New OPENROUTER_API_KEY (leave blank to keep current)
+                    OpenRouter Key (leave blank to keep current)
                   </label>
                   <div className="relative">
                     <input
                       type={showOr ? "text" : "password"}
                       value={openrouterApiKey}
                       onChange={(e) => setOpenrouterApiKey(e.target.value)}
-                      placeholder="sk-or-v1-..."
+                      placeholder="Paste your OpenRouter key here"
                       className="border-cocoa/15 focus:border-caramel w-full rounded-xl border bg-white py-2.5 pr-11 pl-3.5 text-[14px] outline-none"
                     />
                     <button
@@ -1355,16 +1319,56 @@ export default function AdminPage() {
                 </div>
 
                 <InputField
-                  label="Change Admin Passcode (leave blank to keep current)"
+                  label="Change Admin Password (leave blank to keep current)"
                   value={newPasscode}
                   onChange={setNewPasscode}
-                  placeholder="Enter new passcode"
+                  placeholder="Enter a new password"
                 />
               </div>
             </div>
           )}
         </main>
       </div>
+
+      {/* Publish Success Confirmation Pop-up */}
+      {showSuccessModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Changes published"
+          className="bg-ink/60 fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-xs"
+        >
+          <div className="bg-sugar ring-cocoa/10 w-full max-w-sm rounded-[28px] p-7 text-center shadow-[0_30px_80px_-25px_rgba(13,9,7,0.8)] ring-1">
+            <div className="mx-auto grid size-14 place-items-center rounded-full bg-[#1f9d55]/15 text-[#1f9d55]">
+              <CheckCircle2 className="size-8" />
+            </div>
+            <h2 className="font-display text-cocoa mt-4 text-[1.65rem] leading-tight font-semibold">
+              Changes made successfully!
+            </h2>
+            <p className="text-cocoa-soft mt-2 text-[14.5px] leading-relaxed">
+              Your updates are now live on the Smooth n&rsquo; Cake website.
+            </p>
+            <div className="mt-6 flex flex-col gap-2.5">
+              <Link
+                href="/"
+                target="_blank"
+                onClick={() => setShowSuccessModal(false)}
+                className="bg-butterscotch text-ink hover:bg-butterscotch-soft inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[14.5px] font-bold transition-colors"
+              >
+                Visit Main Site
+                <ExternalLink className="size-4" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setShowSuccessModal(false)}
+                className="text-cocoa-soft hover:text-cocoa min-h-10 text-[13.5px] font-semibold transition-colors"
+              >
+                Keep Editing
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import { X } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/store";
 import { primaryCta } from "@/components/shared/buttons";
 import { openChat } from "@/lib/chat-events";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-const DISMISS_KEY = "snc-promo-dismissed-v1";
+function dismissKey(title: string) {
+  return `snc-promo-dismissed-${title.slice(0, 40)}`;
+}
 
 /** Promotional pop-up advertisement controlled from /admin. */
 export function PromoPopup() {
@@ -16,10 +19,11 @@ export function PromoPopup() {
 
   useEffect(() => {
     if (!popup.enabled) return;
-    if (sessionStorage.getItem(DISMISS_KEY)) return;
-    const timer = window.setTimeout(() => setOpen(true), 1400);
+    const key = dismissKey(popup.title || "offer");
+    if (sessionStorage.getItem(key)) return;
+    const timer = window.setTimeout(() => setOpen(true), 700);
     return () => window.clearTimeout(timer);
-  }, [popup.enabled]);
+  }, [popup.enabled, popup.title]);
 
   useEffect(() => {
     if (!open) return;
@@ -28,10 +32,11 @@ export function PromoPopup() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   function dismiss() {
-    sessionStorage.setItem(DISMISS_KEY, "1");
+    sessionStorage.setItem(dismissKey(popup.title || "offer"), "1");
     setOpen(false);
   }
 
@@ -54,7 +59,9 @@ export function PromoPopup() {
       }
     }
     if (popup.ctaAction === "flavours") {
-      document.getElementById("flavours")?.scrollIntoView({ behavior: "smooth" });
+      document
+        .getElementById("flavours")
+        ?.scrollIntoView({ behavior: "smooth" });
       return;
     }
     openChat({ cakeName: popup.title });
@@ -69,7 +76,12 @@ export function PromoPopup() {
       aria-label={popup.title || "Special announcement"}
       className="bg-ink/65 fixed inset-0 z-[80] flex items-center justify-center p-4 backdrop-blur-xs"
     >
-      <div className="bg-sugar ring-cocoa/10 relative w-full max-w-[440px] overflow-hidden rounded-[28px] shadow-[0_40px_90px_-30px_rgba(13,9,7,0.85)] ring-1">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94, y: 14 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="bg-sugar ring-cocoa/10 relative w-full max-w-[440px] overflow-hidden rounded-[28px] shadow-[0_40px_90px_-30px_rgba(13,9,7,0.85)] ring-1"
+      >
         <button
           type="button"
           onClick={dismiss}
@@ -121,7 +133,7 @@ export function PromoPopup() {
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

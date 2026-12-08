@@ -4,7 +4,7 @@ import { img } from "@/data/images";
 /**
  * Complete Smooth n' Cake shop menu (Classic Flavours, Chocolate Flavours,
  * Special Cakes, and Special Chocolate Flavours).
- * Prices are confirmed by the bakery on WhatsApp.
+ * Prices are optional and added by the owner via /admin.
  */
 export const cakes: Cake[] = [
   // Classic Flavours
@@ -41,7 +41,7 @@ export const cakes: Cake[] = [
     description: "White chocolate flakes.",
     categories: ["Flavours"],
     occasions: [],
-    image: img.creamyVanilla,
+    image: img.whiteForest,
   },
   {
     slug: "premium-butter-scotch",
@@ -89,7 +89,7 @@ export const cakes: Cake[] = [
     description: "Strawberry, black currant & rose crush.",
     categories: ["Flavours"],
     occasions: [],
-    image: img.tripleLayer,
+    image: img.berryTier,
   },
 
   // Chocolate Flavours
@@ -123,7 +123,7 @@ export const cakes: Cake[] = [
     description: "Flakes with truffle.",
     categories: ["Chocolate Flavours"],
     occasions: [],
-    image: img.vancho,
+    image: img.irishCoffee,
   },
   {
     slug: "chocolate-cake",
@@ -147,7 +147,7 @@ export const cakes: Cake[] = [
     description: "Cherry flakes with nuts.",
     categories: ["Chocolate Flavours"],
     occasions: [],
-    image: img.chocolateButterscotch,
+    image: img.chocolateAlmond,
   },
   {
     slug: "choco-nuts-cake",
@@ -191,7 +191,7 @@ export const cakes: Cake[] = [
     description: "Filling with almond, pista & nuts.",
     categories: ["Special Cakes"],
     occasions: [],
-    image: img.gulabJamun,
+    image: img.pineapple,
     featured: true,
   },
   {
@@ -200,7 +200,7 @@ export const cakes: Cake[] = [
     description: "Seasonal fruits.",
     categories: ["Special Cakes"],
     occasions: [],
-    image: img.freshFruit,
+    image: img.berryTier,
   },
   {
     slug: "rainbow-cake",
@@ -242,7 +242,7 @@ export const cakes: Cake[] = [
     description: "Truffle with KitKat flakes.",
     categories: ["Special Chocolate"],
     occasions: [],
-    image: img.chocolate,
+    image: img.kitkat,
   },
   {
     slug: "white-chocolate-truffle",
@@ -258,7 +258,7 @@ export const cakes: Cake[] = [
     description: "Vanilla & choco chips.",
     categories: ["Special Chocolate"],
     occasions: [],
-    image: img.vancho,
+    image: img.irishCoffee,
   },
   {
     slug: "kitkat-chocolate-truffle",
@@ -266,7 +266,7 @@ export const cakes: Cake[] = [
     description: "Truffle with KitKat.",
     categories: ["Special Chocolate"],
     occasions: [],
-    image: img.chocolateButterscotch,
+    image: img.kitkat,
   },
   {
     slug: "red-velvet",
@@ -283,6 +283,6 @@ export const cakes: Cake[] = [
     description: "Rich chocolate brownie cake.",
     categories: ["Special Chocolate"],
     occasions: [],
-    image: img.chocolateBrownie,
+    image: img.chocolateButterscotch,
   },
 ];

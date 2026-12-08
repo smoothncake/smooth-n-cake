@@ -50,6 +50,7 @@ export function ImageField({
   onChange: (nextUrl: string) => void;
 }) {
   const [showPicker, setShowPicker] = useState(false);
+  const [showLink, setShowLink] = useState(false);
   const [busy, setBusy] = useState(false);
 
   async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
@@ -81,44 +82,50 @@ export function ImageField({
             />
           ) : (
             <div className="text-cocoa-soft grid h-full w-full place-items-center text-[11px]">
-              No image
+              No photo
             </div>
           )}
         </div>
 
-        <div className="flex-1 space-y-2">
-          <div className="flex flex-wrap gap-2">
-            <label className="bg-vanilla text-cocoa hover:bg-toffee inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold transition-colors">
-              <ImagePlus className="size-4" />
-              {busy ? "Processing…" : "Upload photo"}
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleFile}
-                className="sr-only"
-              />
-            </label>
-            <button
-              type="button"
-              onClick={() => setShowPicker((v) => !v)}
-              className="bg-vanilla text-cocoa hover:bg-toffee inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold transition-colors"
-            >
-              <Images className="size-4" />
-              {showPicker ? "Hide gallery picker" : "Choose existing"}
-            </button>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link2 className="text-cocoa-soft size-4 shrink-0" />
+        <div className="flex flex-wrap gap-2">
+          <label className="bg-vanilla text-cocoa hover:bg-toffee inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition-colors">
+            <ImagePlus className="size-4" />
+            {busy ? "Uploading…" : "Upload Photo"}
             <input
-              type="text"
-              value={value}
-              onChange={(e) => onChange(e.target.value)}
-              placeholder="/images/... or https://..."
-              className="border-cocoa/15 text-cocoa focus:border-caramel w-full rounded-xl border bg-white px-3 py-1.5 text-[13px] outline-none"
+              type="file"
+              accept="image/*"
+              onChange={handleFile}
+              className="sr-only"
             />
-          </div>
+          </label>
+          <button
+            type="button"
+            onClick={() => setShowPicker((v) => !v)}
+            className="bg-vanilla text-cocoa hover:bg-toffee inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition-colors"
+          >
+            <Images className="size-4" />
+            {showPicker ? "Close Gallery" : "Pick from Gallery"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowLink((v) => !v)}
+            className="text-cocoa-soft hover:text-cocoa inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium transition-colors"
+          >
+            <Link2 className="size-3.5" />
+            {showLink ? "Hide Link" : "Paste Photo Link"}
+          </button>
         </div>
       </div>
+
+      {showLink && (
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="Paste photo link here"
+          className="border-cocoa/15 text-cocoa focus:border-caramel w-full rounded-xl border bg-white px-3 py-1.5 text-[13px] outline-none"
+        />
+      )}
 
       {showPicker && (
         <div className="bg-vanilla/60 ring-cocoa/10 grid max-h-56 grid-cols-4 gap-2 overflow-y-auto rounded-2xl p-3 ring-1 sm:grid-cols-6">

@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { OrderLink } from "@/components/shared/order-link";
 import { primaryCta } from "@/components/shared/buttons";
 import type { CmsCustomCakeItem } from "@/lib/cms/types";
@@ -77,7 +78,7 @@ export function CustomCakes() {
       aria-labelledby="custom-title"
       className="relative overflow-hidden py-24 md:py-32"
     >
-      <div className="relative mx-auto max-w-[1320px] px-5 md:px-10">
+      <ScrollReveal className="relative mx-auto max-w-[1320px] px-5 md:px-10">
         <SectionHeading
           id="custom-title"
           title={customCakes.title}
@@ -175,7 +176,7 @@ export function CustomCakes() {
             <ChevronRight className="size-10" strokeWidth={1.2} />
           </button>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

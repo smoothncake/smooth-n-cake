@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { OrderLink } from "@/components/shared/order-link";
 import { primaryCta } from "@/components/shared/buttons";
 import {
@@ -48,11 +49,13 @@ export function Flavours() {
       aria-labelledby="flavours-title"
       className="scroll-mt-6 overflow-x-clip pt-20 pb-12 md:pt-28 md:pb-16"
     >
-      <SectionHeading
-        id="flavours-title"
-        title={flavoursHeading}
-        className="px-5"
-      />
+      <ScrollReveal>
+        <SectionHeading
+          id="flavours-title"
+          title={flavoursHeading}
+          className="px-5"
+        />
+      </ScrollReveal>
 
       <div
         role="tablist"
@@ -104,6 +107,11 @@ export function Flavours() {
             {cake.featured && (
               <span className="bg-caramel rounded-full px-3 py-1 text-[11px] font-bold tracking-wide text-white">
                 Signature
+              </span>
+            )}
+            {cake.price?.trim() && (
+              <span className="bg-butterscotch text-ink rounded-full px-3.5 py-1 text-[12px] font-bold tracking-wide">
+                {cake.price.trim()}
               </span>
             )}
           </div>

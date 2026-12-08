@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { PromoPopup } from "@/components/shared/promo-popup";
+import { ScrollProgress } from "@/components/shared/scroll-reveal";
 import { Hero } from "@/components/sections/hero";
 import { Features } from "@/components/sections/features";
 import { Flavours } from "@/components/sections/flavours";
@@ -16,6 +17,7 @@ import { SiteContentProvider } from "@/lib/cms/store";
 export default function Home() {
   return (
     <SiteContentProvider>
+      <ScrollProgress />
       <SiteHeader />
       <main>
         <Hero />

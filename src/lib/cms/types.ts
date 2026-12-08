@@ -8,6 +8,7 @@ export interface CmsCakeItem {
   name: string;
   category: string;
   description: string;
+  price?: string;
   imageSrc: string;
   imageAlt: string;
   featured: boolean;

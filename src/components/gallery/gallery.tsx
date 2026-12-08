@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { OrderLink } from "@/components/shared/order-link";
 import { heroCta } from "@/components/shared/buttons";
 import PolaroidLineCarousel, {
@@ -31,7 +32,7 @@ export function Gallery() {
       aria-labelledby="gallery-title"
       className="bg-toffee flex min-h-[100svh] scroll-mt-0 flex-col justify-center overflow-hidden py-16 md:py-20"
     >
-      <div className="w-full">
+      <ScrollReveal className="w-full">
         <SectionHeading
           id="gallery-title"
           title={gallery.title}
@@ -60,7 +61,7 @@ export function Gallery() {
             Order a cake like this
           </OrderLink>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
