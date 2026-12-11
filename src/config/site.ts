@@ -8,7 +8,7 @@ export const siteConfig = {
     "Handbake with love. Customise it to your liking. Freshly baked every day.",
   description:
     "Homemade ice cakes and customised cakes — butterscotch, blueberry and more, handbaked with love and freshly baked every day.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://smoothncake.in",
   contact: {
     address: "" as string,
     phone: "" as string,

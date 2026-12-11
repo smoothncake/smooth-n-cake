@@ -20,28 +20,28 @@ const ph = (
 
 export const img = {
   hero: {
-    src: "/images/hero/butterscotch-caramel-cake-hero.png",
+    src: "/images/hero/butterscotch-caramel-cake-hero.webp",
     alt: "Butterscotch ice cake with caramel dripping down pale butterscotch frosting, topped with toasted nuts and amber caramel shards, on a white cake stand",
     width: 1679,
     height: 937,
   },
   heroCaramel: {
-    src: "/images/hero/caramel-hazelnut-crunch-cake.png",
+    src: "/images/hero/caramel-hazelnut-crunch-cake.webp",
     alt: "Caramel hazelnut crunch cake with a glossy caramel drip, toasted hazelnuts and amber caramel shards on a cream plate",
     width: 1679,
     height: 937,
   },
   blueberry: {
-    src: "/images/hero/blueberry-vanilla-cake-hero.png",
+    src: "/images/hero/blueberry-vanilla-cake-hero.webp",
     alt: "Vanilla ice cake with piped cream and fresh blueberries, a slice cut to show blueberry compote between the layers",
     width: 1679,
     height: 937,
   },
   mural: {
-    src: "/images/craftsmanship/smooth-n-cake-mural.png",
+    src: "/images/craftsmanship/smooth-n-cake-mural.webp",
     alt: "The Smooth n' Cake mural: hand-drawn cakes, a stand mixer and the words Handbake with love, Customise it to your liking, Freshly baked every day",
-    width: 1254,
-    height: 1254,
+    width: 1080,
+    height: 1080,
   },
   butterscotchSlice: ph(
     "butterscotch-caramel-slice.jpg",

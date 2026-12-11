@@ -18,10 +18,10 @@ export function BrandBadge({
       style={{ width: size, height: size }}
     >
       <Image
-        src="/images/brand/smooth-n-cake-badge.png"
+        src="/images/brand/smooth-n-cake-badge.webp"
         alt="Smooth n' Cake — Home Made"
-        width={2048}
-        height={2048}
+        width={256}
+        height={256}
         sizes={`${size}px`}
         className="absolute inset-0 h-full w-full scale-[1.22] object-cover"
       />
