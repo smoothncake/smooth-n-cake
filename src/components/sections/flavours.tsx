@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { ScrollReveal } from "@/components/shared/scroll-reveal";
+import { ScrollDepth, ScrollReveal } from "@/components/shared/scroll-reveal";
 import { OrderLink } from "@/components/shared/order-link";
 import { primaryCta } from "@/components/shared/buttons";
 import {
@@ -84,18 +84,20 @@ export function Flavours() {
         })}
       </div>
 
-      <CoverflowCarousel
-        key={`${activeCategory}-${visibleCakes.length}`}
-        slides={slides}
-        label={`${activeCategory} ice cakes`}
-        cardWidth="clamp(190px, 26vw, 320px)"
-        imageSizes="(min-width: 1024px) 320px, 60vw"
-        showNavigation
-        showPagination
-        onSelect={setActive}
-        className="mx-auto mt-6 max-w-[1440px]"
-        cardClassName="rounded-[28px] bg-oat shadow-[0_30px_60px_-28px_rgba(42,26,16,0.55)]"
-      />
+      <ScrollDepth>
+        <CoverflowCarousel
+          key={`${activeCategory}-${visibleCakes.length}`}
+          slides={slides}
+          label={`${activeCategory} ice cakes`}
+          cardWidth="clamp(190px, 26vw, 320px)"
+          imageSizes="(min-width: 1024px) 320px, 60vw"
+          showNavigation
+          showPagination
+          onSelect={setActive}
+          className="mx-auto mt-6 max-w-[1440px]"
+          cardClassName="rounded-[28px] bg-oat shadow-[0_30px_60px_-28px_rgba(42,26,16,0.55)]"
+        />
+      </ScrollDepth>
 
       {cake && (
         <div

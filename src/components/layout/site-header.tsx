@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "motion/react";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { Wordmark } from "@/components/shared/wordmark";
@@ -27,32 +22,33 @@ export function SiteHeader() {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-300",
-        scrolled
-          ? "bg-ink/95 border-cream/[0.06] border-b py-2.5 backdrop-blur-md"
-          : "py-4",
+        "fixed inset-x-0 top-0 z-50 py-3",
+        scrolled || open
+          ? "bg-ink/95 border-cream/[0.08] border-b backdrop-blur-md"
+          : "bg-transparent",
       )}
     >
       <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 md:px-10 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
         <a
           href="#top"
+          onClick={() => setOpen(false)}
           aria-label="Smooth n' Cake — home"
           className={cn(
-            "flex items-center gap-3 justify-self-start transition-colors duration-500",
-            scrolled || open ? "text-cream" : "text-cocoa",
+            "flex items-center gap-2.5 justify-self-start",
+            scrolled || open ? "text-cream" : "text-ink",
           )}
         >
-          <BrandBadge
-            size={scrolled ? 42 : 50}
-            className="transition-[width,height] duration-500"
-          />
-          <Wordmark className="text-[26px] md:text-[30px]" />
+          <BrandBadge size={42} />
+          <Wordmark className="text-[24px] md:text-[28px]" />
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
@@ -61,10 +57,10 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               className={cn(
-                "relative py-1 text-[15px] font-semibold transition-colors after:absolute after:-bottom-0.5 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:transition-[width] after:duration-300 hover:after:w-full",
+                "relative py-1 text-[15px] font-semibold after:absolute after:-bottom-0.5 after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:transition-[width] after:duration-200 hover:after:w-full",
                 scrolled
                   ? "text-latte after:bg-butterscotch hover:text-cream"
-                  : "text-cocoa/75 after:bg-caramel hover:text-cocoa",
+                  : "text-ink/85 after:bg-caramel hover:text-ink",
               )}
             >
               {item.label}
@@ -74,10 +70,10 @@ export function SiteHeader() {
 
         <OrderLink
           className={cn(
-            "hidden min-h-11 items-center justify-self-end rounded-full px-5 text-[14px] font-bold transition-colors duration-300 lg:inline-flex",
+            "hidden min-h-11 items-center justify-self-end rounded-full px-5 text-[14px] font-bold lg:inline-flex",
             scrolled
               ? "bg-butterscotch text-ink hover:bg-butterscotch-soft"
-              : "bg-cocoa text-cream hover:bg-caramel-deep",
+              : "bg-ink text-cream hover:bg-caramel-deep",
           )}
         >
           Order a cake
@@ -86,8 +82,8 @@ export function SiteHeader() {
         <button
           type="button"
           className={cn(
-            "-mr-2 grid size-11 place-items-center transition-colors lg:hidden",
-            scrolled || open ? "text-cream" : "text-cocoa",
+            "-mr-2 grid size-11 place-items-center rounded-full lg:hidden",
+            scrolled || open ? "text-cream" : "text-ink",
           )}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -97,39 +93,29 @@ export function SiteHeader() {
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ clipPath: "circle(0% at 100% 0%)" }}
-            animate={{ clipPath: "circle(150% at 100% 0%)" }}
-            exit={{ clipPath: "circle(0% at 100% 0%)" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-ink fixed inset-0 -z-10 flex flex-col justify-center px-8 lg:hidden"
-          >
-            <nav aria-label="Mobile" className="flex flex-col gap-5">
-              {[...mainNav, { label: "Order a cake", href: "#order" }].map(
-                (item, i) => (
-                  <motion.a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    initial={{ opacity: 0, x: 30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: 0.15 + i * 0.06,
-                      duration: 0.5,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="font-display text-cream hover:text-butterscotch text-[2.5rem] leading-tight transition-colors"
-                  >
-                    {item.label}
-                  </motion.a>
-                ),
-              )}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Clean Mobile Menu Drawer */}
+      {open && (
+        <div className="bg-ink text-cream fixed inset-x-0 top-[67px] bottom-0 z-50 flex flex-col justify-between overflow-y-auto px-6 py-8 lg:hidden">
+          <nav aria-label="Mobile" className="flex flex-col divide-y divide-white/10">
+            {mainNav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="font-display text-cream hover:text-butterscotch flex min-h-14 items-center justify-between py-3 text-[1.65rem] font-semibold"
+              >
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </nav>
+
+          <div className="pt-6" onClick={() => setOpen(false)}>
+            <OrderLink className="bg-butterscotch text-ink hover:bg-butterscotch-soft flex min-h-12 w-full items-center justify-center rounded-full text-[15px] font-bold">
+              Order a cake
+            </OrderLink>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

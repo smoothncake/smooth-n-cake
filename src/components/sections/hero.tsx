@@ -90,11 +90,11 @@ export function Hero() {
           style={isDesktop ? { y: textY, opacity: textOpacity } : undefined}
           className="relative z-10 max-w-[36rem] lg:max-w-[min(34rem,40vw)]"
         >
-          <h1 className="font-display text-cocoa text-[clamp(2.7rem,4.9vw,5rem)] leading-[1.08] font-semibold">
+          <h1 className="font-display text-ink text-[clamp(2.7rem,4.9vw,5rem)] leading-[1.08] font-bold drop-shadow-[0_1px_0_rgba(255,248,240,0.65)]">
             {[hero.line1, hero.line2].map((line, i) => (
               <span key={`${i}-${line}`} className="block overflow-hidden pb-[0.12em]">
                 <motion.span
-                  className={i === 1 ? "text-caramel-deep block" : "block"}
+                  className={i === 1 ? "block text-[#6b3408]" : "block"}
                   initial={reduce ? false : { y: "110%" }}
                   animate={{ y: "0%" }}
                   transition={{
@@ -112,19 +112,15 @@ export function Hero() {
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.8, ease: EASE }}
+            transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
           >
-            <p className="text-cocoa-soft mt-6 max-w-[30rem] text-[17px] leading-relaxed md:text-[19px]">
-              {hero.subtitle}
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <OrderLink className={heroCta}>{hero.ctaLabel}</OrderLink>
               <a
                 href="#flavours"
-                className="group text-cocoa inline-flex min-h-12 items-center gap-2 text-[15px] font-semibold"
+                className="group text-ink inline-flex min-h-12 items-center gap-2 text-[15px] font-bold"
               >
-                <span className="border-cocoa/30 group-hover:border-caramel border-b-2 pb-0.5 transition-colors">
+                <span className="border-ink/40 group-hover:border-caramel border-b-2 pb-0.5 transition-colors">
                   See our flavours
                 </span>
               </a>
