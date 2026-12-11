@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { ScrollReveal } from "@/components/shared/scroll-reveal";
+import { ScrollDepth, ScrollReveal } from "@/components/shared/scroll-reveal";
 import { OrderLink } from "@/components/shared/order-link";
 import { heroCta } from "@/components/shared/buttons";
 import PolaroidLineCarousel, {
@@ -38,24 +38,26 @@ export function Gallery() {
           title={gallery.title}
           className="px-5"
         />
-        <PolaroidLineCarousel
-          key={slides.length}
-          slides={slides}
-          height="clamp(440px, 58svh, 600px)"
-          cardWidth={280}
-          sag={40}
-          autoplay={5000}
-          string="var(--color-caramel)"
-          background="transparent"
-          ink="var(--color-cocoa)"
-          onChange={setActive}
-          ariaLabel="Cake gallery"
-          className="-mt-4"
-          style={{
-            ["--pl-display-font" as string]: "var(--font-display)",
-            ["--pl-ui-font" as string]: "var(--font-sans)",
-          }}
-        />
+        <ScrollDepth>
+          <PolaroidLineCarousel
+            key={slides.length}
+            slides={slides}
+            height="clamp(440px, 58svh, 600px)"
+            cardWidth={280}
+            sag={40}
+            autoplay={5000}
+            string="var(--color-caramel)"
+            background="transparent"
+            ink="var(--color-cocoa)"
+            onChange={setActive}
+            ariaLabel="Cake gallery"
+            className="-mt-4"
+            style={{
+              ["--pl-display-font" as string]: "var(--font-display)",
+              ["--pl-ui-font" as string]: "var(--font-sans)",
+            }}
+          />
+        </ScrollDepth>
         <div className="flex justify-center px-5 pt-2">
           <OrderLink details={{ cakeName: current?.title }} className={heroCta}>
             Order a cake like this

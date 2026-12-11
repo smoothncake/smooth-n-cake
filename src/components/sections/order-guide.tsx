@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { primaryCta } from "@/components/shared/buttons";
 import { WhatsAppIcon } from "@/components/shared/social-icons";
 import { openChat } from "@/lib/chat-events";
@@ -57,7 +58,7 @@ export function OrderGuide() {
       className="bg-toffee/55 relative scroll-mt-10 overflow-hidden px-5 py-20 md:px-10 md:py-28"
     >
       <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-        <div>
+        <ScrollReveal x={-36} y={0}>
           <SectionHeading
             id="order-title"
             align="left"
@@ -72,9 +73,9 @@ export function OrderGuide() {
             <MessageCircle className="size-5" />
             {orderGuide.ctaLabel}
           </button>
-        </div>
+        </ScrollReveal>
 
-        <div className="ring-cocoa/[0.08] rounded-[28px] bg-white/95 p-6 shadow-[0_32px_70px_-40px_rgba(42,26,16,0.42)] ring-1 backdrop-blur-sm sm:p-8">
+        <ScrollReveal x={36} y={0} delay={0.1} className="ring-cocoa/[0.08] rounded-[28px] bg-white/95 p-6 shadow-[0_32px_70px_-40px_rgba(42,26,16,0.42)] ring-1 backdrop-blur-sm sm:p-8">
           <p className="font-display text-cocoa text-[1.45rem] font-semibold">
             How the assistant works
           </p>
@@ -116,7 +117,7 @@ export function OrderGuide() {
               </motion.li>
             ))}
           </ol>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

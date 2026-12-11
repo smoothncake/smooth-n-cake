@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import { img } from "@/data/images";
 import { useSiteContent } from "@/lib/cms/store";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 
 export function Story() {
   const { story } = useSiteContent();
@@ -55,7 +56,7 @@ export function Story() {
           </div>
         </motion.div>
 
-        <div className="text-center">
+        <ScrollReveal x={36} y={0} className="text-center">
           <h2
             id="story-title"
             className="font-display text-cocoa mx-auto max-w-[34rem] text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.05] font-semibold"
@@ -65,7 +66,7 @@ export function Story() {
           <p className="text-cocoa-soft mx-auto mt-5 max-w-[32rem] text-[17px] leading-relaxed">
             {story.body}
           </p>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

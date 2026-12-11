@@ -32,12 +32,12 @@ export function PromiseSection() {
             return (
             <motion.div
               key={`${i}-${item.title}`}
-              initial={reduce ? false : { opacity: 0, y: 28, scale: 0.94 }}
+              initial={reduce ? false : { opacity: 0, y: 48, scale: 0.9 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-8% 0px" }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{
-                duration: 0.65,
-                delay: i * 0.1,
+                duration: 0.7,
+                delay: i * 0.12,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="text-center"
