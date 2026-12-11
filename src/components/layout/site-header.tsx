@@ -17,13 +17,10 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 60);
-    setHidden(y > 600 && y > prev && !open);
   });
 
   useEffect(() => {
@@ -34,11 +31,9 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <motion.header
-      animate={{ y: hidden ? "-110%" : "0%" }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-500",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-300",
         scrolled
           ? "bg-ink/95 border-cream/[0.06] border-b py-2.5 backdrop-blur-md"
           : "py-4",
@@ -135,6 +130,6 @@ export function SiteHeader() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

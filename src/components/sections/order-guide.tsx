@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Cake,
@@ -8,7 +7,6 @@ import {
   MessageCircle,
   Palette,
 } from "lucide-react";
-import { img } from "@/data/images";
 import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { primaryCta } from "@/components/shared/buttons";
@@ -56,19 +54,8 @@ export function OrderGuide() {
     <section
       id="order"
       aria-labelledby="order-title"
-      className="bg-sugar relative scroll-mt-10 overflow-hidden px-5 py-20 md:px-10 md:py-28"
+      className="bg-toffee/55 relative scroll-mt-10 overflow-hidden px-5 py-20 md:px-10 md:py-28"
     >
-      {/* Low-transparency background photo */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <Image
-          src={img.hero.src}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-[0.12] select-none"
-        />
-      </div>
-
       <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div>
           <SectionHeading
