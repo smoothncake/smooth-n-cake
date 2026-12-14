@@ -8,14 +8,14 @@ export interface EnquiryDetails {
   notes?: string;
 }
 
-/** Builds the enquiry text sent to WhatsApp. */
+/** Builds a short, clear enquiry text sent to WhatsApp. */
 export function buildEnquiryMessage(details: EnquiryDetails = {}): string {
   const lines: string[] = [whatsappConfig.defaultMessage];
   if (details.cakeName) lines.push(`Cake: ${details.cakeName}`);
   if (details.occasion) lines.push(`Occasion: ${details.occasion}`);
-  if (details.date) lines.push(`Date needed: ${details.date}`);
-  if (details.servings) lines.push(`Servings: ${details.servings}`);
-  if (details.notes) lines.push(`Notes: ${details.notes}`);
+  if (details.date) lines.push(`Date: ${details.date}`);
+  if (details.servings) lines.push(`Size: ${details.servings}`);
+  if (details.notes) lines.push(`Note: ${details.notes}`);
   return lines.join("\n");
 }
 

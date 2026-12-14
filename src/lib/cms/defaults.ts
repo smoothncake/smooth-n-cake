@@ -156,7 +156,7 @@ export const defaultSiteContent: CmsSiteContent = {
     title: "Signature Celebration Cake",
     description:
       "Handbaked with love, layered with fresh cream and crafted around your celebration. See how every detail comes together in our kitchen.",
-    price: "",
+    price: "Starting from ₹850 / kg",
     ctaLabel: "Order This Cake",
   },
 };

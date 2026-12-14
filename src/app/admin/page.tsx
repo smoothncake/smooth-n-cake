@@ -1261,8 +1261,9 @@ export default function AdminPage() {
                   {content.videoShowcase.videoSrc ? (
                     <video
                       src={content.videoShowcase.videoSrc}
-                      controls
+                      autoPlay
                       muted
+                      loop
                       playsInline
                       preload="metadata"
                       className="h-full w-full object-cover"
@@ -1314,8 +1315,9 @@ export default function AdminPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <InputField
-                  label="Card Title"
+                  label="Cake Name"
                   value={content.videoShowcase.title}
+                  placeholder="e.g. Signature Celebration Cake"
                   onChange={(v) =>
                     setContent({
                       ...content,
@@ -1324,9 +1326,9 @@ export default function AdminPage() {
                   }
                 />
                 <InputField
-                  label="Pricing (optional, e.g. Starting from ₹850)"
+                  label="Pricing (e.g. Starting from ₹850 / kg)"
                   value={content.videoShowcase.price}
-                  placeholder="Leave blank if custom quoted"
+                  placeholder="e.g. ₹850 / kg"
                   onChange={(v) =>
                     setContent({
                       ...content,
