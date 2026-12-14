@@ -1,6 +1,14 @@
 interface KVNamespace {
   get(key: string): Promise<string | null>;
-  put(key: string, value: string): Promise<void>;
+  getWithMetadata<T = unknown>(
+    key: string,
+    type: "arrayBuffer",
+  ): Promise<{ value: ArrayBuffer | null; metadata: T | null }>;
+  put(
+    key: string,
+    value: string | ArrayBuffer | Uint8Array,
+    options?: { metadata?: Record<string, unknown> },
+  ): Promise<void>;
 }
 
 interface R2ObjectBody {
@@ -85,20 +93,40 @@ const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    // 1. Serve uploaded media from Cloudflare R2 with long-lived edge cache
+    // 1. Serve uploaded media from Cloudflare R2 or KV with long-lived edge cache
     if (url.pathname.startsWith("/media/") && request.method === "GET") {
-      if (!env.MEDIA_BUCKET) return new Response("Not found", { status: 404 });
       const key = decodeURIComponent(url.pathname.slice(7));
       if (!key) return new Response("Not found", { status: 404 });
-      const obj = await env.MEDIA_BUCKET.get(key);
-      if (!obj) return new Response("Not found", { status: 404 });
-      return new Response(obj.body, {
-        headers: {
-          "Content-Type":
-            obj.httpMetadata?.contentType || "application/octet-stream",
-          "Cache-Control": "public, max-age=31536000, immutable",
-        },
-      });
+
+      if (env.MEDIA_BUCKET) {
+        const obj = await env.MEDIA_BUCKET.get(key);
+        if (obj) {
+          return new Response(obj.body, {
+            headers: {
+              "Content-Type":
+                obj.httpMetadata?.contentType || "application/octet-stream",
+              "Cache-Control": "public, max-age=31536000, immutable",
+            },
+          });
+        }
+      }
+
+      if (env.SITE_KV) {
+        const item = await env.SITE_KV.getWithMetadata<{
+          contentType?: string;
+        }>(`media:${key}`, "arrayBuffer");
+        if (item.value) {
+          return new Response(item.value, {
+            headers: {
+              "Content-Type":
+                item.metadata?.contentType || "application/octet-stream",
+              "Cache-Control": "public, max-age=31536000, immutable",
+            },
+          });
+        }
+      }
+
+      return new Response("Not found", { status: 404 });
     }
 
     // 2. Public published site content
@@ -136,17 +164,17 @@ const worker = {
       return json({
         hasGroq: Boolean(kvGroq || env.GROQ_API_KEY),
         hasOpenrouter: Boolean(kvOr || env.OPENROUTER_API_KEY),
-        hasR2: Boolean(env.MEDIA_BUCKET),
+        hasR2: Boolean(env.MEDIA_BUCKET || env.SITE_KV),
       });
     }
 
-    // 5. Upload optimized image or video to Cloudflare R2
+    // 5. Upload optimized image or video to Cloudflare R2 or KV
     if (url.pathname === "/api/admin/upload" && request.method === "POST") {
       const code = request.headers.get("x-admin-passcode") ?? "";
       const expected = await getExpectedPasscode(env);
       if (code !== expected) return json({ ok: false, error: "Unauthorized" }, 401);
-      if (!env.MEDIA_BUCKET) {
-        return json({ ok: false, error: "R2 bucket not connected" }, 503);
+      if (!env.MEDIA_BUCKET && !env.SITE_KV) {
+        return json({ ok: false, error: "Storage not connected" }, 503);
       }
 
       const contentType =
@@ -157,9 +185,21 @@ const worker = {
       const buf = await request.arrayBuffer();
       if (!buf.byteLength) return json({ ok: false, error: "Empty file" }, 400);
 
-      await env.MEDIA_BUCKET.put(key, buf, {
-        httpMetadata: { contentType },
-      });
+      if (env.MEDIA_BUCKET) {
+        await env.MEDIA_BUCKET.put(key, buf, {
+          httpMetadata: { contentType },
+        });
+      } else if (env.SITE_KV) {
+        if (buf.byteLength > 24 * 1024 * 1024) {
+          return json(
+            { ok: false, error: "File too large (max 24 MB)" },
+            413,
+          );
+        }
+        await env.SITE_KV.put(`media:${key}`, buf, {
+          metadata: { contentType },
+        });
+      }
       return json({ ok: true, url: `/media/${encodeURIComponent(key)}` });
     }
 

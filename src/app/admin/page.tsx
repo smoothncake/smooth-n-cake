@@ -245,8 +245,12 @@ export default function AdminPage() {
           return;
         }
       }
+      const errData = (await res.json().catch(() => ({}))) as {
+        error?: string;
+      };
       setErrorBanner(
-        "Video upload requires Cloudflare R2 storage to be connected. You can still paste any video link below.",
+        errData.error ||
+          "Could not upload video right now. You can paste a hosted video link below.",
       );
     } catch {
       setErrorBanner(
