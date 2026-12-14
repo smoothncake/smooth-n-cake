@@ -49,9 +49,19 @@ export const menuText = () =>
     .filter(Boolean)
     .join("\n\n")}\n\n${chat.texts.menuOutro}`;
 
+const OFF_TOPIC_RE =
+  /\b(salary|income|revenue|profit|personal|private|age|married|wife|husband|family|girlfriend|boyfriend|password|passcode|otp|bank|account|aadhar|pan card|api key|secret|code|python|javascript|java|html|politics|election|president|prime minister|crypto|bitcoin|stock|weather|news|movie|song|joke|homework|essay|math|calculate)\b/i;
+
 export function ruleReply(raw: string): RuleReply {
   const b = chat.business;
   const s = raw.toLowerCase().trim();
+
+  if (OFF_TOPIC_RE.test(s)) {
+    return {
+      text: "Sorry, I can't answer that. I can only help with Smooth n' Cake flavours, custom cakes, and cake orders.",
+      chips: [CHIPS.menu, CHIPS.order],
+    };
+  }
 
   if (raw === CHIPS.howto)
     return { text: chat.texts.howto, chips: [CHIPS.order, CHIPS.menu] };
@@ -170,8 +180,7 @@ export function ruleReply(raw: string): RuleReply {
     };
 
   return {
-    text: chat.texts.unknown.replace("{contact}", contactSuffix()),
-    links: whatsappLink(),
+    text: "Sorry, I can't answer that. I can only help with Smooth n' Cake flavours, custom cakes, and cake orders.",
     chips: [CHIPS.menu, CHIPS.order, CHIPS.howto],
   };
 }

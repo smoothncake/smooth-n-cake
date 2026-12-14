@@ -28,6 +28,10 @@ function mergeContent(
     orderGuide: { ...defaultSiteContent.orderGuide, ...partial.orderGuide },
     contact: { ...defaultSiteContent.contact, ...partial.contact },
     popup: { ...defaultSiteContent.popup, ...partial.popup },
+    videoShowcase: {
+      ...defaultSiteContent.videoShowcase,
+      ...partial.videoShowcase,
+    },
     cakes: Array.isArray(partial.cakes)
       ? partial.cakes
       : defaultSiteContent.cakes,

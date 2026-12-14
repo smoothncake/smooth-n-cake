@@ -3,6 +3,20 @@ interface KVNamespace {
   put(key: string, value: string): Promise<void>;
 }
 
+interface R2ObjectBody {
+  body: ReadableStream;
+  httpMetadata?: { contentType?: string };
+}
+
+interface R2Bucket {
+  get(key: string): Promise<R2ObjectBody | null>;
+  put(
+    key: string,
+    value: ArrayBuffer | Uint8Array | string,
+    options?: { httpMetadata?: { contentType?: string } },
+  ): Promise<unknown>;
+}
+
 interface Fetcher {
   fetch(request: Request): Promise<Response>;
 }
@@ -10,6 +24,7 @@ interface Fetcher {
 interface Env {
   ASSETS: Fetcher;
   SITE_KV?: KVNamespace;
+  MEDIA_BUCKET?: R2Bucket;
   ADMIN_PASSCODE?: string;
   GROQ_API_KEY?: string;
   OPENROUTER_API_KEY?: string;
@@ -55,7 +70,7 @@ async function callOpenAICompat(
     body: JSON.stringify({
       model,
       messages,
-      temperature: 0.5,
+      temperature: 0.4,
       max_tokens: 450,
     }),
   });
@@ -70,7 +85,23 @@ const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    // 1. Public published site content
+    // 1. Serve uploaded media from Cloudflare R2 with long-lived edge cache
+    if (url.pathname.startsWith("/media/") && request.method === "GET") {
+      if (!env.MEDIA_BUCKET) return new Response("Not found", { status: 404 });
+      const key = decodeURIComponent(url.pathname.slice(7));
+      if (!key) return new Response("Not found", { status: 404 });
+      const obj = await env.MEDIA_BUCKET.get(key);
+      if (!obj) return new Response("Not found", { status: 404 });
+      return new Response(obj.body, {
+        headers: {
+          "Content-Type":
+            obj.httpMetadata?.contentType || "application/octet-stream",
+          "Cache-Control": "public, max-age=31536000, immutable",
+        },
+      });
+    }
+
+    // 2. Public published site content
     if (url.pathname === "/api/content" && request.method === "GET") {
       if (!env.SITE_KV) return json({ content: null });
       const raw = await env.SITE_KV.get(KEYS.content);
@@ -82,7 +113,7 @@ const worker = {
       }
     }
 
-    // 2. Admin login verification
+    // 3. Admin login verification
     if (url.pathname === "/api/admin/login" && request.method === "POST") {
       const body = (await request.json().catch(() => ({}))) as {
         passcode?: string;
@@ -94,7 +125,7 @@ const worker = {
       return json({ ok: true });
     }
 
-    // 3. Admin API key status
+    // 4. Admin API key & R2 status
     if (url.pathname === "/api/admin/settings" && request.method === "GET") {
       const code = request.headers.get("x-admin-passcode") ?? "";
       const expected = await getExpectedPasscode(env);
@@ -105,10 +136,34 @@ const worker = {
       return json({
         hasGroq: Boolean(kvGroq || env.GROQ_API_KEY),
         hasOpenrouter: Boolean(kvOr || env.OPENROUTER_API_KEY),
+        hasR2: Boolean(env.MEDIA_BUCKET),
       });
     }
 
-    // 4. Save & Publish site content + rotate API keys / passcode
+    // 5. Upload optimized image or video to Cloudflare R2
+    if (url.pathname === "/api/admin/upload" && request.method === "POST") {
+      const code = request.headers.get("x-admin-passcode") ?? "";
+      const expected = await getExpectedPasscode(env);
+      if (code !== expected) return json({ ok: false, error: "Unauthorized" }, 401);
+      if (!env.MEDIA_BUCKET) {
+        return json({ ok: false, error: "R2 bucket not connected" }, 503);
+      }
+
+      const contentType =
+        request.headers.get("content-type") || "application/octet-stream";
+      const rawName = request.headers.get("x-filename") || "upload";
+      const safeName = rawName.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-60);
+      const key = `${Date.now()}-${safeName}`;
+      const buf = await request.arrayBuffer();
+      if (!buf.byteLength) return json({ ok: false, error: "Empty file" }, 400);
+
+      await env.MEDIA_BUCKET.put(key, buf, {
+        httpMetadata: { contentType },
+      });
+      return json({ ok: true, url: `/media/${encodeURIComponent(key)}` });
+    }
+
+    // 6. Save & Publish site content + rotate API keys / passcode
     if (url.pathname === "/api/admin/publish" && request.method === "POST") {
       const body = (await request.json().catch(() => ({}))) as {
         passcode?: string;
@@ -142,7 +197,7 @@ const worker = {
       return json({ ok: true });
     }
 
-    // 5. Chat endpoint using rotated Groq / OpenRouter keys
+    // 7. Chat endpoint with strict cake-only guardrails
     if (url.pathname === "/api/chat" && request.method === "POST") {
       const body = (await request.json().catch(() => ({}))) as {
         messages?: { role: string; content: string }[];
@@ -160,7 +215,7 @@ const worker = {
       const systemMsg = {
         role: "system",
         content:
-          "You are the friendly cake assistant for Smooth n' Cake. Help customers choose ice cakes or customised cakes and ask for flavour, occasion, weight/quantity, date, customisation, cake message and their name. Never invent prices.",
+          'You are the friendly cake assistant for Smooth n\' Cake. Help customers choose ice cakes or customised cakes and ask for flavour, occasion, weight/quantity, date, customisation, cake message and their name. Never invent prices. STRICT GUARDRAIL: Only answer questions about Smooth n\' Cake cakes, flavours, customisation, and cake orders. If the user asks anything unrelated (such as salary, personal details, private info, politics, coding, math, weather, or general knowledge), reply ONLY with: "Sorry, I can\'t answer that. I can only help with Smooth n\' Cake flavours, custom cakes, and cake orders."',
       };
 
       if (groqKey) {
@@ -186,7 +241,7 @@ const worker = {
       return json({ reply: null });
     }
 
-    // 6. Serve static Next.js export assets
+    // 8. Serve static Next.js export assets
     return env.ASSETS.fetch(request);
   },
 };

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ImagePlus, Images, Link2 } from "lucide-react";
+import { ImagePlus, Images, Link2, Pencil } from "lucide-react";
 import { img } from "@/data/images";
+import { CropModal, type CropAspect } from "@/components/admin/crop-modal";
 
 const PRESET_IMAGES = Object.entries(img).map(([key, asset]) => ({
   key,
@@ -10,60 +11,62 @@ const PRESET_IMAGES = Object.entries(img).map(([key, asset]) => ({
   alt: asset.alt,
 }));
 
-/** Resize an uploaded image in the browser to a compact WebP data URL. */
-async function compressImage(file: File): Promise<string> {
-  const dataUrl = await new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error("Could not read file"));
-    reader.readAsDataURL(file);
-  });
-
-  const image = await new Promise<HTMLImageElement>((resolve, reject) => {
-    const el = new Image();
-    el.onload = () => resolve(el);
-    el.onerror = () => reject(new Error("Invalid image"));
-    el.src = dataUrl;
-  });
-
-  const maxSide = 1200;
-  const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
-  const w = Math.round(image.width * scale);
-  const h = Math.round(image.height * scale);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return dataUrl;
-  ctx.drawImage(image, 0, 0, w, h);
-  return canvas.toDataURL("image/webp", 0.82);
-}
-
 export function ImageField({
   label,
   value,
   onChange,
+  passcode,
+  defaultAspect = "1:1",
 }: {
   label: string;
   value: string;
   onChange: (nextUrl: string) => void;
+  passcode?: string;
+  defaultAspect?: CropAspect;
 }) {
   const [showPicker, setShowPicker] = useState(false);
   const [showLink, setShowLink] = useState(false);
+  const [cropSource, setCropSource] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      setCropSource(String(reader.result));
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  }
+
+  async function handleCropApply(blob: Blob, previewDataUrl: string) {
+    setCropSource(null);
     setBusy(true);
     try {
-      const compressed = await compressImage(file);
-      onChange(compressed);
+      if (passcode) {
+        const res = await fetch("/api/admin/upload", {
+          method: "POST",
+          headers: {
+            "Content-Type": "image/webp",
+            "x-admin-passcode": passcode,
+          },
+          body: blob,
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { url?: string };
+          if (data.url) {
+            onChange(data.url);
+            return;
+          }
+        }
+      }
+    } catch {
+      // Fall back to compressed WebP data URL if R2 isn't bound or running locally
     } finally {
       setBusy(false);
-      e.target.value = "";
     }
+    onChange(previewDataUrl);
   }
 
   return (
@@ -72,14 +75,27 @@ export function ImageField({
         {label}
       </label>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="bg-oat ring-cocoa/10 size-20 shrink-0 overflow-hidden rounded-xl ring-1">
+        <div className="bg-oat ring-cocoa/10 relative size-20 shrink-0 overflow-hidden rounded-xl ring-1">
           {value ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={value}
-              alt={label}
-              className="h-full w-full object-cover"
-            />
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={value}
+                alt={label}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setCropSource(value)}
+                title="Crop photo"
+                aria-label="Crop photo"
+                className="bg-ink/80 text-cream hover:bg-caramel absolute right-1 bottom-1 grid size-6 place-items-center rounded-full shadow-sm transition-colors"
+              >
+                <Pencil className="size-3" />
+              </button>
+            </>
           ) : (
             <div className="text-cocoa-soft grid h-full w-full place-items-center text-[11px]">
               No photo
@@ -98,6 +114,16 @@ export function ImageField({
               className="sr-only"
             />
           </label>
+          {value && (
+            <button
+              type="button"
+              onClick={() => setCropSource(value)}
+              className="bg-vanilla text-cocoa hover:bg-toffee inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-colors"
+            >
+              <Pencil className="size-3.5" />
+              Crop
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setShowPicker((v) => !v)}
@@ -148,12 +174,21 @@ export function ImageField({
               <img
                 src={item.src}
                 alt={item.alt}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </button>
           ))}
         </div>
       )}
+
+      <CropModal
+        src={cropSource}
+        defaultAspect={defaultAspect}
+        onCancel={() => setCropSource(null)}
+        onApply={handleCropApply}
+      />
     </div>
   );
 }

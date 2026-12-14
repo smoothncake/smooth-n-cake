@@ -49,6 +49,15 @@ export interface CmsPopupAd {
   ctaAction: "chat" | "whatsapp" | "flavours";
 }
 
+export interface CmsVideoShowcase {
+  enabled: boolean;
+  videoSrc: string;
+  title: string;
+  description: string;
+  price: string;
+  ctaLabel: string;
+}
+
 export interface CmsSiteContent {
   hero: {
     line1: string;
@@ -97,4 +106,5 @@ export interface CmsSiteContent {
   cakes: CmsCakeItem[];
   testimonials: CmsTestimonial[];
   popup: CmsPopupAd;
+  videoShowcase: CmsVideoShowcase;
 }

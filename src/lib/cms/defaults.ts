@@ -150,4 +150,13 @@ export const defaultSiteContent: CmsSiteContent = {
     ctaText: "Order your cake",
     ctaAction: "chat",
   },
+  videoShowcase: {
+    enabled: true,
+    videoSrc: "/videos/featured-cake.mp4",
+    title: "Signature Celebration Cake",
+    description:
+      "Handbaked with love, layered with fresh cream and crafted around your celebration. See how every detail comes together in our kitchen.",
+    price: "",
+    ctaLabel: "Order This Cake",
+  },
 };

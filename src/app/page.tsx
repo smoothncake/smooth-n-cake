@@ -7,6 +7,7 @@ import { Features } from "@/components/sections/features";
 import { Flavours } from "@/components/sections/flavours";
 import { CustomCakes } from "@/components/sections/custom-cakes";
 import { Gallery } from "@/components/gallery/gallery";
+import { VideoShowcase } from "@/components/sections/video-showcase";
 import { Story } from "@/components/sections/story";
 import { PromiseSection } from "@/components/sections/promise";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -23,6 +24,7 @@ export default function Home() {
         <Features />
         <CustomCakes />
         <Gallery />
+        <VideoShowcase />
         <Story />
         <PromiseSection />
         <Testimonials />
