@@ -1275,7 +1275,7 @@ export default function AdminPage() {
                   )}
                 </div>
 
-                <div className="space-y-3">
+                <div className="flex flex-col justify-center space-y-3">
                   <div>
                     <label className="text-cocoa mb-1.5 block text-[13px] font-semibold">
                       Upload Vertical Video (MP4 / WebM)
@@ -1291,25 +1291,9 @@ export default function AdminPage() {
                       />
                     </label>
                     <p className="text-cocoa-soft mt-1.5 text-[12px]">
-                      Tip: Vertical 9:16 videos look best. Or paste a video link
-                      below.
+                      Tip: Vertical 9:16 videos look best on the card.
                     </p>
                   </div>
-
-                  <InputField
-                    label="Video Link"
-                    value={content.videoShowcase.videoSrc}
-                    placeholder="/videos/featured-cake.mp4"
-                    onChange={(v) =>
-                      setContent({
-                        ...content,
-                        videoShowcase: {
-                          ...content.videoShowcase,
-                          videoSrc: v,
-                        },
-                      })
-                    }
-                  />
                 </div>
               </div>
 

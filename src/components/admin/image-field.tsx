@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ImagePlus, Images, Link2, Pencil } from "lucide-react";
+import { ImagePlus, Images, Pencil } from "lucide-react";
 import { img } from "@/data/images";
 import { CropModal, type CropAspect } from "@/components/admin/crop-modal";
 
@@ -25,7 +25,6 @@ export function ImageField({
   defaultAspect?: CropAspect;
 }) {
   const [showPicker, setShowPicker] = useState(false);
-  const [showLink, setShowLink] = useState(false);
   const [cropSource, setCropSource] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -132,26 +131,8 @@ export function ImageField({
             <Images className="size-4" />
             {showPicker ? "Close Gallery" : "Pick from Gallery"}
           </button>
-          <button
-            type="button"
-            onClick={() => setShowLink((v) => !v)}
-            className="text-cocoa-soft hover:text-cocoa inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium transition-colors"
-          >
-            <Link2 className="size-3.5" />
-            {showLink ? "Hide Link" : "Paste Photo Link"}
-          </button>
         </div>
       </div>
-
-      {showLink && (
-        <input
-          type="text"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder="Paste photo link here"
-          className="border-cocoa/15 text-cocoa focus:border-caramel w-full rounded-xl border bg-white px-3 py-1.5 text-[13px] outline-none"
-        />
-      )}
 
       {showPicker && (
         <div className="bg-vanilla/60 ring-cocoa/10 grid max-h-56 grid-cols-4 gap-2 overflow-y-auto rounded-2xl p-3 ring-1 sm:grid-cols-6">
