@@ -1,7 +1,6 @@
 "use client";
 
 import { useSiteContent } from "@/lib/cms/store";
-import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { primaryCta } from "@/components/shared/buttons";
 import { WhatsAppIcon } from "@/components/shared/social-icons";
 import { whatsappConfig } from "@/config/whatsapp";
@@ -42,7 +41,7 @@ export function VideoShowcase() {
       aria-labelledby="featured-video-title"
       className="bg-sugar px-5 py-16 md:px-10 md:py-24"
     >
-      <ScrollReveal className="mx-auto max-w-[1180px]">
+      <div className="mx-auto max-w-[1180px]">
         <div className="ring-cocoa/[0.08] grid overflow-hidden rounded-[28px] bg-white shadow-[0_32px_70px_-40px_rgba(42,26,16,0.38)] ring-1 lg:grid-cols-[30%_70%]">
           {/* First 30%: clean vertical video only (no timeline or download controls) */}
           <div className="bg-ink relative flex items-center justify-center overflow-hidden">
@@ -74,16 +73,14 @@ export function VideoShowcase() {
               {videoShowcase.description}
             </p>
 
-            {price && (
-              <div className="mt-6 flex items-baseline gap-2.5">
-                <span className="text-cocoa-soft text-[13px] font-semibold uppercase tracking-wider">
-                  Price:
-                </span>
-                <span className="font-display text-caramel-deep text-[1.65rem] font-bold">
-                  {price}
-                </span>
-              </div>
-            )}
+            <div className="mt-6 flex items-baseline gap-2.5">
+              <span className="text-cocoa-soft text-[13px] font-semibold uppercase tracking-wider">
+                Price:
+              </span>
+              <span className="font-display text-caramel-deep text-[1.5rem] font-bold sm:text-[1.65rem]">
+                {price || "Custom quoted on WhatsApp"}
+              </span>
+            </div>
 
             <div className="mt-8">
               {whatsappUrl ? (
@@ -108,7 +105,7 @@ export function VideoShowcase() {
             </div>
           </div>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }
