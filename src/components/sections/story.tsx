@@ -59,7 +59,7 @@ export function Story() {
         <ScrollReveal x={36} y={0} className="text-center">
           <h2
             id="story-title"
-            className="font-display text-cocoa mx-auto max-w-[34rem] text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.05] font-semibold"
+            className="font-creamy text-cocoa mx-auto max-w-[34rem] text-[clamp(2.15rem,4.2vw,3.5rem)] leading-[1.22] font-normal not-italic"
           >
             {story.title}
           </h2>

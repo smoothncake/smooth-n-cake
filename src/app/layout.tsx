@@ -1,23 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Lobster_Two,
-  Plus_Jakarta_Sans,
-  Yellowtail,
-} from "next/font/google";
+import { Outfit, Pacifico, Yellowtail } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const lobsterTwo = Lobster_Two({
-  variable: "--font-lobster-two",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+const pacifico = Pacifico({
+  variable: "--font-pacifico",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 const yellowtail = Yellowtail({
@@ -221,7 +216,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${lobsterTwo.variable} ${jakarta.variable} ${yellowtail.variable}`}
+      className={`${outfit.variable} ${pacifico.variable} ${yellowtail.variable}`}
     >
       <body className="min-h-full">
         <script
