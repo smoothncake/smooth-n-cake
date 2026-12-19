@@ -156,7 +156,7 @@ export const defaultSiteContent: CmsSiteContent = {
     title: "Signature Celebration Cake",
     description:
       "Handbaked with love, layered with fresh cream and crafted around your celebration.",
-    price: "Starting from ₹850 / kg",
+    price: "₹850 / kg",
     ctaLabel: "Order This Cake",
     items: [
       {
@@ -165,7 +165,7 @@ export const defaultSiteContent: CmsSiteContent = {
         title: "Signature Celebration Cake",
         description:
           "Handbaked with love, layered with silky fresh cream and crafted around your celebration.",
-        price: "Starting from ₹850 / kg",
+        price: "₹850 / kg",
         ctaLabel: "Order on WhatsApp",
       },
       {
@@ -174,7 +174,7 @@ export const defaultSiteContent: CmsSiteContent = {
         title: "Layered Chocolate Truffle",
         description:
           "Rich chocolate sponge with velvety ganache and hand-finished celebration details.",
-        price: "Starting from ₹950 / kg",
+        price: "₹950 / kg",
         ctaLabel: "Order on WhatsApp",
       },
       {
@@ -183,7 +183,7 @@ export const defaultSiteContent: CmsSiteContent = {
         title: "Custom Fresh Cream Delight",
         description:
           "Soft vanilla sponge, whipped fresh cream, and custom toppings made fresh to order.",
-        price: "Starting from ₹800 / kg",
+        price: "₹800 / kg",
         ctaLabel: "Order on WhatsApp",
       },
     ],

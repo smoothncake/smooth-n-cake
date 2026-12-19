@@ -26,8 +26,8 @@ export const img = {
     height: 937,
   },
   heroCaramel: {
-    src: "/images/hero/caramel-hazelnut-crunch-cake.webp",
-    alt: "Caramel hazelnut crunch cake with a glossy caramel drip, toasted hazelnuts and amber caramel shards on a cream plate",
+    src: "/images/hero/new-hero.png",
+    alt: "Butterscotch caramel celebration cake topped with chocolate fans, cherry and toasted nuts on a warm cream backdrop",
     width: 1679,
     height: 937,
   },

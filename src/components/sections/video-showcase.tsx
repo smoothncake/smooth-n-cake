@@ -12,7 +12,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * 3-video showcase placed right below the Cake Gallery:
- * clean looping vertical videos (no download/timeline) + Cake Name, Description, Price & direct WhatsApp Order.
+ * clean looping vertical videos (no download/timeline) + crisp sans card layout, Price row & direct WhatsApp Order.
  */
 export function VideoShowcase() {
   const { videoShowcase, contact } = useSiteContent();
@@ -54,12 +54,15 @@ export function VideoShowcase() {
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
           {videos.map((item, idx) => {
             const cakeName = item.title.trim() || "Signature Celebration Cake";
-            const price = item.price.trim();
+            const rawPrice = item.price.trim();
+            const displayPrice = rawPrice
+              ? rawPrice.replace(/^Starting from\s+/i, "")
+              : "Custom quoted";
             const whatsappUrl = buildDirectCakeOrderUrl(
               contact.whatsappNumber,
               {
                 name: cakeName,
-                price: price || undefined,
+                price: rawPrice || undefined,
                 section: "Featured Video Showcase",
               },
             );
@@ -92,24 +95,24 @@ export function VideoShowcase() {
                   />
                 </div>
 
-                {/* Cake Name, description, pricing & Order CTA */}
+                {/* Crisp sans Cake Name, description, balanced Price row & Order CTA */}
                 <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                   <div>
-                    <h3 className="font-display text-cocoa text-[1.45rem] leading-snug font-semibold">
+                    <h3 className="font-sans text-cocoa text-[1.2rem] leading-snug font-bold tracking-[-0.01em]">
                       {cakeName}
                     </h3>
-                    <p className="text-cocoa-soft mt-2 text-[14.5px] leading-relaxed">
+                    <p className="text-cocoa-soft mt-2 line-clamp-3 text-[13.5px] leading-relaxed">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-5 space-y-3.5">
-                    <div className="bg-vanilla/70 flex items-baseline justify-between rounded-xl px-3.5 py-2">
-                      <span className="text-cocoa-soft text-[12px] font-semibold tracking-wider uppercase">
-                        Price
+                  <div className="border-cocoa/10 mt-5 border-t pt-4">
+                    <div className="mb-3.5 flex items-center justify-between gap-3">
+                      <span className="text-cocoa-soft text-[12.5px] font-medium">
+                        Starting Price
                       </span>
-                      <span className="font-display text-caramel-deep text-[1.25rem] font-bold">
-                        {price || "Custom quoted"}
+                      <span className="text-caramel-deep bg-vanilla/90 rounded-lg px-2.5 py-1 font-sans text-[14.5px] font-bold tabular-nums">
+                        {displayPrice}
                       </span>
                     </div>
 

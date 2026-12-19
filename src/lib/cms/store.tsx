@@ -69,13 +69,23 @@ function mergeContent(
       }
     : defaultSiteContent.gallery;
 
+  const rawHeroSrc = partial.hero?.imageSrc ?? "";
+  const isOldDefaultHero =
+    !rawHeroSrc ||
+    rawHeroSrc.includes("caramel-hazelnut-crunch-cake") ||
+    rawHeroSrc.includes("butterscotch-caramel-cake-hero");
+
   return {
     ...defaultSiteContent,
     ...partial,
     flavoursHeading: partial.flavoursHeading
       ? upgradeLegacyCopy(partial.flavoursHeading)
       : defaultSiteContent.flavoursHeading,
-    hero: { ...defaultSiteContent.hero, ...partial.hero },
+    hero: {
+      ...defaultSiteContent.hero,
+      ...partial.hero,
+      imageSrc: isOldDefaultHero ? defaultSiteContent.hero.imageSrc : rawHeroSrc,
+    },
     features: rawFeatures,
     customCakes: { ...defaultSiteContent.customCakes, ...partial.customCakes },
     gallery: rawGallery,

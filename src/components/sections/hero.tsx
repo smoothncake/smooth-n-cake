@@ -90,7 +90,7 @@ export function Hero() {
           style={isDesktop ? { y: textY, opacity: textOpacity } : undefined}
           className="relative z-10 max-w-[36rem] lg:max-w-[min(34rem,40vw)]"
         >
-          <h1 className="font-display text-ink text-[clamp(2.7rem,4.9vw,5rem)] leading-[1.08] font-bold drop-shadow-[0_1px_0_rgba(255,248,240,0.65)]">
+          <h1 className="font-display text-ink text-[clamp(2.8rem,5.2vw,5.25rem)] leading-[1.12] font-bold italic drop-shadow-[0_1px_0_rgba(255,248,240,0.65)]">
             {[hero.line1, hero.line2].map((line, i) => (
               <span key={`${i}-${line}`} className="block overflow-hidden pb-[0.12em]">
                 <motion.span

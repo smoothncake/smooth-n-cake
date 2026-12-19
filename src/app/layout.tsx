@@ -1,17 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces, Yellowtail } from "next/font/google";
+import {
+  Lobster_Two,
+  Plus_Jakarta_Sans,
+  Yellowtail,
+} from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const lobsterTwo = Lobster_Two({
+  variable: "--font-lobster-two",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "700"],
   style: ["normal", "italic"],
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -217,7 +221,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${dmSans.variable} ${yellowtail.variable}`}
+      className={`${lobsterTwo.variable} ${jakarta.variable} ${yellowtail.variable}`}
     >
       <body className="min-h-full">
         <script
