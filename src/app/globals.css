@@ -50,9 +50,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-outfit);
-  --font-display: var(--font-fraunces);
-  --font-heading: var(--font-fraunces);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-playfair);
+  --font-heading: var(--font-playfair);
   --font-script: var(--font-yellowtail);
 
   --radius-sm: calc(var(--radius) * 0.6);

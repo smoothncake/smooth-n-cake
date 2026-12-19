@@ -1,109 +1,142 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import { useSiteContent } from "@/lib/cms/store";
+import { SectionHeading } from "@/components/shared/section-heading";
 import { primaryCta } from "@/components/shared/buttons";
 import { WhatsAppIcon } from "@/components/shared/social-icons";
-import { whatsappConfig } from "@/config/whatsapp";
+import { buildDirectCakeOrderUrl } from "@/lib/whatsapp";
 import { openChat } from "@/lib/chat-events";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 /**
- * Rectangular featured showcase placed right below the Cake Gallery:
- * 30% clean vertical video (no controls/download/timeline) + 70% Cake Name, Description, Pricing & Order CTA.
+ * 3-video showcase placed right below the Cake Gallery:
+ * clean looping vertical videos (no download/timeline) + Cake Name, Description, Price & direct WhatsApp Order.
  */
 export function VideoShowcase() {
   const { videoShowcase, contact } = useSiteContent();
+  const reduce = useReducedMotion();
 
-  if (!videoShowcase.enabled || !videoShowcase.videoSrc) return null;
+  if (!videoShowcase.enabled) return null;
 
-  const digits = (contact.whatsappNumber || whatsappConfig.number).replace(
-    /\D/g,
-    "",
-  );
+  const videos =
+    videoShowcase.items && videoShowcase.items.length > 0
+      ? videoShowcase.items
+      : videoShowcase.videoSrc
+        ? [
+            {
+              id: "v1",
+              videoSrc: videoShowcase.videoSrc,
+              title: videoShowcase.title || "Signature Celebration Cake",
+              description: videoShowcase.description,
+              price: videoShowcase.price,
+              ctaLabel: videoShowcase.ctaLabel || "Order on WhatsApp",
+            },
+          ]
+        : [];
 
-  const cakeName = videoShowcase.title.trim() || "Signature Celebration Cake";
-  const price = videoShowcase.price.trim();
-
-  const structuredMessage = [
-    "Hi Smooth n' Cake! I'd like to order this cake from the Video section on your website:",
-    `Cake Name: ${cakeName}`,
-    price ? `Price: ${price}` : null,
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  const whatsappUrl = digits
-    ? `https://wa.me/${digits}?text=${encodeURIComponent(structuredMessage)}`
-    : null;
+  if (!videos.length) return null;
 
   return (
     <section
       id="featured-video"
       aria-labelledby="featured-video-title"
-      className="bg-sugar px-5 py-16 md:px-10 md:py-24"
+      className="bg-vanilla/60 px-5 py-12 md:px-10 md:py-16"
     >
-      <div className="mx-auto max-w-[1180px]">
-        <div className="ring-cocoa/[0.08] grid overflow-hidden rounded-[28px] bg-white shadow-[0_32px_70px_-40px_rgba(42,26,16,0.38)] ring-1 lg:grid-cols-[30%_70%]">
-          {/* First 30%: clean vertical video only (no timeline or download controls) */}
-          <div className="bg-ink relative flex items-center justify-center overflow-hidden">
-            <video
-              src={videoShowcase.videoSrc}
-              autoPlay
-              muted
-              loop
-              playsInline
-              disablePictureInPicture
-              controlsList="nodownload noplaybackrate"
-              preload="metadata"
-              className="pointer-events-none aspect-[9/16] max-h-[540px] w-full object-cover lg:h-full lg:max-h-none"
-            />
-          </div>
+      <div className="mx-auto max-w-[1220px]">
+        <SectionHeading
+          id="featured-video-title"
+          title="Fresh From Our Kitchen"
+          intro="Watch our cakes come together and order your favourite directly on WhatsApp."
+        />
 
-          {/* Remaining 70%: Cake Name, description, pricing and Order button */}
-          <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
-            <span className="bg-vanilla text-caramel w-fit rounded-full px-3.5 py-1 text-[12px] font-bold tracking-wider uppercase">
-              Fresh from our kitchen
-            </span>
-            <h2
-              id="featured-video-title"
-              className="font-display text-cocoa mt-4 text-[clamp(2rem,4vw,3rem)] leading-[1.08] font-semibold"
-            >
-              {cakeName}
-            </h2>
-            <p className="text-cocoa-soft mt-4 max-w-[38rem] text-[16px] leading-relaxed md:text-[17px]">
-              {videoShowcase.description}
-            </p>
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {videos.map((item, idx) => {
+            const cakeName = item.title.trim() || "Signature Celebration Cake";
+            const price = item.price.trim();
+            const whatsappUrl = buildDirectCakeOrderUrl(
+              contact.whatsappNumber,
+              {
+                name: cakeName,
+                price: price || undefined,
+                section: "Featured Video Showcase",
+              },
+            );
 
-            <div className="mt-6 flex items-baseline gap-2.5">
-              <span className="text-cocoa-soft text-[13px] font-semibold uppercase tracking-wider">
-                Price:
-              </span>
-              <span className="font-display text-caramel-deep text-[1.5rem] font-bold sm:text-[1.65rem]">
-                {price || "Custom quoted on WhatsApp"}
-              </span>
-            </div>
+            return (
+              <motion.article
+                key={item.id || idx}
+                initial={reduce ? false : { opacity: 0, y: 28, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{
+                  duration: 0.65,
+                  delay: idx * 0.1,
+                  ease: EASE,
+                }}
+                className="ring-cocoa/10 group flex flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_24px_54px_-32px_rgba(42,26,16,0.34)] ring-1 transition-transform duration-500 hover:-translate-y-1.5"
+              >
+                {/* Clean vertical video only (no timeline or download controls) */}
+                <div className="bg-ink relative aspect-[9/13] w-full overflow-hidden">
+                  <video
+                    src={item.videoSrc}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    disablePictureInPicture
+                    controlsList="nodownload noplaybackrate"
+                    preload="metadata"
+                    className="pointer-events-none h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
 
-            <div className="mt-8">
-              {whatsappUrl ? (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={primaryCta}
-                >
-                  <WhatsAppIcon className="size-5" />
-                  {videoShowcase.ctaLabel || "Order This Cake"}
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => openChat({ cakeName })}
-                  className={primaryCta}
-                >
-                  {videoShowcase.ctaLabel || "Order This Cake"}
-                </button>
-              )}
-            </div>
-          </div>
+                {/* Cake Name, description, pricing & Order CTA */}
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <h3 className="font-display text-cocoa text-[1.45rem] leading-snug font-semibold">
+                      {cakeName}
+                    </h3>
+                    <p className="text-cocoa-soft mt-2 text-[14.5px] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 space-y-3.5">
+                    <div className="bg-vanilla/70 flex items-baseline justify-between rounded-xl px-3.5 py-2">
+                      <span className="text-cocoa-soft text-[12px] font-semibold tracking-wider uppercase">
+                        Price
+                      </span>
+                      <span className="font-display text-caramel-deep text-[1.25rem] font-bold">
+                        {price || "Custom quoted"}
+                      </span>
+                    </div>
+
+                    {whatsappUrl ? (
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${primaryCta} w-full justify-center`}
+                      >
+                        <WhatsAppIcon className="size-4.5" />
+                        {item.ctaLabel || "Order on WhatsApp"}
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => openChat({ cakeName })}
+                        className={`${primaryCta} w-full justify-center`}
+                      >
+                        {item.ctaLabel || "Order This Cake"}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

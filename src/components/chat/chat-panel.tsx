@@ -262,7 +262,11 @@ const firstMessage = (): Msg => ({ id: 0, role: "assistant", ...welcome });
 
 function findNextStep(answers: Order, from: number): number {
   let idx = from;
-  while (idx < guidedSteps.length && answers[guidedSteps[idx].key]) {
+  while (
+    idx < guidedSteps.length &&
+    (answers[guidedSteps[idx].key] ||
+      (guidedSteps[idx].when && !guidedSteps[idx].when!(answers)))
+  ) {
     idx += 1;
   }
   return idx;

@@ -21,7 +21,7 @@ const ph = (
 export const img = {
   hero: {
     src: "/images/hero/butterscotch-caramel-cake-hero.webp",
-    alt: "Butterscotch ice cake with caramel dripping down pale butterscotch frosting, topped with toasted nuts and amber caramel shards, on a white cake stand",
+    alt: "Butterscotch fresh cream cake with caramel dripping down pale butterscotch frosting, topped with toasted nuts and amber caramel shards, on a white cake stand",
     width: 1679,
     height: 937,
   },
@@ -33,7 +33,7 @@ export const img = {
   },
   blueberry: {
     src: "/images/hero/blueberry-vanilla-cake-hero.webp",
-    alt: "Vanilla ice cake with piped cream and fresh blueberries, a slice cut to show blueberry compote between the layers",
+    alt: "Vanilla fresh cream cake with piped cream and fresh blueberries, a slice cut to show blueberry compote between the layers",
     width: 1679,
     height: 937,
   },
@@ -51,7 +51,7 @@ export const img = {
   ),
   pineapple: ph(
     "pineapple-cream-cake.jpg",
-    "Pineapple ice cake with white cream and yellow piped rosettes",
+    "Pineapple fresh cream cake with white cream and yellow piped rosettes",
     1600,
     1756,
   ),
@@ -195,7 +195,7 @@ export const img = {
   },
   gallery04: {
     src: "/images/gallery/cake-04.webp",
-    alt: "Freshly baked ice cake from Smooth n' Cake",
+    alt: "Freshly baked fresh cream cake from Smooth n' Cake",
     width: 1440,
     height: 1440,
   },
@@ -261,7 +261,7 @@ export const img = {
   },
   gallery15: {
     src: "/images/gallery/cake-15.webp",
-    alt: "Homemade ice cake from Smooth n' Cake",
+    alt: "Homemade fresh cream cake from Smooth n' Cake",
     width: 1440,
     height: 1440,
   },

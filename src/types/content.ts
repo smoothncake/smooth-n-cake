@@ -19,7 +19,11 @@ export interface Cake {
   featured?: boolean;
 }
 
-export type GalleryCategory = "Ice cakes" | "Birthday" | "Wedding" | "Custom";
+export type GalleryCategory =
+  | "Fresh Cream Cakes"
+  | "Birthday"
+  | "Wedding"
+  | "Custom";
 
 export interface GalleryItem {
   id: string;

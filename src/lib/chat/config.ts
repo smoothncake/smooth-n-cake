@@ -44,7 +44,7 @@ export const chat = {
 
   business: {
     name: siteConfig.name,
-    kind: "home bakery that makes ice cakes and customised cakes",
+    kind: "home bakery that makes fresh cream cakes and customised cakes",
     /** Not published yet. */
     city: "",
     address,
@@ -63,7 +63,7 @@ export const chat = {
 
   catalog: [
     {
-      title: "Ice cakes",
+      title: "Fresh cream cakes",
       unit: "prices are confirmed by the bakery on WhatsApp",
       items: cakes.map((c) => ({
         name: c.name,
@@ -139,7 +139,7 @@ export const chat = {
       {
         key: "flavour",
         label: "Flavour",
-        ask: "flavour, for example butterscotch or blueberry ice cake",
+        ask: "flavour, for example butterscotch or blueberry fresh cream cake",
       },
       {
         key: "size",
@@ -151,6 +151,18 @@ export const chat = {
         key: "message",
         label: "On the cake",
         ask: "words to write on the cake",
+      },
+      {
+        key: "deliveryType",
+        label: "Order type",
+        waLabel: "Delivery / Takeaway",
+        ask: "whether they want Home Delivery or Takeaway",
+      },
+      {
+        key: "address",
+        label: "Delivery address",
+        waLabel: "Delivery Address",
+        ask: "delivery address or location (only needed if they chose Home Delivery)",
       },
     ] as OrderField[],
     /** ALL of these must be known before the order card appears. */
@@ -207,14 +219,14 @@ export const chat = {
   },
 
   texts: {
-    welcome: `Hi there, welcome to ${siteConfig.name}!\n\nI can help you pick an ice cake, plan a customised cake for your celebration, or send your order to the bakery on WhatsApp. What are we celebrating?`,
+    welcome: `Hi there, welcome to ${siteConfig.name}!\n\nI can help you pick a fresh cream cake, plan a customised cake for your celebration, or send your order to the bakery on WhatsApp. What are we celebrating?`,
     headerTitle: siteConfig.name,
     headerSubtitle: "Ask about cakes and orders",
     placeholder: "Type your message…",
     footnote: "Prices and orders are confirmed by the bakery on WhatsApp.",
     launcherHint: "Hi! Need help choosing a cake?",
     thinking: ["Thinking", "Checking our cakes", "Writing a reply"],
-    menuIntro: "Here are our ice cakes and customised cakes:",
+    menuIntro: "Here are our fresh cream cakes and customised cakes:",
     menuOutro:
       "Prices depend on size and design, and the bakery confirms them on WhatsApp. Anything catch your eye?",
     howto:

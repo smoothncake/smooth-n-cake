@@ -76,7 +76,7 @@ export function CustomCakes() {
     <section
       id="custom"
       aria-labelledby="custom-title"
-      className="relative overflow-hidden py-24 md:py-32"
+      className="relative overflow-hidden py-12 md:py-16"
     >
       <ScrollReveal className="relative mx-auto max-w-[1320px] px-5 md:px-10">
         <SectionHeading
@@ -85,7 +85,7 @@ export function CustomCakes() {
           intro={customCakes.intro}
         />
 
-        <div className="mt-14 flex items-center justify-center gap-4 md:gap-10">
+        <div className="mt-8 flex items-center justify-center gap-4 md:gap-10">
           <button
             type="button"
             aria-label="Previous design"

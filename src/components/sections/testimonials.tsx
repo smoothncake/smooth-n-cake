@@ -18,7 +18,7 @@ export function Testimonials() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-title"
-      className="bg-vanilla/50 px-5 py-20 md:px-10 md:py-24"
+      className="bg-vanilla/50 px-5 py-12 md:px-10 md:py-16"
     >
       <ScrollReveal className="mx-auto max-w-[1240px]">
         <SectionHeading
@@ -27,7 +27,7 @@ export function Testimonials() {
           intro="Real words from celebrations we've baked for."
         />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((item) => (
             <article
               key={item.id}

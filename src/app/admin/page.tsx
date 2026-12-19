@@ -124,6 +124,11 @@ export default function AdminPage() {
               videoShowcase: {
                 ...prev.videoShowcase,
                 ...(remote.videoShowcase ?? {}),
+                items:
+                  Array.isArray(remote.videoShowcase?.items) &&
+                  remote.videoShowcase.items.length
+                    ? remote.videoShowcase.items
+                    : prev.videoShowcase.items,
               },
             }));
             return;
@@ -142,6 +147,11 @@ export default function AdminPage() {
             videoShowcase: {
               ...prev.videoShowcase,
               ...(parsed.videoShowcase ?? {}),
+              items:
+                Array.isArray(parsed.videoShowcase?.items) &&
+                parsed.videoShowcase.items.length
+                  ? parsed.videoShowcase.items
+                  : prev.videoShowcase.items,
             },
           }));
         }
@@ -220,7 +230,10 @@ export default function AdminPage() {
     }
   }
 
-  async function handleVideoUpload(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handleVideoUpload(
+    e: React.ChangeEvent<HTMLInputElement>,
+    idx: number,
+  ) {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
@@ -238,10 +251,24 @@ export default function AdminPage() {
       if (res.ok) {
         const data = (await res.json()) as { url?: string };
         if (data.url) {
-          setContent((prev) => ({
-            ...prev,
-            videoShowcase: { ...prev.videoShowcase, videoSrc: data.url! },
-          }));
+          setContent((prev) => {
+            const list = [
+              ...(prev.videoShowcase.items ??
+                defaultSiteContent.videoShowcase.items ??
+                []),
+            ];
+            if (list[idx]) {
+              list[idx] = { ...list[idx], videoSrc: data.url! };
+            }
+            return {
+              ...prev,
+              videoShowcase: {
+                ...prev.videoShowcase,
+                videoSrc: idx === 0 ? data.url! : prev.videoShowcase.videoSrc,
+                items: list,
+              },
+            };
+          });
           return;
         }
       }
@@ -250,11 +277,11 @@ export default function AdminPage() {
       };
       setErrorBanner(
         errData.error ||
-          "Could not upload video right now. You can paste a hosted video link below.",
+          "Could not upload video right now. Please try a smaller MP4 (under 24 MB).",
       );
     } catch {
       setErrorBanner(
-        "Could not upload video right now. You can paste a hosted video link below.",
+        "Could not upload video right now. Please try again in a moment.",
       );
     } finally {
       setVideoUploading(false);
@@ -1231,8 +1258,8 @@ export default function AdminPage() {
                 <div className="flex items-center gap-2.5">
                   <Film className="text-caramel size-6" />
                   <SectionHeader
-                    title="Featured Video Showcase"
-                    subtitle="Shown right below your Cake Gallery with an instant WhatsApp Order button."
+                    title="Featured Videos (3-Video Showcase)"
+                    subtitle="Shown right below your Cake Gallery with direct WhatsApp Order buttons."
                   />
                 </div>
                 <label className="bg-vanilla inline-flex cursor-pointer items-center gap-2.5 rounded-full px-4 py-2 text-[14px] font-bold">
@@ -1256,96 +1283,142 @@ export default function AdminPage() {
                 </label>
               </div>
 
-              <div className="bg-sugar/70 ring-cocoa/10 grid gap-5 rounded-2xl p-4 ring-1 md:grid-cols-[180px_1fr]">
-                <div className="bg-ink mx-auto aspect-[9/16] w-40 overflow-hidden rounded-2xl">
-                  {content.videoShowcase.videoSrc ? (
-                    <video
-                      src={content.videoShowcase.videoSrc}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="text-latte grid h-full w-full place-items-center p-3 text-center text-[12px]">
-                      No video selected
+              <div className="space-y-4">
+                {(
+                  content.videoShowcase.items ??
+                  defaultSiteContent.videoShowcase.items ??
+                  []
+                ).map((vid, vIdx) => (
+                  <div
+                    key={vid.id || vIdx}
+                    className="bg-sugar/70 ring-cocoa/10 space-y-4 rounded-2xl p-4 ring-1"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-caramel text-[13px] font-bold">
+                        Video #{vIdx + 1} · {vid.title || "Untitled Cake"}
+                      </span>
                     </div>
-                  )}
-                </div>
 
-                <div className="flex flex-col justify-center space-y-3">
-                  <div>
-                    <label className="text-cocoa mb-1.5 block text-[13px] font-semibold">
-                      Upload Vertical Video (MP4 / WebM)
-                    </label>
-                    <label className="bg-vanilla text-cocoa hover:bg-toffee inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-[13.5px] font-semibold transition-colors">
-                      <Upload className="size-4" />
-                      {videoUploading ? "Uploading Video…" : "Choose Video File"}
-                      <input
-                        type="file"
-                        accept="video/mp4,video/webm,video/quicktime"
-                        onChange={(e) => void handleVideoUpload(e)}
-                        className="sr-only"
-                      />
-                    </label>
-                    <p className="text-cocoa-soft mt-1.5 text-[12px]">
-                      Tip: Vertical 9:16 videos look best on the card.
-                    </p>
+                    <div className="grid gap-4 md:grid-cols-[140px_1fr]">
+                      <div className="bg-ink mx-auto aspect-[9/14] w-32 overflow-hidden rounded-2xl">
+                        {vid.videoSrc ? (
+                          <video
+                            src={vid.videoSrc}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            preload="metadata"
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <div className="text-latte grid h-full w-full place-items-center p-2 text-center text-[11px]">
+                            No video
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="space-y-3">
+                        <label className="bg-vanilla text-cocoa hover:bg-toffee inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-colors">
+                          <Upload className="size-4" />
+                          {videoUploading
+                            ? "Uploading Video…"
+                            : "Choose Video File"}
+                          <input
+                            type="file"
+                            accept="video/mp4,video/webm,video/quicktime"
+                            onChange={(e) => void handleVideoUpload(e, vIdx)}
+                            className="sr-only"
+                          />
+                        </label>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <InputField
+                            label="Cake Name"
+                            value={vid.title}
+                            placeholder="e.g. Signature Celebration Cake"
+                            onChange={(v) => {
+                              const next = [
+                                ...(content.videoShowcase.items ??
+                                  defaultSiteContent.videoShowcase.items ??
+                                  []),
+                              ];
+                              next[vIdx] = { ...vid, title: v };
+                              setContent({
+                                ...content,
+                                videoShowcase: {
+                                  ...content.videoShowcase,
+                                  items: next,
+                                },
+                              });
+                            }}
+                          />
+                          <InputField
+                            label="Pricing (e.g. Starting from ₹850 / kg)"
+                            value={vid.price}
+                            placeholder="e.g. ₹850 / kg"
+                            onChange={(v) => {
+                              const next = [
+                                ...(content.videoShowcase.items ??
+                                  defaultSiteContent.videoShowcase.items ??
+                                  []),
+                              ];
+                              next[vIdx] = { ...vid, price: v };
+                              setContent({
+                                ...content,
+                                videoShowcase: {
+                                  ...content.videoShowcase,
+                                  items: next,
+                                },
+                              });
+                            }}
+                          />
+                        </div>
+
+                        <TextAreaField
+                          label="Description"
+                          value={vid.description}
+                          onChange={(v) => {
+                            const next = [
+                              ...(content.videoShowcase.items ??
+                                defaultSiteContent.videoShowcase.items ??
+                                []),
+                            ];
+                            next[vIdx] = { ...vid, description: v };
+                            setContent({
+                              ...content,
+                              videoShowcase: {
+                                ...content.videoShowcase,
+                                items: next,
+                              },
+                            });
+                          }}
+                        />
+
+                        <InputField
+                          label="Order Button Label"
+                          value={vid.ctaLabel}
+                          onChange={(v) => {
+                            const next = [
+                              ...(content.videoShowcase.items ??
+                                defaultSiteContent.videoShowcase.items ??
+                                []),
+                            ];
+                            next[vIdx] = { ...vid, ctaLabel: v };
+                            setContent({
+                              ...content,
+                              videoShowcase: {
+                                ...content.videoShowcase,
+                                items: next,
+                              },
+                            });
+                          }}
+                        />
+                      </div>
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <InputField
-                  label="Cake Name"
-                  value={content.videoShowcase.title}
-                  placeholder="e.g. Signature Celebration Cake"
-                  onChange={(v) =>
-                    setContent({
-                      ...content,
-                      videoShowcase: { ...content.videoShowcase, title: v },
-                    })
-                  }
-                />
-                <InputField
-                  label="Pricing (e.g. Starting from ₹850 / kg)"
-                  value={content.videoShowcase.price}
-                  placeholder="e.g. ₹850 / kg"
-                  onChange={(v) =>
-                    setContent({
-                      ...content,
-                      videoShowcase: { ...content.videoShowcase, price: v },
-                    })
-                  }
-                />
-              </div>
-
-              <TextAreaField
-                label="Description"
-                value={content.videoShowcase.description}
-                onChange={(v) =>
-                  setContent({
-                    ...content,
-                    videoShowcase: {
-                      ...content.videoShowcase,
-                      description: v,
-                    },
-                  })
-                }
-              />
-
-              <InputField
-                label="Order Button Label"
-                value={content.videoShowcase.ctaLabel}
-                onChange={(v) =>
-                  setContent({
-                    ...content,
-                    videoShowcase: { ...content.videoShowcase, ctaLabel: v },
-                  })
-                }
-              />
             </div>
           )}
 

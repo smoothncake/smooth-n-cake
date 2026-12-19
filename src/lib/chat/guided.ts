@@ -1,7 +1,7 @@
 /**
  * Guided order flow: collects flavour, occasion, quantity, date, customisation,
- * cake message and customer name, then builds the WhatsApp order card.
- * Keys match chat.order.fields.
+ * cake message, delivery/takeaway (+ address if Home Delivery) and customer name,
+ * then builds the WhatsApp order card. Keys match chat.order.fields.
  */
 import { cakes } from "@/data/cakes";
 
@@ -11,6 +11,8 @@ export type GuidedStep = {
   chips?: string[];
   /** Answers that mean "nothing to add": not written to the order. */
   skip?: string[];
+  /** Optional predicate; if false, this step is skipped automatically. */
+  when?: (answers: Record<string, string | undefined>) => boolean;
 };
 
 export const guidedSteps: GuidedStep[] = [
@@ -64,6 +66,16 @@ export const guidedSteps: GuidedStep[] = [
     question: "What message should we write on the cake?",
     chips: ["Happy Birthday", "Happy Anniversary", "No message"],
     skip: ["No message"],
+  },
+  {
+    key: "deliveryType",
+    question: "Would you like Home Delivery or Takeaway?",
+    chips: ["Home Delivery", "Takeaway"],
+  },
+  {
+    key: "address",
+    question: "Please share your delivery address / location:",
+    when: (answers) => /delivery/i.test(answers.deliveryType ?? ""),
   },
   {
     key: "name",

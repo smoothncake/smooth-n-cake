@@ -5,7 +5,7 @@ import {
   HeartHandshake,
   Palette,
   ChefHat,
-  IceCreamCone,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -15,7 +15,7 @@ const icons: LucideIcon[] = [
   HeartHandshake,
   Palette,
   ChefHat,
-  IceCreamCone,
+  Sparkles,
 ];
 
 export function Features() {
@@ -24,7 +24,7 @@ export function Features() {
   return (
     <section
       aria-labelledby="features-title"
-      className="bg-ink relative px-5 py-20 md:px-10 md:py-24"
+      className="bg-ink relative rounded-t-[32px] px-5 py-14 md:rounded-t-[48px] md:px-10 md:py-16"
     >
       <SectionHeading id="features-title" title={features.title} tone="dark" />
       <div className="mx-auto mt-12 grid max-w-[1180px] grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">

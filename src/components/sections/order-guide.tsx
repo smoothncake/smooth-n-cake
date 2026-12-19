@@ -55,7 +55,7 @@ export function OrderGuide() {
     <section
       id="order"
       aria-labelledby="order-title"
-      className="bg-toffee/55 relative scroll-mt-10 overflow-hidden px-5 py-20 md:px-10 md:py-28"
+      className="bg-toffee/55 relative scroll-mt-10 overflow-hidden px-5 py-12 md:px-10 md:py-16"
     >
       <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <ScrollReveal x={-36} y={0}>

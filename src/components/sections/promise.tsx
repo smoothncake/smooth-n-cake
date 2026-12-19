@@ -16,7 +16,7 @@ export function PromiseSection() {
     <section
       id="promise"
       aria-labelledby="promise-title"
-      className="bg-cocoa text-cream px-5 py-20 md:px-10 md:py-24"
+      className="bg-cocoa text-cream rounded-t-[32px] px-5 py-14 md:rounded-t-[48px] md:px-10 md:py-16"
     >
       <div className="mx-auto max-w-[1180px]">
         <SectionHeading
@@ -26,7 +26,7 @@ export function PromiseSection() {
           tone="dark"
         />
 
-        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {promise.items.map((item, i) => {
             const Icon = promiseIcons[i % promiseIcons.length];
             return (

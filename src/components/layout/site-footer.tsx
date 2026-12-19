@@ -31,7 +31,7 @@ export function SiteFooter() {
             <Wordmark className="text-cream text-[26px]" />
           </a>
           <p className="text-latte/80 mt-2 text-[11px] font-semibold tracking-[0.18em] uppercase">
-            Ice Cakes · Custom Designs · Fresh Daily
+            Fresh Cream Cakes · Custom Designs · Fresh Daily
           </p>
         </div>
 

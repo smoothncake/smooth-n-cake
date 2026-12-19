@@ -31,6 +31,11 @@ function mergeContent(
     videoShowcase: {
       ...defaultSiteContent.videoShowcase,
       ...partial.videoShowcase,
+      items:
+        Array.isArray(partial.videoShowcase?.items) &&
+        partial.videoShowcase.items.length
+          ? partial.videoShowcase.items
+          : defaultSiteContent.videoShowcase.items,
     },
     cakes: Array.isArray(partial.cakes)
       ? partial.cakes

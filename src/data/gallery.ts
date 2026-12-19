@@ -15,7 +15,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "g2",
     title: "Signature cream cake",
-    category: "Ice cakes",
+    category: "Fresh Cream Cakes",
     caption: "Soft sponge, fresh cream and custom finishes.",
     image: img.gallery02,
   },
@@ -35,9 +35,9 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "g5",
-    title: "Classic ice cake",
-    category: "Ice cakes",
-    caption: "Chilled, creamy layers in your favourite flavour.",
+    title: "Classic Delicious Cake",
+    category: "Fresh Cream Cakes",
+    caption: "Soft, creamy layers in your favourite flavour.",
     image: img.gallery05,
   },
   {
@@ -64,7 +64,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "g9",
     title: "Celebration slice",
-    category: "Ice cakes",
+    category: "Fresh Cream Cakes",
     caption: "Freshly baked and finished to your liking.",
     image: img.gallery09,
   },
@@ -105,8 +105,8 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "g15",
-    title: "Chilled ice cake",
-    category: "Ice cakes",
+    title: "Chilled Fresh Cream Cake",
+    category: "Fresh Cream Cakes",
     caption: "Light, creamy and freshly frosted.",
     image: img.gallery15,
   },
@@ -141,7 +141,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "g20",
     title: "Signature finish",
-    category: "Ice cakes",
+    category: "Fresh Cream Cakes",
     caption: "Smooth cream layers and crisp details.",
     image: img.gallery20,
   },
@@ -169,7 +169,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "g24",
     title: "Creamy classic",
-    category: "Ice cakes",
+    category: "Fresh Cream Cakes",
     caption: "Soft, chilled and freshly baked.",
     image: img.gallery24,
   },
@@ -183,7 +183,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "g26",
     title: "Freshly baked cake",
-    category: "Ice cakes",
+    category: "Fresh Cream Cakes",
     caption: "Made fresh every day for your table.",
     image: img.gallery26,
   },

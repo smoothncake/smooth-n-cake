@@ -14,7 +14,7 @@ export const defaultSiteContent: CmsSiteContent = {
     ctaLabel: "Order your cake",
     imageSrc: img.heroCaramel.src,
   },
-  flavoursHeading: "Signature ice cakes",
+  flavoursHeading: "Signature Fresh Cream Cakes",
   features: {
     title: "Why choose us?",
     items: [
@@ -31,8 +31,8 @@ export const defaultSiteContent: CmsSiteContent = {
         body: "Baked fresh every day, so it tastes its best on yours.",
       },
       {
-        title: "Ice cake specialists",
-        body: "Soft, creamy, chilled ice cakes in all your favourite flavours.",
+        title: "Fresh cream specialists",
+        body: "Light, airy sponge layered with silky whipped fresh cream in all your favourite flavours.",
       },
     ],
   },
@@ -91,7 +91,7 @@ export const defaultSiteContent: CmsSiteContent = {
   },
   story: {
     title: "A little bakery with a lot of love in every layer",
-    body: "Smooth n' Cake is all about soft, creamy ice cakes and cakes made exactly your way. The words on our wall are the promise behind every order.",
+    body: "Smooth n' Cake is all about soft, creamy fresh cream cakes and cakes made exactly your way. The words on our wall are the promise behind every order.",
     imageSrc: img.mural.src,
   },
   promise: {
@@ -145,7 +145,7 @@ export const defaultSiteContent: CmsSiteContent = {
     enabled: false,
     badge: "Special Offer",
     title: "Custom Celebration Cakes — Book Early!",
-    body: "Order your signature ice cake or custom theme cake today and let us craft something unforgettable for your celebration.",
+    body: "Order your signature fresh cream cake or custom theme cake today and let us craft something unforgettable for your celebration.",
     imageSrc: img.heroCaramel.src,
     ctaText: "Order your cake",
     ctaAction: "chat",
@@ -155,8 +155,37 @@ export const defaultSiteContent: CmsSiteContent = {
     videoSrc: "/videos/featured-cake.mp4",
     title: "Signature Celebration Cake",
     description:
-      "Handbaked with love, layered with fresh cream and crafted around your celebration. See how every detail comes together in our kitchen.",
+      "Handbaked with love, layered with fresh cream and crafted around your celebration.",
     price: "Starting from ₹850 / kg",
     ctaLabel: "Order This Cake",
+    items: [
+      {
+        id: "v1",
+        videoSrc: "/videos/featured-cake.mp4",
+        title: "Signature Celebration Cake",
+        description:
+          "Handbaked with love, layered with silky fresh cream and crafted around your celebration.",
+        price: "Starting from ₹850 / kg",
+        ctaLabel: "Order on WhatsApp",
+      },
+      {
+        id: "v2",
+        videoSrc: "/videos/featured-cake-2.mp4",
+        title: "Layered Chocolate Truffle",
+        description:
+          "Rich chocolate sponge with velvety ganache and hand-finished celebration details.",
+        price: "Starting from ₹950 / kg",
+        ctaLabel: "Order on WhatsApp",
+      },
+      {
+        id: "v3",
+        videoSrc: "/videos/featured-cake-3.mp4",
+        title: "Custom Fresh Cream Delight",
+        description:
+          "Soft vanilla sponge, whipped fresh cream, and custom toppings made fresh to order.",
+        price: "Starting from ₹800 / kg",
+        ctaLabel: "Order on WhatsApp",
+      },
+    ],
   },
 };

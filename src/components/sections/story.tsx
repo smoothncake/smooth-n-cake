@@ -36,9 +36,9 @@ export function Story() {
       ref={ref}
       id="story"
       aria-labelledby="story-title"
-      className="overflow-x-clip px-5 py-20 md:px-10 md:py-28"
+      className="overflow-x-clip px-5 py-12 md:px-10 md:py-16"
     >
-      <div className="mx-auto grid max-w-[1320px] items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div className="mx-auto grid max-w-[1320px] items-center gap-10 lg:grid-cols-2 lg:gap-14">
         <motion.div
           style={{ y: cardY, rotate: cardRotate }}
           className="relative mx-auto w-full max-w-[540px]"
