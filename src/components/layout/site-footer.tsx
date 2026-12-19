@@ -1,5 +1,6 @@
 "use client";
 
+import { MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useSiteContent } from "@/lib/cms/store";
 import { BrandBadge } from "@/components/shared/brand-badge";
@@ -129,7 +130,15 @@ export function SiteFooter() {
                 </p>
               )}
               <p className="text-latte/85 break-words">
-                {address || "Address to add"}
+                <a
+                  href={siteConfig.contact.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-butterscotch inline-flex items-start gap-1.5 transition-colors"
+                >
+                  <MapPin className="text-butterscotch mt-0.5 size-3.5 shrink-0" />
+                  <span>{address || siteConfig.contact.address}</span>
+                </a>
               </p>
               {email && (
                 <p className="break-all">

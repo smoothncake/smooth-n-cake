@@ -73,12 +73,24 @@ export const img = {
     1600,
     2133,
   ),
-  chocolate: ph(
-    "chocolate-truffle-cake.jpg",
-    "Chocolate truffle cake with swirled chocolate frosting",
-    1600,
-    2000,
-  ),
+  chocolate: {
+    src: "/images/cakes/chocolate-cake.jpeg",
+    alt: "Rich chocolate cake topped with smooth ganache and chocolate curls",
+    width: 1200,
+    height: 1500,
+  },
+  premiumChocolateTruffle: {
+    src: "/images/cakes/premium-chocolate-truffle.jpeg",
+    alt: "Premium chocolate truffle cake finished with glossy dark chocolate and choco chips",
+    width: 1200,
+    height: 1500,
+  },
+  tripleLayer: {
+    src: "/images/cakes/customized-triple-layer-cake.jpeg",
+    alt: "Customised triple-layer celebration cake with rich fresh cream layers",
+    width: 1200,
+    height: 1500,
+  },
   redVelvet: ph(
     "red-velvet-birthday-cake.jpg",
     "Red velvet birthday cake with cream frosting and a number 40 topper",
@@ -139,12 +151,12 @@ export const img = {
     1280,
     964,
   ),
-  rasamalai: ph(
-    "rasamalai-cake.jpg",
-    "Rasamalai fusion cake topped with pistachios and saffron cream",
-    1280,
-    960,
-  ),
+  rasamalai: {
+    src: "/images/cakes/rasmalai.jpeg",
+    alt: "Rasamalai fusion fresh cream cake topped with pistachios and saffron strands",
+    width: 1200,
+    height: 1500,
+  },
   rainbow: ph(
     "rainbow-cake.jpg",
     "Colourful rainbow layer cake with whipped cream",
@@ -157,12 +169,12 @@ export const img = {
     1280,
     1000,
   ),
-  kitkat: ph(
-    "kitkat-cake.jpg",
-    "Chocolate truffle cake topped with KitKat bars",
-    1280,
-    960,
-  ),
+  kitkat: {
+    src: "/images/cakes/kitkat.jpeg",
+    alt: "Chocolate KitKat crunch cake ringed with KitKat bars and truffle",
+    width: 1200,
+    height: 1500,
+  },
   whiteChocolateTruffle: ph(
     "white-chocolate-truffle-cake.jpg",
     "Smooth white chocolate truffle cake",

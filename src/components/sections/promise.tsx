@@ -16,7 +16,7 @@ export function PromiseSection() {
     <section
       id="promise"
       aria-labelledby="promise-title"
-      className="bg-cocoa text-cream rounded-t-[32px] px-5 py-14 md:rounded-t-[48px] md:px-10 md:py-16"
+      className="bg-cocoa text-cream px-5 py-14 md:px-10 md:py-16"
     >
       <div className="mx-auto max-w-[1180px]">
         <SectionHeading

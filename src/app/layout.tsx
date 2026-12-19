@@ -1,20 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-  Yellowtail,
-} from "next/font/google";
+import { DM_Sans, Fraunces, Yellowtail } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -28,21 +25,30 @@ const yellowtail = Yellowtail({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Homemade Fresh Cream Cakes & Customised Cakes`,
+    default: `${siteConfig.name} — Fresh Cream Cakes & Customised Cakes in Trichy`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description:
+    "Order homemade fresh cream cakes, birthday cakes, wedding cakes & custom theme cakes in Karumandapam, Tiruchirappalli (Trichy). Handbaked fresh daily — order directly on WhatsApp.",
   keywords: [
     "Smooth n' Cake",
+    "Smooth n cake",
+    "Smooth n Cake Trichy",
     "smoothncake.in",
-    "fresh cream cakes",
-    "customised cakes",
-    "homemade cakes",
-    "birthday cakes",
-    "wedding cakes",
+    "cake shop in Trichy",
+    "cake shop in Tiruchirappalli",
+    "cake shop in Karumandapam",
+    "bakery in Dheeran Nagar",
+    "fresh cream cakes in Trichy",
+    "homemade cakes in Trichy",
+    "customised cakes in Trichy",
+    "birthday cake delivery Trichy",
+    "wedding cakes Trichy",
+    "eggless cakes Trichy",
     "butterscotch fresh cream cake",
     "blueberry fresh cream cake",
     "rasamalai cake",
+    "kitkat chocolate truffle cake",
     "theme cakes",
   ],
   alternates: {
@@ -63,8 +69,9 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: "en_IN",
-    title: `${siteConfig.name} — Homemade Fresh Cream Cakes & Customised Cakes`,
-    description: siteConfig.description,
+    title: `${siteConfig.name} — Fresh Cream Cakes & Customised Cakes in Trichy`,
+    description:
+      "Homemade fresh cream cakes and customised celebration cakes in Karumandapam, Tiruchirappalli (Trichy). Handbaked fresh every day.",
     images: [
       {
         url: "/images/hero/og-cover.jpg",
@@ -76,8 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Homemade Fresh Cream Cakes & Customised Cakes`,
-    description: siteConfig.description,
+    title: `${siteConfig.name} — Fresh Cream Cakes & Customised Cakes in Trichy`,
+    description:
+      "Homemade fresh cream cakes and customised cakes in Tiruchirappalli. Order fresh cakes on WhatsApp.",
     images: ["/images/hero/og-cover.jpg"],
   },
 };
@@ -86,64 +94,130 @@ export const viewport: Viewport = { themeColor: "#fcf0e4" };
 
 const bakeryJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Bakery",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  description: siteConfig.description,
-  image: `${siteConfig.url}/images/hero/og-cover.jpg`,
-  telephone: "+918098334222",
-  servesCuisine: [
-    "Fresh Cream Cakes",
-    "Customised Cakes",
-    "Chocolate Cakes",
-    "Desserts",
+  "@graph": [
+    {
+      "@type": "Bakery",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      description: siteConfig.description,
+      image: `${siteConfig.url}/images/hero/og-cover.jpg`,
+      telephone: "+918098334222",
+      priceRange: "₹₹",
+      currenciesAccepted: "INR",
+      hasMap: siteConfig.contact.mapsUrl,
+      areaServed: [
+        "Tiruchirappalli",
+        "Trichy",
+        "Karumandapam",
+        "Dheeran Nagar",
+        "Vanjinathan Nagar",
+      ],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Vanjinathan Nagar, Dheeran Nagar, Karumandapam",
+        addressLocality: "Tiruchirappalli",
+        addressRegion: "Tamil Nadu",
+        postalCode: "620102",
+        addressCountry: "IN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 10.7948431,
+        longitude: 78.657614,
+      },
+      servesCuisine: [
+        "Fresh Cream Cakes",
+        "Customised Cakes",
+        "Chocolate Cakes",
+        "Desserts",
+      ],
+      sameAs: [siteConfig.social.instagram].filter(Boolean),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Smooth n' Cake Menu",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "MenuItem",
+              name: "Butter Scotch Fresh Cream Cake",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "MenuItem",
+              name: "Blueberry Fresh Cream Cake",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "MenuItem",
+              name: "Caramel Delight Fresh Cream Cake",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "MenuItem",
+              name: "Premium Chocolate Truffle Cake",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "MenuItem",
+              name: "Rasamalai Special Cake",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "MenuItem",
+              name: "Customised Wedding & Birthday Cakes",
+            },
+          },
+        ],
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Where is Smooth n' Cake located?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Smooth n' Cake is located at Vanjinathan Nagar, Dheeran Nagar, Karumandapam, Tiruchirappalli, Tamil Nadu 620102.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Does Smooth n' Cake offer Home Delivery and Takeaway?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, we offer both Home Delivery in Tiruchirappalli and Takeaway from our Karumandapam kitchen.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can I order eggless or customised theme cakes?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, eggless cakes, heart-shaped cakes, photo cakes, multi-tier wedding cakes, and custom birthday themes can be ordered directly via WhatsApp (+91 80983 34222).",
+          },
+        },
+      ],
+    },
   ],
-  sameAs: [siteConfig.social.instagram].filter(Boolean),
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Smooth n' Cake Menu",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "MenuItem",
-          name: "Butter Scotch Fresh Cream Cake",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "MenuItem",
-          name: "Blueberry Fresh Cream Cake",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "MenuItem",
-          name: "Caramel Delight Fresh Cream Cake",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: { "@type": "MenuItem", name: "Rasamalai Special Cake" },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "MenuItem",
-          name: "Customised Wedding & Birthday Cakes",
-        },
-      },
-    ],
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${jakarta.variable} ${yellowtail.variable}`}
+      className={`${fraunces.variable} ${dmSans.variable} ${yellowtail.variable}`}
     >
       <body className="min-h-full">
         <script

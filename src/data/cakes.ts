@@ -89,7 +89,7 @@ export const cakes: Cake[] = [
     description: "Strawberry, black currant & rose crush.",
     categories: ["Flavours"],
     occasions: [],
-    image: img.berryTier,
+    image: img.tripleLayer,
   },
 
   // Chocolate Flavours
@@ -139,7 +139,7 @@ export const cakes: Cake[] = [
     description: "Truffle with choco chips.",
     categories: ["Chocolate Flavours"],
     occasions: [],
-    image: img.chocolate,
+    image: img.premiumChocolateTruffle,
   },
   {
     slug: "scotch-forest",

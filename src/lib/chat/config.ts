@@ -46,11 +46,13 @@ export const chat = {
     name: siteConfig.name,
     kind: "home bakery that makes fresh cream cakes and customised cakes",
     /** Not published yet. */
-    city: "",
+    city: "Tiruchirappalli (Trichy)",
     address,
-    directionsUrl: address
-      ? `https://maps.google.com/?q=${encodeURIComponent(address)}`
-      : "",
+    directionsUrl:
+      siteConfig.contact.mapsUrl ||
+      (address
+        ? `https://maps.google.com/?q=${encodeURIComponent(address)}`
+        : ""),
     /** Not published yet. */
     hours: "",
     phoneDisplay: formatWhatsAppNumber() ?? "",
@@ -92,7 +94,7 @@ export const chat = {
     {
       topic: "Speciality",
       answer:
-        "Ice cakes are the speciality, especially butterscotch and blueberry, plus customised cakes for any occasion.",
+        "Fresh cream cakes are our speciality, especially butterscotch and blueberry, plus customised cakes for any occasion.",
     },
     {
       topic: "Freshness",
@@ -106,11 +108,12 @@ export const chat = {
     {
       topic: "Menu and prices",
       answer:
-        "The full menu and prices are being finalised. The bakery confirms flavours, sizes and the price for each order on WhatsApp.",
+        "Prices depend on weight, flavour and customisation, and are confirmed by the bakery on WhatsApp.",
     },
     {
-      topic: "Address, opening hours, delivery, eggless options",
-      answer: "Not published yet. Ask the bakery on WhatsApp; never guess.",
+      topic: "Address, phone, delivery and takeaway",
+      answer:
+        "Located at Vanjinathan Nagar, Dheeran Nagar, Karumandapam, Tiruchirappalli, Tamil Nadu 620102. Phone & WhatsApp: +91 80983 34222. Both Home Delivery and Takeaway are available.",
     },
   ],
 
@@ -198,11 +201,11 @@ export const chat = {
   quickAnswers: [
     {
       match: ["eggless", "egg less", "without egg"],
-      text: "Good question! The team will confirm egg or eggless options for your cake on WhatsApp.",
+      text: "Yes! Eggless options are available — our team confirms egg or eggless preferences for your cake on WhatsApp.",
     },
     {
-      match: ["deliver"],
-      text: "Delivery and pickup details are confirmed by the team on WhatsApp when you order.",
+      match: ["deliver", "takeaway", "take away", "pickup", "pick up"],
+      text: "We offer both Home Delivery and Takeaway from our Karumandapam, Tiruchirappalli kitchen. Tap 'Plan a custom cake' to start your order!",
     },
     {
       match: ["fresh"],

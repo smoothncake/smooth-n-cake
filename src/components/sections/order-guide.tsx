@@ -4,9 +4,11 @@ import { motion, useReducedMotion } from "motion/react";
 import {
   Cake,
   CalendarClock,
+  MapPin,
   MessageCircle,
   Palette,
 } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
@@ -65,14 +67,27 @@ export function OrderGuide() {
             title={orderGuide.title}
             intro={orderGuide.intro}
           />
-          <button
-            type="button"
-            onClick={() => openChat()}
-            className={`${primaryCta} mt-8`}
-          >
-            <MessageCircle className="size-5" />
-            {orderGuide.ctaLabel}
-          </button>
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <button
+              type="button"
+              onClick={() => openChat()}
+              className={primaryCta}
+            >
+              <MessageCircle className="size-5" />
+              {orderGuide.ctaLabel}
+            </button>
+
+            <a
+              href={siteConfig.contact.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open bakery location in Google Maps"
+              className="border-cocoa/15 text-cocoa hover:border-caramel hover:text-caramel inline-flex min-h-12 items-center gap-2 rounded-full border bg-white/85 px-5 text-[14.5px] font-semibold transition-colors"
+            >
+              <MapPin className="text-caramel size-4.5 shrink-0" />
+              <span>Karumandapam, Trichy</span>
+            </a>
+          </div>
         </ScrollReveal>
 
         <ScrollReveal x={36} y={0} delay={0.1} className="ring-cocoa/[0.08] rounded-[28px] bg-white/95 p-6 shadow-[0_32px_70px_-40px_rgba(42,26,16,0.42)] ring-1 backdrop-blur-sm sm:p-8">

@@ -12,6 +12,14 @@ import type { CmsSiteContent } from "@/lib/cms/types";
 
 export const LOCAL_CMS_KEY = "snc-cms-published-v1";
 
+const UPGRADED_CAKE_IMAGES: Record<string, string> = {
+  "triple-layer": "/images/cakes/customized-triple-layer-cake.jpeg",
+  "chocolate-cake": "/images/cakes/chocolate-cake.jpeg",
+  "premium-chocolate-truffle": "/images/cakes/premium-chocolate-truffle.jpeg",
+  rasamalai: "/images/cakes/rasmalai.jpeg",
+  "kitkat-fantasy-cake": "/images/cakes/kitkat.jpeg",
+  "kitkat-chocolate-truffle": "/images/cakes/kitkat.jpeg",
+};
 function upgradeLegacyCopy(str: string): string {
   return str
     .replace(/Signature ice cakes/gi, "Signature Fresh Cream Cakes")
@@ -80,7 +88,14 @@ function mergeContent(
     },
     promise: { ...defaultSiteContent.promise, ...partial.promise },
     orderGuide: { ...defaultSiteContent.orderGuide, ...partial.orderGuide },
-    contact: { ...defaultSiteContent.contact, ...partial.contact },
+    contact: {
+      ...defaultSiteContent.contact,
+      ...partial.contact,
+      address:
+        partial.contact?.address?.trim() || defaultSiteContent.contact.address,
+      phone:
+        partial.contact?.phone?.trim() || defaultSiteContent.contact.phone,
+    },
     popup: {
       ...defaultSiteContent.popup,
       ...partial.popup,
@@ -98,7 +113,18 @@ function mergeContent(
           : defaultSiteContent.videoShowcase.items,
     },
     cakes: Array.isArray(partial.cakes)
-      ? partial.cakes
+      ? partial.cakes.map((cake) => {
+          const upgradedSrc = UPGRADED_CAKE_IMAGES[cake.slug];
+          const shouldUpgrade =
+            upgradedSrc &&
+            (!cake.imageSrc || cake.imageSrc.includes("/images/placeholder/"));
+          return {
+            ...cake,
+            name: upgradeLegacyCopy(cake.name),
+            description: upgradeLegacyCopy(cake.description),
+            imageSrc: shouldUpgrade ? upgradedSrc : cake.imageSrc,
+          };
+        })
       : defaultSiteContent.cakes,
     testimonials: Array.isArray(partial.testimonials)
       ? partial.testimonials

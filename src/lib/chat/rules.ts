@@ -50,7 +50,7 @@ export const menuText = () =>
     .join("\n\n")}\n\n${chat.texts.menuOutro}`;
 
 const OFF_TOPIC_RE =
-  /\b(salary|income|revenue|profit|personal|private|age|married|wife|husband|family|girlfriend|boyfriend|password|passcode|otp|bank|account|aadhar|pan card|api key|secret|code|python|javascript|java|html|politics|election|president|prime minister|crypto|bitcoin|stock|weather|news|movie|song|joke|homework|essay|math|calculate)\b/i;
+  /\b(salary|income|revenue|profit|personal|private|owner|age|married|wife|husband|family|girlfriend|boyfriend|password|passcode|otp|bank|account|aadhar|pan card|api key|secret|code|python|javascript|java|html|politics|election|president|prime minister|crypto|bitcoin|stock|weather|news|movie|song|joke|homework|essay|math|calculate)\b/i;
 
 export function ruleReply(raw: string): RuleReply {
   const b = chat.business;
@@ -58,7 +58,7 @@ export function ruleReply(raw: string): RuleReply {
 
   if (OFF_TOPIC_RE.test(s)) {
     return {
-      text: "Sorry, I can't answer that. I can only help with Smooth n' Cake flavours, custom cakes, and cake orders.",
+      text: "Sorry, I can't answer that question. Feel free to ask me anything about Smooth n' Cake flavours, customisation, phone/location, or ordering a cake!",
       chips: [CHIPS.menu, CHIPS.order],
     };
   }
@@ -69,9 +69,14 @@ export function ruleReply(raw: string): RuleReply {
   if (raw === CHIPS.contact)
     return {
       text: b.phoneDisplay
-        ? `You can message the bakery on WhatsApp${contactSuffix()}. The team replies there and confirms every order.`
+        ? `You can call or WhatsApp us on **${b.phoneDisplay}**. Our bakery is at ${b.address}.`
         : "WhatsApp ordering opens soon. Meanwhile, I can show you our flavours.",
-      links: whatsappLink(),
+      links: [
+        ...whatsappLink(),
+        ...(b.directionsUrl
+          ? [{ label: "Open Google Maps", href: b.directionsUrl }]
+          : []),
+      ],
       chips: [CHIPS.menu, CHIPS.order],
     };
 
@@ -180,7 +185,7 @@ export function ruleReply(raw: string): RuleReply {
     };
 
   return {
-    text: "Sorry, I can't answer that. I can only help with Smooth n' Cake flavours, custom cakes, and cake orders.",
+    text: "Sorry, I can't answer that question. Feel free to ask me anything about Smooth n' Cake flavours, customisation, phone/location, or ordering a cake!",
     chips: [CHIPS.menu, CHIPS.order, CHIPS.howto],
   };
 }
