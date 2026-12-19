@@ -12,22 +12,82 @@ import type { CmsSiteContent } from "@/lib/cms/types";
 
 export const LOCAL_CMS_KEY = "snc-cms-published-v1";
 
+function upgradeLegacyCopy(str: string): string {
+  return str
+    .replace(/Signature ice cakes/gi, "Signature Fresh Cream Cakes")
+    .replace(/Ice cake specialists/gi, "Fresh cream specialists")
+    .replace(
+      /Soft, creamy, chilled ice cakes in all your favourite flavours\./gi,
+      "Light, airy sponge layered with silky whipped fresh cream in all your favourite flavours.",
+    )
+    .replace(/Classic ice cake/gi, "Classic Delicious Cake")
+    .replace(/Chilled ice cake/gi, "Chilled Fresh Cream Cake")
+    .replace(/ice cakes/gi, "fresh cream cakes")
+    .replace(/ice cake/gi, "fresh cream cake");
+}
+
 function mergeContent(
   partial: Partial<CmsSiteContent> | null | undefined,
 ): CmsSiteContent {
   if (!partial) return defaultSiteContent;
+  const rawFeatures = partial.features
+    ? {
+        ...defaultSiteContent.features,
+        ...partial.features,
+        items: (partial.features.items ?? defaultSiteContent.features.items).map(
+          (item) => ({
+            title: upgradeLegacyCopy(item.title),
+            body: upgradeLegacyCopy(item.body),
+          }),
+        ),
+      }
+    : defaultSiteContent.features;
+
+  const rawGallery = partial.gallery
+    ? {
+        ...defaultSiteContent.gallery,
+        ...partial.gallery,
+        items: (partial.gallery.items ?? defaultSiteContent.gallery.items).map(
+          (item) => ({
+            ...item,
+            title: upgradeLegacyCopy(item.title),
+            category:
+              item.category === "Ice cakes"
+                ? "Fresh Cream Cakes"
+                : item.category,
+            caption: upgradeLegacyCopy(item.caption),
+          }),
+        ),
+      }
+    : defaultSiteContent.gallery;
+
   return {
     ...defaultSiteContent,
     ...partial,
+    flavoursHeading: partial.flavoursHeading
+      ? upgradeLegacyCopy(partial.flavoursHeading)
+      : defaultSiteContent.flavoursHeading,
     hero: { ...defaultSiteContent.hero, ...partial.hero },
-    features: { ...defaultSiteContent.features, ...partial.features },
+    features: rawFeatures,
     customCakes: { ...defaultSiteContent.customCakes, ...partial.customCakes },
-    gallery: { ...defaultSiteContent.gallery, ...partial.gallery },
-    story: { ...defaultSiteContent.story, ...partial.story },
+    gallery: rawGallery,
+    story: {
+      ...defaultSiteContent.story,
+      ...partial.story,
+      body: partial.story?.body
+        ? upgradeLegacyCopy(partial.story.body)
+        : defaultSiteContent.story.body,
+    },
     promise: { ...defaultSiteContent.promise, ...partial.promise },
     orderGuide: { ...defaultSiteContent.orderGuide, ...partial.orderGuide },
     contact: { ...defaultSiteContent.contact, ...partial.contact },
-    popup: { ...defaultSiteContent.popup, ...partial.popup },
+    popup: {
+      ...defaultSiteContent.popup,
+      ...partial.popup,
+      body: partial.popup?.body
+        ? upgradeLegacyCopy(partial.popup.body)
+        : defaultSiteContent.popup.body,
+    },
     videoShowcase: {
       ...defaultSiteContent.videoShowcase,
       ...partial.videoShowcase,
