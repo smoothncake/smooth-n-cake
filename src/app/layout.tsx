@@ -28,16 +28,18 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description:
-    "Order homemade fresh cream cakes, birthday cakes, wedding cakes & custom theme cakes in Karumandapam, Tiruchirappalli (Trichy). Handbaked fresh daily — order directly on WhatsApp.",
+    "Order homemade fresh cream cakes, birthday cakes, wedding cakes & custom theme cakes in Dheeran Nagar & Karumandapam, Tiruchirappalli (Trichy). Handbaked fresh daily — order directly on WhatsApp.",
   keywords: [
     "Smooth n' Cake",
     "Smooth n cake",
-    "Smooth n Cake Trichy",
+    "Smooth N' Cake Trichy",
+    "Smooth n Karthik",
     "smoothncake.in",
     "cake shop in Trichy",
     "cake shop in Tiruchirappalli",
     "cake shop in Karumandapam",
-    "bakery in Dheeran Nagar",
+    "cake shop in Dheeran Nagar",
+    "bakery in Dheeran Nagar Trichy",
     "fresh cream cakes in Trichy",
     "homemade cakes in Trichy",
     "customised cakes in Trichy",
@@ -60,6 +62,7 @@ export const metadata: Metadata = {
       index: true,
       follow: true,
       "max-image-preview": "large",
+      "max-video-preview": -1,
       "max-snippet": -1,
     },
   },
@@ -70,13 +73,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: `${siteConfig.name} — Fresh Cream Cakes & Customised Cakes in Trichy`,
     description:
-      "Homemade fresh cream cakes and customised celebration cakes in Karumandapam, Tiruchirappalli (Trichy). Handbaked fresh every day.",
+      "Homemade fresh cream cakes and customised celebration cakes in Dheeran Nagar & Karumandapam, Tiruchirappalli (Trichy). Handbaked fresh every day.",
     images: [
       {
         url: "/images/hero/og-cover.jpg",
         width: 1200,
         height: 630,
-        alt: "Smooth n' Cake caramel hazelnut crunch cake",
+        alt: "Smooth n' Cake fresh cream celebration cake",
       },
     ],
   },
@@ -95,14 +98,36 @@ const bakeryJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Bakery",
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      url: `${siteConfig.url}/`,
       name: siteConfig.name,
-      url: siteConfig.url,
+      alternateName: ["Smooth n Cake", "Smooth N' Cake", "smoothncake.in"],
       description: siteConfig.description,
-      image: `${siteConfig.url}/images/hero/og-cover.jpg`,
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "Bakery",
+      "@id": `${siteConfig.url}/#bakery`,
+      name: siteConfig.name,
+      alternateName: [
+        "Smooth n Cake",
+        "Smooth N' Cake",
+        "Smooth and Cake",
+        "Smooth n Karthik",
+      ],
+      url: `${siteConfig.url}/`,
+      logo: `${siteConfig.url}/images/brand/smooth-n-cake-badge.png`,
+      description: siteConfig.description,
+      image: [
+        `${siteConfig.url}/images/hero/og-cover.jpg`,
+        `${siteConfig.url}/images/hero/new-hero.png`,
+        `${siteConfig.url}/images/cakes/chocolate-cake.jpeg`,
+      ],
       telephone: "+918098334222",
       priceRange: "₹₹",
       currenciesAccepted: "INR",
+      paymentAccepted: "Cash, UPI",
       hasMap: siteConfig.contact.mapsUrl,
       areaServed: [
         "Tiruchirappalli",
@@ -130,7 +155,12 @@ const bakeryJsonLd = {
         "Chocolate Cakes",
         "Desserts",
       ],
-      sameAs: [siteConfig.social.instagram].filter(Boolean),
+      sameAs: [
+        siteConfig.social.instagramCanonical,
+        siteConfig.social.justdial,
+        siteConfig.social.facebook,
+        siteConfig.contact.mapsUrl,
+      ].filter(Boolean),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Smooth n' Cake Menu",
@@ -165,10 +195,7 @@ const bakeryJsonLd = {
           },
           {
             "@type": "Offer",
-            itemOffered: {
-              "@type": "MenuItem",
-              name: "Rasamalai Special Cake",
-            },
+            itemOffered: { "@type": "MenuItem", name: "Rasamalai Special Cake" },
           },
           {
             "@type": "Offer",
@@ -196,7 +223,7 @@ const bakeryJsonLd = {
           name: "Does Smooth n' Cake offer Home Delivery and Takeaway?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes, we offer both Home Delivery in Tiruchirappalli and Takeaway from our Karumandapam kitchen.",
+            text: "Yes, we offer both Home Delivery in Tiruchirappalli and Takeaway from our Dheeran Nagar / Karumandapam kitchen.",
           },
         },
         {

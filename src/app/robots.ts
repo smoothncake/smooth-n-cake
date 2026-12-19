@@ -12,6 +12,11 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/api/"],
       },
       {
+        userAgent: ["Googlebot", "Googlebot-Image", "Googlebot-Video", "Bingbot"],
+        allow: "/",
+        disallow: ["/admin", "/api/"],
+      },
+      {
         userAgent: [
           "GPTBot",
           "OAI-SearchBot",
