@@ -90,7 +90,7 @@ export function VideoShowcase() {
                     playsInline
                     disablePictureInPicture
                     controlsList="nodownload noplaybackrate"
-                    preload="metadata"
+                    preload="auto"
                     className="pointer-events-none h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
