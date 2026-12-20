@@ -80,6 +80,15 @@ function mergeContent(
     rawHeroSrc.includes("caramel-hazelnut-crunch-cake") ||
     rawHeroSrc.includes("butterscotch-caramel-cake-hero");
 
+  const realSavedTestimonials = Array.isArray(partial.testimonials)
+    ? partial.testimonials.filter(
+        (t) =>
+          t.quote?.trim() &&
+          t.quote.trim() !==
+            "The butterscotch ice cake was super fresh and everyone loved the design!",
+      )
+    : [];
+
   return {
     ...defaultSiteContent,
     ...partial,
@@ -153,8 +162,8 @@ function mergeContent(
         })
       : defaultSiteContent.cakes,
     testimonials:
-      Array.isArray(partial.testimonials) && partial.testimonials.length > 0
-        ? partial.testimonials
+      realSavedTestimonials.length > 0
+        ? realSavedTestimonials
         : defaultSiteContent.testimonials,
   };
 }
