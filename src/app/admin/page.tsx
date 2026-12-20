@@ -121,6 +121,11 @@ export default function AdminPage() {
             setContent((prev) => ({
               ...prev,
               ...remote,
+              testimonials:
+                Array.isArray(remote.testimonials) &&
+                remote.testimonials.length > 0
+                  ? remote.testimonials
+                  : prev.testimonials,
               videoShowcase: {
                 ...prev.videoShowcase,
                 ...(remote.videoShowcase ?? {}),
@@ -144,6 +149,11 @@ export default function AdminPage() {
           setContent((prev) => ({
             ...prev,
             ...parsed,
+            testimonials:
+              Array.isArray(parsed.testimonials) &&
+              parsed.testimonials.length > 0
+                ? parsed.testimonials
+                : prev.testimonials,
             videoShowcase: {
               ...prev.videoShowcase,
               ...(parsed.videoShowcase ?? {}),

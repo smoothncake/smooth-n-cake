@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${siteConfig.url}/images/cakes/premium-chocolate-truffle.jpeg`,
         `${siteConfig.url}/images/cakes/rasmalai.jpeg`,
         `${siteConfig.url}/images/cakes/kitkat.jpeg`,
+        `${siteConfig.url}/images/cakes/wedding-cake.jpeg`,
+        `${siteConfig.url}/images/cakes/theme-cake.jpeg`,
       ],
       videos: [
         {

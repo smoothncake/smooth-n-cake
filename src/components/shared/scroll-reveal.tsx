@@ -11,11 +11,32 @@ import {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Smooth scroll-triggered entrance with noticeable glide & scale. */
+/** Sleek caramel-to-butterscotch progress ribbon across the top edge as visitors scroll. */
+export function ScrollProgress() {
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  if (reduce) return null;
+
+  return (
+    <motion.div
+      aria-hidden
+      style={{ scaleX, transformOrigin: "0% 50%" }}
+      className="from-caramel via-butterscotch to-gold pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-gradient-to-r"
+    />
+  );
+}
+
+/** Smooth scroll-triggered entrance with soft lift, scale & settle. */
 export function ScrollReveal({
   children,
   delay = 0,
-  y = 48,
+  y = 40,
   x = 0,
   className,
 }: {
@@ -29,10 +50,10 @@ export function ScrollReveal({
 
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y, x, scale: 0.95 }}
+      initial={reduce ? false : { opacity: 0, y, x, scale: 0.96 }}
       whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.8, delay, ease: EASE }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.72, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -59,9 +80,13 @@ export function ScrollDepth({
     damping: 24,
     mass: 0.4,
   });
-  const scale = useTransform(smooth, [0, 1], reduce ? [1, 1] : [0.9, 1]);
-  const y = useTransform(smooth, [0, 1], reduce ? [0, 0] : [40, 0]);
-  const opacity = useTransform(smooth, [0, 0.35, 1], reduce ? [1, 1, 1] : [0.2, 0.85, 1]);
+  const scale = useTransform(smooth, [0, 1], reduce ? [1, 1] : [0.92, 1]);
+  const y = useTransform(smooth, [0, 1], reduce ? [0, 0] : [34, 0]);
+  const opacity = useTransform(
+    smooth,
+    [0, 0.3, 1],
+    reduce ? [1, 1, 1] : [0.25, 0.88, 1],
+  );
 
   return (
     <motion.div

@@ -1,4 +1,9 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 interface Props {
   title: string;
@@ -10,7 +15,7 @@ interface Props {
   className?: string;
 }
 
-/** Script display title and a short intro. */
+/** Creamy Script display title with gentle scroll-triggered entrance and short intro. */
 export function SectionHeading({
   title,
   intro,
@@ -19,8 +24,14 @@ export function SectionHeading({
   id,
   className,
 }: Props) {
+  const reduce = useReducedMotion();
+
   return (
-    <div
+    <motion.div
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.65, ease: EASE }}
       className={cn(
         align === "center" ? "mx-auto text-center" : "",
         "max-w-3xl",
@@ -39,13 +50,13 @@ export function SectionHeading({
       {intro && (
         <p
           className={cn(
-            "mt-4 text-[17px] leading-relaxed",
+            "mt-3.5 text-[16.5px] leading-relaxed",
             tone === "dark" ? "text-latte" : "text-cocoa-soft",
           )}
         >
           {intro}
         </p>
       )}
-    </div>
+    </motion.div>
   );
 }

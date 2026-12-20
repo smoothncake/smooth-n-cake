@@ -97,18 +97,18 @@ export const img = {
     1600,
     1600,
   ),
-  weddingRoses: ph(
-    "wedding-four-tier-roses.jpg",
-    "Four-tier white wedding cake decorated with red roses",
-    1600,
-    2400,
-  ),
-  themeCamping: ph(
-    "theme-camping-cake.jpg",
-    "Chocolate theme cake decorated as a camping scene with tents and trees",
-    1600,
-    1060,
-  ),
+  weddingRoses: {
+    src: "/images/cakes/wedding-cake.jpeg",
+    alt: "Two-tier white fresh cream wedding cake adorned with cascading red and white roses and gold trim",
+    width: 1200,
+    height: 1200,
+  },
+  themeCamping: {
+    src: "/images/cakes/theme-cake.jpeg",
+    alt: "Custom two-tier jungle safari theme birthday cake with handcrafted fondant animals",
+    width: 1200,
+    height: 1260,
+  },
   kidsSprinkles: ph(
     "kids-sprinkle-cake.jpg",
     "Bright pink and purple cake covered in rainbow sprinkles",

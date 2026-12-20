@@ -12,6 +12,11 @@ import type { CmsSiteContent } from "@/lib/cms/types";
 
 export const LOCAL_CMS_KEY = "snc-cms-published-v1";
 
+const UPGRADED_CUSTOM_CAKE_IMAGES: Record<string, string> = {
+  "wedding-four-tier-roses.jpg": "/images/cakes/wedding-cake.jpeg",
+  "theme-camping-cake.jpg": "/images/cakes/theme-cake.jpeg",
+};
+
 const UPGRADED_CAKE_IMAGES: Record<string, string> = {
   "triple-layer": "/images/cakes/customized-triple-layer-cake.jpeg",
   "chocolate-cake": "/images/cakes/chocolate-cake.jpeg",
@@ -87,7 +92,18 @@ function mergeContent(
       imageSrc: isOldDefaultHero ? defaultSiteContent.hero.imageSrc : rawHeroSrc,
     },
     features: rawFeatures,
-    customCakes: { ...defaultSiteContent.customCakes, ...partial.customCakes },
+    customCakes: {
+      ...defaultSiteContent.customCakes,
+      ...partial.customCakes,
+      items: (
+        partial.customCakes?.items ?? defaultSiteContent.customCakes.items
+      ).map((item) => {
+        const matched = Object.entries(UPGRADED_CUSTOM_CAKE_IMAGES).find(
+          ([oldFile]) => item.imageSrc?.includes(oldFile),
+        );
+        return matched ? { ...item, imageSrc: matched[1] } : item;
+      }),
+    },
     gallery: rawGallery,
     story: {
       ...defaultSiteContent.story,
@@ -136,9 +152,10 @@ function mergeContent(
           };
         })
       : defaultSiteContent.cakes,
-    testimonials: Array.isArray(partial.testimonials)
-      ? partial.testimonials
-      : defaultSiteContent.testimonials,
+    testimonials:
+      Array.isArray(partial.testimonials) && partial.testimonials.length > 0
+        ? partial.testimonials
+        : defaultSiteContent.testimonials,
   };
 }
 

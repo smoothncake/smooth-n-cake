@@ -140,7 +140,40 @@ export const defaultSiteContent: CmsSiteContent = {
     imageAlt: c.image.alt,
     featured: Boolean(c.featured),
   })),
-  testimonials: [],
+  testimonials: [
+    {
+      id: "t1",
+      author: "Nirav's Family",
+      occasion: "Two-Tier Butterscotch Birthday Cake",
+      quote:
+        "The butterscotch cake was absolutely delicious! The taste was amazing, fresh, and perfectly sweet. Everyone loved it, and it made the birthday even more special. Thank you so much!",
+      rating: 5,
+    },
+    {
+      id: "t2",
+      author: "Raja Sudhakar",
+      occasion: "Rainbow Birthday Cake",
+      quote:
+        "The cake was so delicious. Everyone liked the Rainbow Cake. The taste was really good and yummy. Thank you for your wonderful preparation!",
+      rating: 5,
+    },
+    {
+      id: "t3",
+      author: "Happy Customer",
+      occasion: "Custom Floral Celebration Cake",
+      quote:
+        "The cake was absolutely delicious and incredibly moist! It was so tasty and fresh, there wasn't a single crumb left. Thank you so much!",
+      rating: 5,
+    },
+    {
+      id: "t4",
+      author: "Happy Customer",
+      occasion: "Three-Tier Celebration Cake",
+      quote:
+        "The cake was really very tasty, everyone who tasted it said it was very good. Thank you!",
+      rating: 5,
+    },
+  ],
   popup: {
     enabled: false,
     badge: "Special Offer",
