@@ -26,10 +26,16 @@ export function ChatLauncher() {
   const hintKey = `${chat.id}-chat-hint`;
 
   useEffect(() => {
-    const t = sessionStorage.getItem(hintKey)
-      ? 0
-      : window.setTimeout(() => setHint(true), 6000);
-    return () => window.clearTimeout(t);
+    if (sessionStorage.getItem(hintKey)) return;
+    const showTimer = window.setTimeout(() => setHint(true), 5000);
+    const hideTimer = window.setTimeout(() => {
+      setHint(false);
+      sessionStorage.setItem(hintKey, "1");
+    }, 10500);
+    return () => {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+    };
   }, [hintKey]);
 
   useEffect(() => {
@@ -68,13 +74,26 @@ export function ChatLauncher() {
         className={`fixed right-4 bottom-4 z-[65] flex flex-col items-center gap-3 md:right-6 md:bottom-6 ${open ? "max-sm:hidden" : ""}`}
       >
         {hint && !open && (
-          <button
-            type="button"
-            onClick={toggle}
-            className="chat-pop text-chat-text absolute right-16 bottom-16 w-max max-w-[230px] rounded-2xl rounded-br-md bg-white px-4 py-2.5 text-left text-[0.9rem] leading-snug font-semibold shadow-[0_14px_30px_-12px_rgba(0,0,0,.45)]"
-          >
-            {chat.texts.launcherHint}
-          </button>
+          <div className="chat-pop absolute right-16 bottom-16 flex w-max max-w-[215px] items-center gap-2 rounded-2xl rounded-br-md bg-white px-3.5 py-2 shadow-[0_14px_30px_-12px_rgba(0,0,0,.45)]">
+            <button
+              type="button"
+              onClick={toggle}
+              className="text-chat-text text-left text-[0.82rem] leading-snug font-semibold"
+            >
+              {chat.texts.launcherHint}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setHint(false);
+                sessionStorage.setItem(hintKey, "1");
+              }}
+              aria-label="Dismiss chat hint"
+              className="text-cocoa-soft hover:text-cocoa -mr-1 grid size-5 shrink-0 place-items-center rounded-full text-[13px] font-bold"
+            >
+              ×
+            </button>
+          </div>
         )}
 
         {/* Animating Logo Chatbot Button */}
