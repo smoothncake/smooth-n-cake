@@ -133,6 +133,11 @@ function mergeContent(
         partial.contact?.address?.trim() || defaultSiteContent.contact.address,
       phone:
         partial.contact?.phone?.trim() || defaultSiteContent.contact.phone,
+      instagram:
+        !partial.contact?.instagram?.trim() ||
+        partial.contact.instagram.includes("smoothnkarthik")
+          ? defaultSiteContent.contact.instagram
+          : partial.contact.instagram,
     },
     popup: {
       ...defaultSiteContent.popup,

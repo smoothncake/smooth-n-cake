@@ -16,8 +16,8 @@ const CARD_ACCENTS = [
 ] as const;
 
 /**
- * Creative bakery note cards for customer reviews (text-only, no images)
- * with playful alternating tilt, golden top ribbon & staggered scroll entrances.
+ * Creative bakery note cards for customer reviews (text-only, no images):
+ * compact 2x2 grid on mobile to avoid excess scroll, 4-col grid on desktop.
  */
 export function Testimonials() {
   const { testimonials } = useSiteContent();
@@ -29,7 +29,7 @@ export function Testimonials() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-title"
-      className="bg-vanilla/55 overflow-x-clip px-5 py-14 md:px-10 md:py-18"
+      className="bg-vanilla/55 overflow-x-clip px-4 py-12 sm:px-5 md:px-10 md:py-16"
     >
       <div className="mx-auto max-w-[1240px]">
         <SectionHeading
@@ -38,53 +38,53 @@ export function Testimonials() {
           intro="Real WhatsApp reviews from celebrations we've baked for."
         />
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {testimonials.map((item, idx) => (
             <motion.article
               key={item.id}
-              initial={reduce ? false : { opacity: 0, y: 36, scale: 0.95 }}
+              initial={reduce ? false : { opacity: 0, y: 28, scale: 0.96 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.12 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{
-                duration: 0.65,
-                delay: idx * 0.1,
+                duration: 0.6,
+                delay: idx * 0.08,
                 ease: EASE,
               }}
               className={cn(
-                "ring-cocoa/10 relative flex flex-col justify-between rounded-[26px] border-t-4 p-6 shadow-[0_26px_55px_-34px_rgba(42,26,16,0.38)] ring-1 transition-all duration-500 hover:z-10 hover:-translate-y-2 hover:rotate-0 hover:shadow-[0_36px_70px_-30px_rgba(42,26,16,0.45)]",
+                "ring-cocoa/10 relative flex flex-col justify-between rounded-[20px] border-t-4 p-3.5 shadow-[0_22px_48px_-32px_rgba(42,26,16,0.36)] ring-1 transition-all duration-500 hover:z-10 hover:-translate-y-1.5 hover:rotate-0 hover:shadow-[0_32px_64px_-28px_rgba(42,26,16,0.45)] sm:rounded-[26px] sm:p-6",
                 CARD_ACCENTS[idx % CARD_ACCENTS.length],
               )}
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="bg-butterscotch/18 text-caramel-deep inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-bold">
-                    <Star className="fill-butterscotch text-butterscotch size-3.5" />
+                <div className="flex items-center justify-between gap-1.5">
+                  <span className="bg-butterscotch/18 text-caramel-deep inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-bold sm:px-2.5 sm:py-1 sm:text-[11.5px]">
+                    <Star className="fill-butterscotch text-butterscotch size-3 sm:size-3.5" />
                     {item.rating}.0
                   </span>
-                  <span className="bg-vanilla text-caramel grid size-9 place-items-center rounded-full">
-                    <Quote className="size-4" aria-hidden />
+                  <span className="bg-vanilla text-caramel grid size-7 place-items-center rounded-full sm:size-9">
+                    <Quote className="size-3.5 sm:size-4" aria-hidden />
                   </span>
                 </div>
 
-                <blockquote className="text-cocoa mt-4 text-[15px] leading-relaxed font-medium">
+                <blockquote className="text-cocoa mt-3 text-[12.5px] leading-relaxed font-medium sm:mt-4 sm:text-[14.5px]">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
               </div>
 
-              <div className="border-cocoa/10 mt-6 flex items-end justify-between gap-2 border-t border-dashed pt-4">
+              <div className="border-cocoa/10 mt-4 flex flex-col gap-1.5 border-t border-dashed pt-3 sm:mt-6 sm:flex-row sm:items-end sm:justify-between sm:pt-4">
                 <div className="min-w-0">
-                  <p className="font-sans text-cocoa truncate text-[15px] font-bold">
+                  <p className="font-sans text-cocoa truncate text-[13px] font-bold sm:text-[15px]">
                     {item.author}
                   </p>
                   {item.occasion && (
-                    <p className="text-caramel mt-0.5 text-[12px] font-semibold">
+                    <p className="text-caramel mt-0.5 truncate text-[11px] font-semibold sm:text-[12px]">
                       {item.occasion}
                     </p>
                   )}
                 </div>
                 <span
                   title="Verified WhatsApp Review"
-                  className="text-[#1f9d55] inline-flex shrink-0 items-center gap-1 rounded-full bg-[#1f9d55]/10 px-2 py-0.5 text-[10.5px] font-bold"
+                  className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-[#1f9d55]/10 px-2 py-0.5 text-[10px] font-bold text-[#1f9d55] sm:text-[10.5px]"
                 >
                   <MessageCircleHeart className="size-3" />
                   Verified

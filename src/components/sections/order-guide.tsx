@@ -17,6 +17,8 @@ import { WhatsAppIcon } from "@/components/shared/social-icons";
 import { openChat } from "@/lib/chat-events";
 import { cn } from "@/lib/utils";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 const assistantSteps = [
   {
     icon: Cake,
@@ -27,9 +29,9 @@ const assistantSteps = [
   },
   {
     icon: CalendarClock,
-    title: "Share quantity & date",
-    subtitle: "Step 2 · Weight & timing",
-    body: "Tell the assistant how many kg you need and when your celebration is.",
+    title: "Share size, date & delivery",
+    subtitle: "Step 2 · Delivery or Takeaway",
+    body: "Tell the assistant weight, date, and choose Home Delivery or Takeaway.",
     tone: "bg-cocoa text-cream",
   },
   {
@@ -44,11 +46,11 @@ const assistantSteps = [
     title: "Send on WhatsApp",
     subtitle: "Step 4 · Ready-to-send draft",
     body: "Your assistant drafts the complete order message—tap once to send it.",
-    tone: "bg-[#1f9d55] text-white",
+    tone: "bg-[#1f9d55] text-white ring-4 ring-[#1f9d55]/20",
   },
 ];
 
-/** Order your cake: subtle cake backdrop with a compact icon-stepper card. */
+/** Order your cake: animated vertical progress stepper & Google Maps direction badge. */
 export function OrderGuide() {
   const { orderGuide } = useSiteContent();
   const reduce = useReducedMotion();
@@ -59,15 +61,15 @@ export function OrderGuide() {
       aria-labelledby="order-title"
       className="bg-toffee/55 relative scroll-mt-10 overflow-hidden px-5 py-12 md:px-10 md:py-16"
     >
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-        <ScrollReveal x={-36} y={0}>
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <ScrollReveal x={-32} y={0}>
           <SectionHeading
             id="order-title"
             align="left"
             title={orderGuide.title}
             intro={orderGuide.intro}
           />
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={() => openChat()}
@@ -90,32 +92,64 @@ export function OrderGuide() {
           </div>
         </ScrollReveal>
 
-        <ScrollReveal x={36} y={0} delay={0.1} className="ring-cocoa/[0.08] rounded-[28px] bg-white/95 p-6 shadow-[0_32px_70px_-40px_rgba(42,26,16,0.42)] ring-1 backdrop-blur-sm sm:p-8">
+        <ScrollReveal
+          x={32}
+          y={0}
+          delay={0.08}
+          className="ring-cocoa/[0.08] rounded-[28px] bg-white/95 p-6 shadow-[0_32px_70px_-40px_rgba(42,26,16,0.42)] ring-1 backdrop-blur-sm sm:p-8"
+        >
           <p className="font-display text-cocoa text-[1.45rem] font-semibold">
             How the assistant works
           </p>
-          <ol className="relative mt-6 space-y-6 before:bg-cocoa/12 before:absolute before:top-5 before:bottom-5 before:left-[21px] before:w-[2px]">
+          <ol className="relative mt-6 space-y-5">
+            {/* Animated golden connector line between steps */}
+            <span
+              aria-hidden
+              className="bg-cocoa/10 absolute top-5 bottom-5 left-[21px] w-[2px] overflow-hidden"
+            >
+              <motion.span
+                initial={reduce ? false : { scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 1.0, ease: EASE }}
+                style={{ transformOrigin: "top" }}
+                className="from-cocoa via-butterscotch block h-full w-full bg-gradient-to-b to-[#1f9d55]"
+              />
+            </span>
+
             {assistantSteps.map((step, i) => (
               <motion.li
                 key={step.title}
-                initial={reduce ? false : { opacity: 0, x: 14 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
+                initial={
+                  reduce ? false : { opacity: 0, x: 24, scale: 0.96 }
+                }
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.45,
-                  delay: i * 0.07,
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: 0.55,
+                  delay: i * 0.14,
+                  ease: EASE,
                 }}
-                className="relative flex items-start gap-4"
+                className="hover:bg-sugar/85 group relative -mx-2 flex items-start gap-4 rounded-2xl p-2 transition-all duration-300 hover:translate-x-1"
               >
-                <span
+                <motion.span
+                  initial={reduce ? false : { scale: 0.65, rotate: -10 }}
+                  whileInView={{ scale: 1, rotate: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: i * 0.14 + 0.08,
+                    type: "spring",
+                    stiffness: 240,
+                    damping: 18,
+                  }}
                   className={cn(
-                    "relative z-10 grid size-11 shrink-0 place-items-center rounded-full shadow-sm",
+                    "relative z-10 grid size-11 shrink-0 place-items-center rounded-full shadow-sm transition-transform duration-300 group-hover:scale-110",
                     step.tone,
                   )}
                 >
                   <step.icon className="size-5" />
-                </span>
+                </motion.span>
                 <div className="min-w-0 pt-0.5">
                   <div className="flex flex-wrap items-baseline gap-x-2.5">
                     <h3 className="text-cocoa text-[15.5px] font-bold">

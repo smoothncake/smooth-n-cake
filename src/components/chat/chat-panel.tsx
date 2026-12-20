@@ -16,6 +16,7 @@ import { guidedSteps } from "@/lib/chat/guided";
 import {
   CHIPS,
   INSTANT,
+  OFF_TOPIC_RE,
   ruleReply,
   welcome,
   type RuleReply,
@@ -380,6 +381,15 @@ export default function ChatPanel({
     add({ role: "user", text: q });
     const settle = startThinking();
     setBusy(true);
+
+    // Reject off-topic / personal queries even if inside a guided order
+    if (OFF_TOPIC_RE.test(q)) {
+      const r = ruleReply(q);
+      await settle(r.text);
+      setBusy(false);
+      add({ role: "assistant", ...r });
+      return;
+    }
 
     // offline order flow in progress: this message answers the current question
     if (guided) {

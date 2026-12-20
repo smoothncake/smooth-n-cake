@@ -49,7 +49,7 @@ export const menuText = () =>
     .filter(Boolean)
     .join("\n\n")}\n\n${chat.texts.menuOutro}`;
 
-const OFF_TOPIC_RE =
+export const OFF_TOPIC_RE =
   /\b(salary|income|revenue|profit|personal|private|owner|age|married|wife|husband|family|girlfriend|boyfriend|password|passcode|otp|bank|account|aadhar|pan card|api key|secret|code|python|javascript|java|html|politics|election|president|prime minister|crypto|bitcoin|stock|weather|news|movie|song|joke|homework|essay|math|calculate)\b/i;
 
 export function ruleReply(raw: string): RuleReply {
@@ -107,12 +107,20 @@ export function ruleReply(raw: string): RuleReply {
       chips: welcome.chips,
     };
 
+  if (has(s, "phone", "call", "number", "contact", "whatsapp", "instagram"))
+    return ruleReply(CHIPS.contact);
+
   if (has(s, "address", "where", "location", "direction", "map", "reach")) {
     return b.address
       ? {
-          text: `You'll find us at ${b.address}. Tap below for directions.`,
-          links: [{ label: "Open Google Maps", href: b.directionsUrl }],
-          chips: [CHIPS.menu],
+          text: `You'll find us at ${b.address}.${b.phoneDisplay ? ` Call or WhatsApp us on **${b.phoneDisplay}**.` : ""} Tap below for directions.`,
+          links: [
+            ...(b.directionsUrl
+              ? [{ label: "Open Google Maps", href: b.directionsUrl }]
+              : []),
+            ...whatsappLink(),
+          ],
+          chips: [CHIPS.menu, CHIPS.order],
         }
       : {
           text: `Our address isn't on the website yet. Message the bakery on WhatsApp${contactSuffix()} and they'll share pickup details.`,
@@ -130,9 +138,6 @@ export function ruleReply(raw: string): RuleReply {
           chips: [CHIPS.menu, CHIPS.order],
         };
   }
-
-  if (has(s, "phone", "call", "number", "contact", "whatsapp", "instagram"))
-    return ruleReply(CHIPS.contact);
 
   for (const q of chat.quickAnswers)
     if (has(s, ...q.match))

@@ -45,12 +45,31 @@ const KEYS = {
   openrouter: "openrouter_api_key",
 } as const;
 
+const ALLOWED_UPLOAD_TYPES = new Set([
+  "image/webp",
+  "image/jpeg",
+  "image/png",
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+]);
+
+function timingSafeEqual(a: string, b: string): boolean {
+  const maxLen = Math.max(a.length, b.length);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json",
       "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
     },
   });
 }
@@ -106,6 +125,8 @@ const worker = {
               "Content-Type":
                 obj.httpMetadata?.contentType || "application/octet-stream",
               "Cache-Control": "public, max-age=31536000, immutable",
+              "X-Content-Type-Options": "nosniff",
+              "Content-Security-Policy": "default-src 'none'; img-src 'self'; media-src 'self'",
             },
           });
         }
@@ -121,6 +142,8 @@ const worker = {
               "Content-Type":
                 item.metadata?.contentType || "application/octet-stream",
               "Cache-Control": "public, max-age=31536000, immutable",
+              "X-Content-Type-Options": "nosniff",
+              "Content-Security-Policy": "default-src 'none'; img-src 'self'; media-src 'self'",
             },
           });
         }
@@ -147,17 +170,17 @@ const worker = {
         passcode?: string;
       };
       const expected = await getExpectedPasscode(env);
-      if (body.passcode !== expected) {
+      if (!timingSafeEqual(body.passcode ?? "", expected)) {
         return json({ ok: false }, 401);
       }
       return json({ ok: true });
     }
 
-    // 4. Admin API key & R2 status
+    // 4. Admin API key & storage status
     if (url.pathname === "/api/admin/settings" && request.method === "GET") {
       const code = request.headers.get("x-admin-passcode") ?? "";
       const expected = await getExpectedPasscode(env);
-      if (code !== expected) return json({ ok: false }, 401);
+      if (!timingSafeEqual(code, expected)) return json({ ok: false }, 401);
 
       const kvGroq = env.SITE_KV ? await env.SITE_KV.get(KEYS.groq) : null;
       const kvOr = env.SITE_KV ? await env.SITE_KV.get(KEYS.openrouter) : null;
@@ -172,13 +195,27 @@ const worker = {
     if (url.pathname === "/api/admin/upload" && request.method === "POST") {
       const code = request.headers.get("x-admin-passcode") ?? "";
       const expected = await getExpectedPasscode(env);
-      if (code !== expected) return json({ ok: false, error: "Unauthorized" }, 401);
+      if (!timingSafeEqual(code, expected)) {
+        return json({ ok: false, error: "Unauthorized" }, 401);
+      }
       if (!env.MEDIA_BUCKET && !env.SITE_KV) {
         return json({ ok: false, error: "Storage not connected" }, 503);
       }
 
-      const contentType =
-        request.headers.get("content-type") || "application/octet-stream";
+      const rawType = (request.headers.get("content-type") || "")
+        .split(";")[0]
+        .trim()
+        .toLowerCase();
+      if (!ALLOWED_UPLOAD_TYPES.has(rawType)) {
+        return json(
+          {
+            ok: false,
+            error: "Unsupported file type. Upload WebP, JPEG, PNG, MP4, or WebM.",
+          },
+          415,
+        );
+      }
+      const contentType = rawType;
       const rawName = request.headers.get("x-filename") || "upload";
       const safeName = rawName.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-60);
       const key = `${Date.now()}-${safeName}`;
@@ -213,7 +250,7 @@ const worker = {
         newPasscode?: string;
       };
       const expected = await getExpectedPasscode(env);
-      if (body.passcode !== expected) {
+      if (!timingSafeEqual(body.passcode ?? "", expected)) {
         return json({ ok: false, error: "Unauthorized" }, 401);
       }
       if (!env.SITE_KV) {
@@ -222,8 +259,15 @@ const worker = {
           503,
         );
       }
-      if (body.content) {
-        await env.SITE_KV.put(KEYS.content, JSON.stringify(body.content));
+      if (body.content !== undefined) {
+        if (typeof body.content !== "object" || body.content === null || Array.isArray(body.content)) {
+          return json({ ok: false, error: "Invalid content payload" }, 400);
+        }
+        const serialized = JSON.stringify(body.content);
+        if (serialized.length > 5 * 1024 * 1024) {
+          return json({ ok: false, error: "Content payload too large" }, 413);
+        }
+        await env.SITE_KV.put(KEYS.content, serialized);
       }
       if (body.groqApiKey) {
         await env.SITE_KV.put(KEYS.groq, body.groqApiKey);

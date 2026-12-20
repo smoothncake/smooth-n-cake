@@ -17,12 +17,12 @@ export const siteConfig = {
     email: "" as string,
   },
   social: {
-    instagram:
-      "https://www.instagram.com/smoothnkarthik?utm_source=qr&bqrl=MW0ybHJhb3F3c2Rsdw==" as string,
-    instagramCanonical: "https://www.instagram.com/smoothnkarthik" as string,
+    instagram: "https://www.instagram.com/smooth_n_cake_official/" as string,
+    instagramCanonical:
+      "https://www.instagram.com/smooth_n_cake_official/" as string,
     justdial:
       "https://www.justdial.com/trichy/smooth-n-cake-dheeran-nagar/0431PX431-X431-230328204715-T6L3_BZDET" as string,
-    facebook: "" as string,
+    facebook: "https://www.facebook.com/smoothncake/" as string,
     youtube: "" as string,
   },
 };

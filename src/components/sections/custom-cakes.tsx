@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -10,6 +10,7 @@ import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { OrderLink } from "@/components/shared/order-link";
 import { primaryCta } from "@/components/shared/buttons";
 import type { CmsCustomCakeItem } from "@/lib/cms/types";
+import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -61,6 +62,7 @@ export function CustomCakes() {
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
   const reduce = useReducedMotion();
+  const touchStartX = useRef<number | null>(null);
 
   if (!slides.length) return null;
 
@@ -69,6 +71,11 @@ export function CustomCakes() {
   const go = (d: number) => {
     setDir(d);
     setIndex((i) => wrap(i + d));
+  };
+  const jumpTo = (target: number) => {
+    if (target === safeIndex) return;
+    setDir(target > safeIndex ? 1 : -1);
+    setIndex(target);
   };
   const current = slides[safeIndex];
 
@@ -85,12 +92,40 @@ export function CustomCakes() {
           intro={customCakes.intro}
         />
 
-        <div className="mt-8 flex items-center justify-center gap-4 md:gap-10">
+        {/* Quick occasion pills so mobile & desktop users can tap directly to any style */}
+        <div
+          role="tablist"
+          aria-label="Custom cake occasions"
+          className="mt-6 flex flex-wrap justify-center gap-2"
+        >
+          {slides.map((s, i) => {
+            const active = i === safeIndex;
+            return (
+              <button
+                key={`${s.name}-${i}`}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => jumpTo(i)}
+                className={cn(
+                  "min-h-9 rounded-full px-3.5 text-[13px] font-semibold transition-all duration-300",
+                  active
+                    ? "bg-cocoa text-cream shadow-[0_8px_20px_-10px_rgba(42,26,16,0.6)]"
+                    : "bg-vanilla text-cocoa hover:bg-toffee",
+                )}
+              >
+                {s.name}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-8 flex items-center justify-center gap-2 sm:gap-4 md:gap-10">
           <button
             type="button"
             aria-label="Previous design"
             onClick={() => go(-1)}
-            className="text-cocoa/60 hover:text-caramel grid size-12 shrink-0 place-items-center transition-colors"
+            className="text-cocoa/70 hover:text-caramel hidden size-11 shrink-0 place-items-center transition-colors md:grid"
           >
             <ChevronLeft className="size-10" strokeWidth={1.2} />
           </button>
@@ -101,8 +136,21 @@ export function CustomCakes() {
             onClick={() => go(-1)}
           />
 
-          <div className="w-full max-w-[420px] shrink-0">
-            <div className="bg-vanilla relative aspect-[4/5] overflow-hidden rounded-[28px] shadow-[0_40px_70px_-36px_rgba(42,26,16,0.55)]">
+          <div className="min-w-0 flex-1 max-w-[420px]">
+            <div
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null) return;
+                const dx =
+                  (e.changedTouches[0]?.clientX ?? touchStartX.current) -
+                  touchStartX.current;
+                touchStartX.current = null;
+                if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+              }}
+              className="bg-vanilla relative aspect-[4/5] touch-pan-y overflow-hidden rounded-[28px] shadow-[0_40px_70px_-36px_rgba(42,26,16,0.55)]"
+            >
               <AnimatePresence initial={false} custom={dir} mode="popLayout">
                 <motion.div
                   key={current.name}
@@ -125,12 +173,31 @@ export function CustomCakes() {
                     src={current.imageSrc}
                     alt={current.imageAlt || current.name}
                     fill
-                    sizes="(min-width: 768px) 420px, 80vw"
+                    sizes="(min-width: 768px) 420px, 90vw"
                     className="object-cover"
                   />
                 </motion.div>
               </AnimatePresence>
+
+              {/* Mobile-friendly overlaid prev/next buttons inside the card frame */}
+              <button
+                type="button"
+                aria-label="Previous custom cake"
+                onClick={() => go(-1)}
+                className="bg-ink/70 text-cream hover:bg-ink absolute top-1/2 left-2.5 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full backdrop-blur-xs transition-transform active:scale-95 md:hidden"
+              >
+                <ChevronLeft className="size-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next custom cake"
+                onClick={() => go(1)}
+                className="bg-ink/70 text-cream hover:bg-ink absolute top-1/2 right-2.5 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full backdrop-blur-xs transition-transform active:scale-95 md:hidden"
+              >
+                <ChevronRight className="size-5" />
+              </button>
             </div>
+
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={current.name}
@@ -138,9 +205,9 @@ export function CustomCakes() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.35 }}
-                className="mt-7 text-center"
+                className="mt-6 text-center"
               >
-                <h3 className="font-display text-cocoa text-[2.5rem] leading-tight">
+                <h3 className="font-display text-cocoa text-[2rem] leading-tight sm:text-[2.35rem]">
                   {current.name}
                 </h3>
                 <p className="text-cocoa-soft mt-1 text-[15px]">
@@ -148,7 +215,7 @@ export function CustomCakes() {
                 </p>
               </motion.div>
             </AnimatePresence>
-            <div className="mt-6 flex justify-center">
+            <div className="mt-5 flex justify-center">
               <OrderLink
                 details={{
                   occasion: current.occasion,
@@ -171,7 +238,7 @@ export function CustomCakes() {
             type="button"
             aria-label="Next design"
             onClick={() => go(1)}
-            className="text-cocoa/60 hover:text-caramel grid size-12 shrink-0 place-items-center transition-colors"
+            className="text-cocoa/70 hover:text-caramel hidden size-11 shrink-0 place-items-center transition-colors md:grid"
           >
             <ChevronRight className="size-10" strokeWidth={1.2} />
           </button>

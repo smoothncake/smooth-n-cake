@@ -5,9 +5,14 @@ import { siteConfig } from "@/config/site";
 import { useSiteContent } from "@/lib/cms/store";
 import { BrandBadge } from "@/components/shared/brand-badge";
 import { Wordmark } from "@/components/shared/wordmark";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  WhatsAppIcon,
+} from "@/components/shared/social-icons";
 import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/whatsapp";
 
-/** Compact dark 3-column footer that stays short and readable on mobile. */
+/** Compact dark 3-column footer with Instagram & WhatsApp links at bottom. */
 export function SiteFooter() {
   const { contact } = useSiteContent();
   const { address, phone, email, instagram, whatsappNumber: rawWa } = contact;
@@ -17,6 +22,7 @@ export function SiteFooter() {
     : buildWhatsAppUrl();
   const whatsappNumber =
     formatWhatsAppNumber(rawWa) ?? formatWhatsAppNumber();
+  const instagramUrl = instagram || siteConfig.social.instagram;
 
   return (
     <footer className="bg-ink text-cream border-cream/10 border-t">
@@ -82,21 +88,36 @@ export function SiteFooter() {
                     href={whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-latte hover:text-cream"
+                    className="text-latte hover:text-cream inline-flex items-center gap-1.5"
                   >
-                    WhatsApp
+                    <WhatsAppIcon className="size-3.5 text-[#3ccf7a]" />
+                    <span>WhatsApp</span>
                   </a>
                 </li>
               )}
-              {instagram && (
+              {instagramUrl && (
                 <li>
                   <a
-                    href={instagram}
+                    href={instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-latte hover:text-cream"
+                    className="text-latte hover:text-cream inline-flex items-center gap-1.5"
                   >
-                    Instagram
+                    <InstagramIcon className="text-butterscotch size-3.5" />
+                    <span>Instagram</span>
+                  </a>
+                </li>
+              )}
+              {siteConfig.social.facebook && (
+                <li>
+                  <a
+                    href={siteConfig.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-latte hover:text-cream inline-flex items-center gap-1.5"
+                  >
+                    <FacebookIcon className="text-butterscotch size-3.5" />
+                    <span>Facebook</span>
                   </a>
                 </li>
               )}
@@ -155,11 +176,51 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Bottom copyright strip */}
-      <div className="bg-espresso border-cream/10 border-t px-5 pt-4 pb-24 text-center sm:pb-5">
-        <p className="text-latte/75 text-[12.5px]">
-          © {siteConfig.name}. All rights reserved.
-        </p>
+      {/* Bottom copyright & social bar */}
+      <div className="bg-espresso border-cream/10 border-t px-5 pt-4 pb-24 sm:pb-5">
+        <div className="mx-auto flex max-w-[1180px] flex-col items-center justify-between gap-3 sm:flex-row">
+          <p className="text-latte/75 text-[12.5px]">
+            © {siteConfig.name}. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {instagramUrl && (
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="Follow Smooth n' Cake on Instagram"
+                className="border-cream/15 bg-roast text-cream hover:border-butterscotch hover:text-butterscotch inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors"
+              >
+                <InstagramIcon className="text-butterscotch size-4" />
+                <span>@smooth_n_cake_official</span>
+              </a>
+            )}
+            {siteConfig.social.facebook && (
+              <a
+                href={siteConfig.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label="Follow Smooth n' Cake on Facebook"
+                className="border-cream/15 bg-roast text-cream hover:border-butterscotch hover:text-butterscotch inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors"
+              >
+                <FacebookIcon className="text-butterscotch size-4" />
+                <span>Facebook</span>
+              </a>
+            )}
+            {whatsapp && (
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Order from Smooth n' Cake on WhatsApp"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#1f9d55]/15 px-3.5 py-1.5 text-[12.5px] font-semibold text-[#5ee694] transition-colors hover:bg-[#1f9d55]/25"
+              >
+                <WhatsAppIcon className="size-4" />
+                <span>WhatsApp Order</span>
+              </a>
+            )}
+          </div>
+        </div>
       </div>
     </footer>
   );
