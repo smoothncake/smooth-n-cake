@@ -14,7 +14,10 @@ export const LOCAL_CMS_KEY = "snc-cms-published-v1";
 
 const UPGRADED_CUSTOM_CAKE_IMAGES: Record<string, string> = {
   "wedding-four-tier-roses.jpg": "/images/cakes/wedding-cake.jpeg",
+  "red-velvet-birthday-cake.jpg": "/images/cakes/birthday-cakes.jpg",
   "theme-camping-cake.jpg": "/images/cakes/theme-cake.jpeg",
+  "kids-sprinkle-cake.jpg": "/images/cakes/kids-party-cake.jpg",
+  "berry-tiered-cake.jpg": "/images/cakes/anniversary-cake.jpg",
 };
 
 const UPGRADED_CAKE_IMAGES: Record<string, string> = {
@@ -144,7 +147,15 @@ function mergeContent(
       items:
         Array.isArray(partial.videoShowcase?.items) &&
         partial.videoShowcase.items.length
-          ? partial.videoShowcase.items
+          ? partial.videoShowcase.items.map((v, i) => ({
+              ...v,
+              videoSrc:
+                v.videoSrc === "/videos/featured-cake-2.mp4" || (i === 1 && !v.videoSrc)
+                  ? "/videos/video-2.mp4"
+                  : v.videoSrc === "/videos/featured-cake-3.mp4" || (i === 2 && !v.videoSrc)
+                    ? "/videos/video-3.mp4"
+                    : v.videoSrc,
+            }))
           : defaultSiteContent.videoShowcase.items,
     },
     cakes: Array.isArray(partial.cakes)

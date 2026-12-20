@@ -22,7 +22,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${siteConfig.url}/images/cakes/rasmalai.jpeg`,
         `${siteConfig.url}/images/cakes/kitkat.jpeg`,
         `${siteConfig.url}/images/cakes/wedding-cake.jpeg`,
+        `${siteConfig.url}/images/cakes/birthday-cakes.jpg`,
         `${siteConfig.url}/images/cakes/theme-cake.jpeg`,
+        `${siteConfig.url}/images/cakes/kids-party-cake.jpg`,
+        `${siteConfig.url}/images/cakes/anniversary-cake.jpg`,
       ],
       videos: [
         {
@@ -37,14 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
           thumbnail_loc: `${siteConfig.url}/images/cakes/chocolate-cake.jpeg`,
           description:
             "Rich chocolate sponge with velvety ganache and hand-finished celebration details.",
-          content_loc: `${siteConfig.url}/videos/featured-cake-2.mp4`,
+          content_loc: `${siteConfig.url}/videos/video-2.mp4`,
         },
         {
           title: "Custom Fresh Cream Delight — Smooth n' Cake",
           thumbnail_loc: `${siteConfig.url}/images/cakes/customized-triple-layer-cake.jpeg`,
           description:
             "Soft vanilla sponge with whipped fresh cream and custom toppings made fresh to order.",
-          content_loc: `${siteConfig.url}/videos/featured-cake-3.mp4`,
+          content_loc: `${siteConfig.url}/videos/video-3.mp4`,
         },
       ],
     },

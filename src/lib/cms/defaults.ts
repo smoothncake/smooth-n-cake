@@ -52,8 +52,8 @@ export const defaultSiteContent: CmsSiteContent = {
         name: "Birthday cakes",
         occasion: "Birthday",
         blurb: "Their favourite flavour, their age, their colours.",
-        imageSrc: img.redVelvet.src,
-        imageAlt: img.redVelvet.alt,
+        imageSrc: img.customBirthday.src,
+        imageAlt: img.customBirthday.alt,
       },
       {
         name: "Theme cakes",
@@ -66,15 +66,15 @@ export const defaultSiteContent: CmsSiteContent = {
         name: "Kids' party cakes",
         occasion: "Kids' party",
         blurb: "Bright, playful and loved before the first slice.",
-        imageSrc: img.kidsSprinkles.src,
-        imageAlt: img.kidsSprinkles.alt,
+        imageSrc: img.customKidsParty.src,
+        imageAlt: img.customKidsParty.alt,
       },
       {
         name: "Anniversary cakes",
         occasion: "Anniversary",
         blurb: "A sweet way to celebrate the years together.",
-        imageSrc: img.berryTier.src,
-        imageAlt: img.berryTier.alt,
+        imageSrc: img.customAnniversary.src,
+        imageAlt: img.customAnniversary.alt,
       },
     ],
   },
@@ -203,7 +203,7 @@ export const defaultSiteContent: CmsSiteContent = {
       },
       {
         id: "v2",
-        videoSrc: "/videos/featured-cake-2.mp4",
+        videoSrc: "/videos/video-2.mp4",
         title: "Layered Chocolate Truffle",
         description:
           "Rich chocolate sponge with velvety ganache and hand-finished celebration details.",
@@ -212,7 +212,7 @@ export const defaultSiteContent: CmsSiteContent = {
       },
       {
         id: "v3",
-        videoSrc: "/videos/featured-cake-3.mp4",
+        videoSrc: "/videos/video-3.mp4",
         title: "Custom Fresh Cream Delight",
         description:
           "Soft vanilla sponge, whipped fresh cream, and custom toppings made fresh to order.",

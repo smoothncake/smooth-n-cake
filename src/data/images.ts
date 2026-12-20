@@ -103,11 +103,29 @@ export const img = {
     width: 1200,
     height: 1200,
   },
+  customBirthday: {
+    src: "/images/cakes/birthday-cakes.jpg",
+    alt: "Custom birthday celebration cakes handcrafted with fresh cream and personalised toppers",
+    width: 1200,
+    height: 1500,
+  },
   themeCamping: {
     src: "/images/cakes/theme-cake.jpeg",
     alt: "Custom two-tier jungle safari theme birthday cake with handcrafted fondant animals",
     width: 1200,
     height: 1260,
+  },
+  customKidsParty: {
+    src: "/images/cakes/kids-party-cake.jpg",
+    alt: "Bright playful kids' party celebration cake decorated with custom fondant toppers",
+    width: 1200,
+    height: 1500,
+  },
+  customAnniversary: {
+    src: "/images/cakes/anniversary-cake.jpg",
+    alt: "Elegant anniversary celebration cake crafted with delicate floral frosting and gold accents",
+    width: 1200,
+    height: 1500,
   },
   kidsSprinkles: ph(
     "kids-sprinkle-cake.jpg",
