@@ -8,13 +8,13 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/admin", "/api/"],
+        allow: ["/", "/api/content"],
+        disallow: ["/admin", "/api/admin/", "/api/chat"],
       },
       {
         userAgent: ["Googlebot", "Googlebot-Image", "Googlebot-Video", "Bingbot"],
-        allow: "/",
-        disallow: ["/admin", "/api/"],
+        allow: ["/", "/api/content"],
+        disallow: ["/admin", "/api/admin/", "/api/chat"],
       },
       {
         userAgent: [
@@ -28,8 +28,8 @@ export default function robots(): MetadataRoute.Robots {
           "Applebot-Extended",
           "CCBot",
         ],
-        allow: ["/", "/llms.txt"],
-        disallow: ["/admin", "/api/"],
+        allow: ["/", "/llms.txt", "/api/content"],
+        disallow: ["/admin", "/api/admin/", "/api/chat"],
       },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
