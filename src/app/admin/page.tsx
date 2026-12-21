@@ -25,7 +25,7 @@ import {
   Upload,
 } from "lucide-react";
 import { defaultSiteContent } from "@/lib/cms/defaults";
-import { LOCAL_CMS_KEY } from "@/lib/cms/store";
+import { LOCAL_CMS_KEY, mergeContent } from "@/lib/cms/store";
 import type { CmsSiteContent } from "@/lib/cms/types";
 import { BrandBadge } from "@/components/shared/brand-badge";
 import { ImageField } from "@/components/admin/image-field";
@@ -117,32 +117,7 @@ export default function AdminPage() {
             content?: Partial<CmsSiteContent> | null;
           };
           if (data.content) {
-            const remote = data.content;
-            const filteredRemoteReviews = Array.isArray(remote.testimonials)
-              ? remote.testimonials.filter(
-                  (t) =>
-                    t.quote?.trim() &&
-                    t.quote.trim() !==
-                      "The butterscotch ice cake was super fresh and everyone loved the design!",
-                )
-              : [];
-            setContent((prev) => ({
-              ...prev,
-              ...remote,
-              testimonials:
-                filteredRemoteReviews.length > 0
-                  ? filteredRemoteReviews
-                  : prev.testimonials,
-              videoShowcase: {
-                ...prev.videoShowcase,
-                ...(remote.videoShowcase ?? {}),
-                items:
-                  Array.isArray(remote.videoShowcase?.items) &&
-                  remote.videoShowcase.items.length
-                    ? remote.videoShowcase.items
-                    : prev.videoShowcase.items,
-              },
-            }));
+            setContent(mergeContent(data.content));
             return;
           }
         }
@@ -153,31 +128,7 @@ export default function AdminPage() {
         const raw = localStorage.getItem(LOCAL_CMS_KEY);
         if (raw) {
           const parsed = JSON.parse(raw) as Partial<CmsSiteContent>;
-          const filteredLocalReviews = Array.isArray(parsed.testimonials)
-            ? parsed.testimonials.filter(
-                (t) =>
-                  t.quote?.trim() &&
-                  t.quote.trim() !==
-                    "The butterscotch ice cake was super fresh and everyone loved the design!",
-              )
-            : [];
-          setContent((prev) => ({
-            ...prev,
-            ...parsed,
-            testimonials:
-              filteredLocalReviews.length > 0
-                ? filteredLocalReviews
-                : prev.testimonials,
-            videoShowcase: {
-              ...prev.videoShowcase,
-              ...(parsed.videoShowcase ?? {}),
-              items:
-                Array.isArray(parsed.videoShowcase?.items) &&
-                parsed.videoShowcase.items.length
-                  ? parsed.videoShowcase.items
-                  : prev.videoShowcase.items,
-            },
-          }));
+          setContent(mergeContent(parsed));
         }
       } catch {
         // Ignore

@@ -42,7 +42,7 @@ function upgradeLegacyCopy(str: string): string {
     .replace(/ice cake/gi, "fresh cream cake");
 }
 
-function mergeContent(
+export function mergeContent(
   partial: Partial<CmsSiteContent> | null | undefined,
 ): CmsSiteContent {
   if (!partial) return defaultSiteContent;
@@ -135,7 +135,8 @@ function mergeContent(
         partial.contact?.phone?.trim() || defaultSiteContent.contact.phone,
       instagram:
         !partial.contact?.instagram?.trim() ||
-        partial.contact.instagram.includes("smoothnkarthik")
+        partial.contact.instagram.includes("smooth_n_cake_official") ||
+        partial.contact.instagram.includes("utm_source=qr")
           ? defaultSiteContent.contact.instagram
           : partial.contact.instagram,
     },

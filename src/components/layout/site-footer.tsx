@@ -192,7 +192,7 @@ export function SiteFooter() {
                 className="border-cream/15 bg-roast text-cream hover:border-butterscotch hover:text-butterscotch inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors"
               >
                 <InstagramIcon className="text-butterscotch size-4" />
-                <span>@smooth_n_cake_official</span>
+                <span>@smoothnkarthik</span>
               </a>
             )}
             {siteConfig.social.facebook && (
