@@ -118,7 +118,9 @@ export default function AdminPage() {
       }
 
       try {
-        const res = await fetch("/api/content", { cache: "no-store" });
+        const res = await fetch(`/api/content?t=${Date.now()}`, {
+          cache: "no-store",
+        });
         if (res.ok) {
           const data = (await res.json()) as {
             content?: Partial<CmsSiteContent> | null;
@@ -496,9 +498,10 @@ export default function AdminPage() {
   const filteredCakes = content.cakes.filter((cake) => {
     const q = cakeSearch.trim().toLowerCase();
     if (!q) return true;
+    const compactQ = q.replace(/\s+/g, "");
+    const haystack = `${cake.name} ${cake.category} ${cake.description} ${cake.price ?? ""}`.toLowerCase();
     return (
-      cake.name.toLowerCase().includes(q) ||
-      cake.category.toLowerCase().includes(q)
+      haystack.includes(q) || haystack.replace(/\s+/g, "").includes(compactQ)
     );
   });
 
@@ -721,6 +724,18 @@ export default function AdminPage() {
               </div>
 
               <div className="space-y-2.5">
+                {filteredCakes.length === 0 && (
+                  <div className="bg-vanilla/60 text-cocoa-soft rounded-2xl p-6 text-center text-[14px]">
+                    No cakes match &ldquo;{cakeSearch}&rdquo;.{" "}
+                    <button
+                      type="button"
+                      onClick={() => setCakeSearch("")}
+                      className="text-caramel font-bold underline"
+                    >
+                      Clear search
+                    </button>
+                  </div>
+                )}
                 {filteredCakes.map((cake) => {
                   const realIdx = content.cakes.findIndex(
                     (c) => c.slug === cake.slug,
