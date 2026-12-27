@@ -50,7 +50,7 @@ export function Gallery() {
         />
         <ScrollDepth>
           <PolaroidLineCarousel
-            key={slides.length}
+            key={slides.map((s) => s.image).join("|")}
             slides={slides}
             height="clamp(400px, 52svh, 540px)"
             cardWidth={270}

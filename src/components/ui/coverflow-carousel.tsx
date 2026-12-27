@@ -296,7 +296,7 @@ export function CoverflowCarousel({
           >
             {slides.map((slide, index) => (
               <div
-                key={index}
+                key={`${index}-${slide.src}`}
                 ref={(node) => {
                   cardRefs.current[index] = node;
                 }}
@@ -311,6 +311,7 @@ export function CoverflowCarousel({
                 style={{ width: "var(--cf-card)" }}
               >
                 <Image
+                  key={slide.src}
                   src={slide.src}
                   alt={slide.alt}
                   fill

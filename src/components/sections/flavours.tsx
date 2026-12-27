@@ -96,7 +96,7 @@ export function Flavours() {
 
       <ScrollDepth>
         <CoverflowCarousel
-          key={`${activeCategory}-${visibleCakes.length}`}
+          key={`${activeCategory}-${visibleCakes.map((c) => `${c.slug}:${c.imageSrc}`).join("|")}`}
           slides={slides}
           label={`${activeCategory} fresh cream cakes`}
           cardWidth="clamp(190px, 25vw, 310px)"

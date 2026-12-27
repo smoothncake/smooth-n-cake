@@ -194,15 +194,22 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
 
     async function load() {
-      // Try Cloudflare Worker /api/content first
+      // Try Cloudflare Worker /api/content first (cache-busted so new uploads show immediately)
       try {
-        const res = await fetch("/api/content", { cache: "no-store" });
+        const res = await fetch(`/api/content?t=${Date.now()}`, {
+          cache: "no-store",
+        });
         if (res.ok) {
           const data = (await res.json()) as {
             content?: Partial<CmsSiteContent> | null;
           };
           if (data.content && !cancelled) {
             setContent(mergeContent(data.content));
+            try {
+              localStorage.setItem(LOCAL_CMS_KEY, JSON.stringify(data.content));
+            } catch {
+              // Ignore storage limits
+            }
             return;
           }
         }

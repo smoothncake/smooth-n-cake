@@ -49,6 +49,7 @@ export function ImageField({
           headers: {
             "Content-Type": "image/webp",
             "x-admin-passcode": passcode,
+            "x-filename": "cake-photo.webp",
           },
           body: blob,
         });
@@ -79,6 +80,7 @@ export function ImageField({
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                key={value}
                 src={value}
                 alt={label}
                 loading="lazy"
