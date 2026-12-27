@@ -112,7 +112,7 @@ const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    // 1. Serve uploaded media from Cloudflare R2 or KV with long-lived edge cache
+    // 1. Serve uploaded media from Cloudflare R2 or KV with Range (206) + edge cache
     if (url.pathname.startsWith("/media/") && request.method === "GET") {
       const key = decodeURIComponent(url.pathname.slice(7));
       if (!key) return new Response("Not found", { status: 404 });
@@ -125,8 +125,10 @@ const worker = {
               "Content-Type":
                 obj.httpMetadata?.contentType || "application/octet-stream",
               "Cache-Control": "public, max-age=31536000, immutable",
+              "Accept-Ranges": "bytes",
               "X-Content-Type-Options": "nosniff",
-              "Content-Security-Policy": "default-src 'none'; img-src 'self'; media-src 'self'",
+              "Content-Security-Policy":
+                "default-src 'none'; img-src 'self'; media-src 'self'",
             },
           });
         }
@@ -137,13 +139,48 @@ const worker = {
           contentType?: string;
         }>(`media:${key}`, "arrayBuffer");
         if (item.value) {
+          const total = item.value.byteLength;
+          const contentType =
+            item.metadata?.contentType || "application/octet-stream";
+          const baseHeaders: Record<string, string> = {
+            "Content-Type": contentType,
+            "Cache-Control": "public, max-age=31536000, immutable",
+            "Accept-Ranges": "bytes",
+            "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy":
+              "default-src 'none'; img-src 'self'; media-src 'self'",
+          };
+
+          const rangeHeader = request.headers.get("range");
+          if (rangeHeader && rangeHeader.startsWith("bytes=")) {
+            const [rawStart, rawEnd] = rangeHeader.slice(6).split("-");
+            const start = rawStart ? parseInt(rawStart, 10) : 0;
+            const end = rawEnd
+              ? Math.min(parseInt(rawEnd, 10), total - 1)
+              : total - 1;
+            if (
+              Number.isFinite(start) &&
+              Number.isFinite(end) &&
+              start >= 0 &&
+              start <= end &&
+              start < total
+            ) {
+              const chunk = item.value.slice(start, end + 1);
+              return new Response(chunk, {
+                status: 206,
+                headers: {
+                  ...baseHeaders,
+                  "Content-Range": `bytes ${start}-${end}/${total}`,
+                  "Content-Length": String(chunk.byteLength),
+                },
+              });
+            }
+          }
+
           return new Response(item.value, {
             headers: {
-              "Content-Type":
-                item.metadata?.contentType || "application/octet-stream",
-              "Cache-Control": "public, max-age=31536000, immutable",
-              "X-Content-Type-Options": "nosniff",
-              "Content-Security-Policy": "default-src 'none'; img-src 'self'; media-src 'self'",
+              ...baseHeaders,
+              "Content-Length": String(total),
             },
           });
         }

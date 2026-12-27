@@ -43,18 +43,18 @@ export function PromoPopup() {
   function handleAction() {
     dismiss();
     if (popup.ctaAction === "whatsapp") {
-      const url = buildWhatsAppUrl({ notes: popup.title });
-      if (url) {
-        window.open(url, "_blank", "noopener,noreferrer");
-        return;
-      }
-      if (contact.whatsappNumber) {
-        const digits = contact.whatsappNumber.replace(/\D/g, "");
+      const digits = (contact.whatsappNumber || "").replace(/\D/g, "");
+      if (digits) {
         window.open(
-          `https://wa.me/${digits}?text=${encodeURIComponent(`Hi! I saw your offer: ${popup.title}`)}`,
+          `https://wa.me/${digits}?text=${encodeURIComponent(`Hi Smooth n' Cake! I'd like to enquire about:\nOffer: ${popup.title}`)}`,
           "_blank",
           "noopener,noreferrer",
         );
+        return;
+      }
+      const url = buildWhatsAppUrl({ notes: popup.title });
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
         return;
       }
     }

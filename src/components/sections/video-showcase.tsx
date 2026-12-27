@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useSiteContent } from "@/lib/cms/store";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -9,6 +10,67 @@ import { buildDirectCakeOrderUrl } from "@/lib/whatsapp";
 import { openChat } from "@/lib/chat-events";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * Streams and plays each vertical video only when scrolled near the viewport,
+ * keeping initial page load instant while ensuring smooth immediate playback.
+ */
+function LazyShowcaseVideo({ src }: { src: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          void el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      },
+      { rootMargin: "320px 0px", threshold: 0.05 },
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, [src]);
+
+  useEffect(() => {
+    if (shouldLoad && videoRef.current) {
+      void videoRef.current.play().catch(() => {});
+    }
+  }, [shouldLoad]);
+
+  return (
+    <div className="bg-ink relative aspect-[9/13] w-full overflow-hidden">
+      {!ready && (
+        <div
+          aria-hidden
+          className="from-espresso via-roast to-espresso absolute inset-0 animate-pulse bg-gradient-to-br"
+        />
+      )}
+      <video
+        ref={videoRef}
+        src={src}
+        muted
+        loop
+        playsInline
+        disablePictureInPicture
+        controlsList="nodownload noplaybackrate"
+        preload={shouldLoad ? "auto" : "none"}
+        onLoadedData={() => setReady(true)}
+        className={`pointer-events-none h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.03] ${
+          ready ? "opacity-100" : "opacity-0"
+        }`}
+      />
+    </div>
+  );
+}
 
 /**
  * 3-video showcase placed right below the Cake Gallery:
@@ -80,20 +142,7 @@ export function VideoShowcase() {
                 }}
                 className="ring-cocoa/10 group flex flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_24px_54px_-32px_rgba(42,26,16,0.34)] ring-1 transition-transform duration-500 hover:-translate-y-1.5"
               >
-                {/* Clean vertical video only (no timeline or download controls) */}
-                <div className="bg-ink relative aspect-[9/13] w-full overflow-hidden">
-                  <video
-                    src={item.videoSrc}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    disablePictureInPicture
-                    controlsList="nodownload noplaybackrate"
-                    preload="auto"
-                    className="pointer-events-none h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
+                <LazyShowcaseVideo src={item.videoSrc} />
 
                 {/* Crisp sans Cake Name, description, balanced Price row & Order CTA */}
                 <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">

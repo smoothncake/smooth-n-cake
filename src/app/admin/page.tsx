@@ -85,7 +85,14 @@ export default function AdminPage() {
   const [editingGalleryId, setEditingGalleryId] = useState<string | null>(null);
   const [editingCustomIdx, setEditingCustomIdx] = useState<number | null>(null);
   const [editingReviewId, setEditingReviewId] = useState<string | null>(null);
-  const [videoUploading, setVideoUploading] = useState(false);
+  const [videoUploadState, setVideoUploadState] = useState<{
+    idx: number;
+    progress: number;
+    status: "uploading" | "publishing";
+  } | null>(null);
+  const [videoPublishedIdx, setVideoPublishedIdx] = useState<number | null>(
+    null,
+  );
 
   // Server-only assistant keys (never exposed on the public site)
   const [groqApiKey, setGroqApiKey] = useState("");
@@ -213,53 +220,98 @@ export default function AdminPage() {
     e.target.value = "";
     if (!file) return;
     setErrorBanner("");
-    setVideoUploading(true);
-    try {
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        headers: {
-          "Content-Type": file.type || "video/mp4",
-          "x-admin-passcode": passcode,
-        },
-        body: file,
-      });
-      if (res.ok) {
-        const data = (await res.json()) as { url?: string };
-        if (data.url) {
-          setContent((prev) => {
-            const list = [
-              ...(prev.videoShowcase.items ??
-                defaultSiteContent.videoShowcase.items ??
-                []),
-            ];
-            if (list[idx]) {
-              list[idx] = { ...list[idx], videoSrc: data.url! };
-            }
-            return {
-              ...prev,
-              videoShowcase: {
-                ...prev.videoShowcase,
-                videoSrc: idx === 0 ? data.url! : prev.videoShowcase.videoSrc,
-                items: list,
-              },
-            };
-          });
-          return;
-        }
-      }
-      const errData = (await res.json().catch(() => ({}))) as {
-        error?: string;
-      };
+    setVideoPublishedIdx(null);
+
+    const maxBytes = 24 * 1024 * 1024;
+    if (file.size > maxBytes) {
       setErrorBanner(
-        errData.error ||
-          "Could not upload video right now. Please try a smaller MP4 (under 24 MB).",
+        `This video is ${(file.size / 1024 / 1024).toFixed(1)} MB. Please choose a short clip under 24 MB so it uploads quickly and plays smoothly on mobile.`,
       );
-    } catch {
+      return;
+    }
+
+    setVideoUploadState({ idx, progress: 5, status: "uploading" });
+    try {
+      const uploadedUrl = await new Promise<string>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/api/admin/upload");
+        xhr.setRequestHeader("Content-Type", file.type || "video/mp4");
+        xhr.setRequestHeader("x-admin-passcode", passcode);
+        xhr.setRequestHeader("x-filename", file.name || `video-${idx + 1}.mp4`);
+
+        xhr.upload.onprogress = (evt) => {
+          if (evt.lengthComputable) {
+            const pct = Math.min(99, Math.round((evt.loaded / evt.total) * 100));
+            setVideoUploadState({ idx, progress: pct, status: "uploading" });
+          }
+        };
+
+        xhr.onload = () => {
+          try {
+            const parsed = JSON.parse(xhr.responseText || "{}") as {
+              url?: string;
+              error?: string;
+            };
+            if (xhr.status >= 200 && xhr.status < 300 && parsed.url) {
+              resolve(parsed.url);
+            } else {
+              reject(new Error(parsed.error || "Upload failed"));
+            }
+          } catch {
+            reject(new Error("Upload failed"));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error("Network error while uploading"));
+        xhr.send(file);
+      });
+
+      const list = [
+        ...(content.videoShowcase.items ??
+          defaultSiteContent.videoShowcase.items ??
+          []),
+      ];
+      if (list[idx]) {
+        list[idx] = { ...list[idx], videoSrc: uploadedUrl };
+      }
+      const nextContent: CmsSiteContent = {
+        ...content,
+        videoShowcase: {
+          ...content.videoShowcase,
+          videoSrc: idx === 0 ? uploadedUrl : content.videoShowcase.videoSrc,
+          items: list,
+        },
+      };
+      setContent(nextContent);
+
+      try {
+        localStorage.setItem(LOCAL_CMS_KEY, JSON.stringify(nextContent));
+      } catch {
+        // Ignore storage limits
+      }
+
+      // Instant auto-publish so the uploaded video is live immediately
+      setVideoUploadState({ idx, progress: 100, status: "publishing" });
+      const pubRes = await fetch("/api/admin/publish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passcode, content: nextContent }),
+      });
+      if (pubRes.ok) {
+        setVideoPublishedIdx(idx);
+      } else {
+        setErrorBanner(
+          "Video uploaded, but auto-publish failed. Please tap Save & Publish.",
+        );
+      }
+    } catch (err) {
       setErrorBanner(
-        "Could not upload video right now. Please try again in a moment.",
+        err instanceof Error && err.message
+          ? err.message
+          : "Could not upload video right now. Please try again in a moment.",
       );
     } finally {
-      setVideoUploading(false);
+      setVideoUploadState(null);
     }
   }
 
@@ -1268,10 +1320,16 @@ export default function AdminPage() {
                     key={vid.id || vIdx}
                     className="bg-sugar/70 ring-cocoa/10 space-y-4 rounded-2xl p-4 ring-1"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-caramel text-[13px] font-bold">
                         Video #{vIdx + 1} · {vid.title || "Untitled Cake"}
                       </span>
+                      {videoPublishedIdx === vIdx && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#1f9d55]/15 px-2.5 py-0.5 text-[11.5px] font-bold text-[#1f9d55]">
+                          <CheckCircle2 className="size-3.5" />
+                          Uploaded &amp; Published Live
+                        </span>
+                      )}
                     </div>
 
                     <div className="grid gap-4 md:grid-cols-[140px_1fr]">
@@ -1279,9 +1337,8 @@ export default function AdminPage() {
                         {vid.videoSrc ? (
                           <video
                             src={vid.videoSrc}
-                            autoPlay
+                            controls
                             muted
-                            loop
                             playsInline
                             preload="metadata"
                             className="h-full w-full object-cover"
@@ -1294,18 +1351,34 @@ export default function AdminPage() {
                       </div>
 
                       <div className="space-y-3">
-                        <label className="bg-vanilla text-cocoa hover:bg-toffee inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-colors">
-                          <Upload className="size-4" />
-                          {videoUploading
-                            ? "Uploading Video…"
-                            : "Choose Video File"}
-                          <input
-                            type="file"
-                            accept="video/mp4,video/webm,video/quicktime"
-                            onChange={(e) => void handleVideoUpload(e, vIdx)}
-                            className="sr-only"
-                          />
-                        </label>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <label className="bg-vanilla text-cocoa hover:bg-toffee inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-colors">
+                            <Upload className="size-4" />
+                            {videoUploadState?.idx === vIdx
+                              ? videoUploadState.status === "publishing"
+                                ? "Publishing Live…"
+                                : `Uploading ${videoUploadState.progress}%…`
+                              : "Upload & Publish Video"}
+                            <input
+                              type="file"
+                              accept="video/mp4,video/webm,video/quicktime"
+                              disabled={videoUploadState !== null}
+                              onChange={(e) => void handleVideoUpload(e, vIdx)}
+                              className="sr-only"
+                            />
+                          </label>
+                          <span className="text-cocoa-soft text-[11.5px]">
+                            Max 24 MB · Auto-publishes when done
+                          </span>
+                        </div>
+                        {videoUploadState?.idx === vIdx && (
+                          <div className="bg-vanilla h-2 w-full overflow-hidden rounded-full">
+                            <div
+                              className="bg-caramel h-full transition-all duration-200"
+                              style={{ width: `${videoUploadState.progress}%` }}
+                            />
+                          </div>
+                        )}
 
                         <div className="grid gap-3 sm:grid-cols-2">
                           <InputField
